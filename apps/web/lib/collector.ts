@@ -89,6 +89,9 @@ async function captureTx(hash: string): Promise<{ evidence: DraftInput["evidence
     value: string;
     nonce: string;
     gas: string;
+    gasPrice?: string;
+    maxFeePerGas?: string;
+    maxPriorityFeePerGas?: string;
     blockNumber: string | null;
     input: string;
   } | null>("eth_getTransactionByHash", [hash]);
@@ -99,6 +102,7 @@ async function captureTx(hash: string): Promise<{ evidence: DraftInput["evidence
     blockNumber: string;
     gasUsed: string;
     cumulativeGasUsed: string;
+    effectiveGasPrice?: string;
     contractAddress: string | null;
     logs: Array<{ address: string; topics: string[]; data: string; logIndex: string }>;
   } | null>("eth_getTransactionReceipt", [hash]);
@@ -126,6 +130,9 @@ async function captureTx(hash: string): Promise<{ evidence: DraftInput["evidence
     data: short(log.data, 400),
   }));
 
+  const effectiveGasPriceWei = receipt.effectiveGasPrice ? BigInt(receipt.effectiveGasPrice) : null;
+  const gasPriceGwei = effectiveGasPriceWei !== null ? Number(effectiveGasPriceWei) / 1e9 : null;
+
   const payload: JsonValue = {
     chainId: Number(BigInt(chainId)),
     rpc: serverEnv.arcRpcUrl,
@@ -138,6 +145,9 @@ async function captureTx(hash: string): Promise<{ evidence: DraftInput["evidence
       valueWei: tx.value,
       nonce: hexNumber(tx.nonce),
       gas: tx.gas,
+      gasPriceWei: tx.gasPrice ?? null,
+      maxFeePerGasWei: tx.maxFeePerGas ?? null,
+      maxPriorityFeePerGasWei: tx.maxPriorityFeePerGas ?? null,
       inputBytes: Math.max(0, (tx.input.length - 2) / 2),
     },
     receipt: {
@@ -146,6 +156,7 @@ async function captureTx(hash: string): Promise<{ evidence: DraftInput["evidence
       blockTimestamp: publishedAt,
       gasUsed: receipt.gasUsed,
       cumulativeGasUsed: receipt.cumulativeGasUsed,
+      effectiveGasPriceWei: effectiveGasPriceWei?.toString() ?? null,
       contractAddress: receipt.contractAddress,
       logCount: receipt.logs.length,
       logs,
@@ -167,9 +178,9 @@ async function captureTx(hash: string): Promise<{ evidence: DraftInput["evidence
       observedAt: publishedAt,
       finding: `Arc transaction ${short(hash, 18)} was mined in block ${
         blockNumber ?? "unknown"
-      } with status ${success ? "success" : "failure"} and ${receipt.logs.length} log(s). Captured live at block ${
-        hexNumber(latestBlock) ?? "unknown"
-      }.`,
+      } with status ${success ? "success" : "failure"}, ${receipt.logs.length} log(s), and an effective gas price of ${
+        gasPriceGwei === null ? "unknown" : `${gasPriceGwei} Gwei`
+      }. Captured live at block ${hexNumber(latestBlock) ?? "unknown"}.`,
       payload,
     },
   };
