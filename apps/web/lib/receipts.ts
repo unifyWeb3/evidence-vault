@@ -79,25 +79,58 @@ const THESIS_UNLOCKED = parseAbiItem(
   "event ThesisUnlocked(uint256 indexed itemId, address indexed buyer, address indexed creator, uint64 price6)",
 );
 
+// Arc's RPC rejects eth_getLogs ranges larger than 10,000 blocks.
+const LOG_RANGE = 9_000n;
+const TRACK_CACHE_MS = 60_000;
+const trackRecordCache = new Map<string, { at: number; value: ReceiptData["trackRecord"] }>();
+
 async function buildTrackRecord(creator: `0x${string}`): Promise<ReceiptData["trackRecord"]> {
+  const cacheKey = creator.toLowerCase();
+  const cached = trackRecordCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < TRACK_CACHE_MS) return cached.value;
+
   try {
     const client = arcPublicClient();
-    const [published, unlocks] = await Promise.all([
-      client.getLogs({
-        address: ARC_VAULT_ADDRESS,
-        event: ITEM_PUBLISHED,
-        args: { creator },
-        fromBlock: BigInt(ARC_DEPLOY_BLOCK),
-        toBlock: "latest",
-      }),
-      client.getLogs({
-        address: ARC_VAULT_ADDRESS,
-        event: THESIS_UNLOCKED,
-        args: { creator },
-        fromBlock: BigInt(ARC_DEPLOY_BLOCK),
-        toBlock: "latest",
-      }),
-    ]);
+    const latestBlock = await client.getBlockNumber();
+    const first = BigInt(ARC_DEPLOY_BLOCK);
+    const ranges: Array<{ from: bigint; to: bigint }> = [];
+    for (let from = first; from <= latestBlock; from += LOG_RANGE) {
+      const to = from + LOG_RANGE - 1n;
+      ranges.push({ from, to: to > latestBlock ? latestBlock : to });
+    }
+
+    const published: Array<{ args: { itemId?: bigint; title?: string }; blockNumber: bigint | null }> = [];
+    const unlocks: Array<{ args: { price6?: bigint } }> = [];
+    // Query in bounded batches so the public RPC is not overwhelmed.
+    for (let i = 0; i < ranges.length; i += 6) {
+      const batch = ranges.slice(i, i + 6);
+      const [publishBatch, unlockBatch] = await Promise.all([
+        Promise.all(
+          batch.map((range) =>
+            client.getLogs({
+              address: ARC_VAULT_ADDRESS,
+              event: ITEM_PUBLISHED,
+              args: { creator },
+              fromBlock: range.from,
+              toBlock: range.to,
+            }),
+          ),
+        ),
+        Promise.all(
+          batch.map((range) =>
+            client.getLogs({
+              address: ARC_VAULT_ADDRESS,
+              event: THESIS_UNLOCKED,
+              args: { creator },
+              fromBlock: range.from,
+              toBlock: range.to,
+            }),
+          ),
+        ),
+      ]);
+      for (const logs of publishBatch) published.push(...logs);
+      for (const logs of unlockBatch) unlocks.push(...logs);
+    }
 
     const earned = unlocks.reduce((sum, log) => sum + (log.args.price6 ?? 0n), 0n);
     const latestLogs = published.slice(-5).reverse();
@@ -120,7 +153,9 @@ async function buildTrackRecord(creator: `0x${string}`): Promise<ReceiptData["tr
       }),
     );
 
-    return { published: published.length, unlocks: unlocks.length, earned6: earned.toString(), latest, error: null };
+    const value = { published: published.length, unlocks: unlocks.length, earned6: earned.toString(), latest, error: null };
+    trackRecordCache.set(cacheKey, { at: Date.now(), value });
+    return value;
   } catch (error) {
     return {
       published: 0,
