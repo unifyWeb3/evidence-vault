@@ -10,6 +10,7 @@ export type DraftStatus =
   | "uploaded"
   | "readback_pending"
   | "verified"
+  | "awaiting_signature"
   | "broadcasting"
   | "broadcast"
   | "published"
@@ -236,6 +237,18 @@ export function getDraft(id: string): DraftRow | undefined {
 
 export function getDraftByItemId(itemId: number): DraftRow | undefined {
   return getDb().prepare("SELECT * FROM drafts WHERE item_id = ?").get(itemId) as DraftRow | undefined;
+}
+
+/**
+ * The stored collector input for a draft. It is the same JSON that was
+ * serialized into the hashed preimage, so fields read from it (for example the
+ * category) are covered by the on-chain commitment.
+ */
+export function getDraftInputJson(draftId: string): string | null {
+  const row = getDb()
+    .prepare("SELECT evidence_input FROM drafts WHERE id = ?")
+    .get(draftId) as { evidence_input: string } | undefined;
+  return row?.evidence_input ?? null;
 }
 
 export function listDrafts(limit = 50): DraftRow[] {

@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { getDraft, getJob } from "@/lib/db";
-import { getSession } from "@/lib/session";
+import { canPublish, getSession } from "@/lib/session";
 import { explorerTx } from "@/lib/arc";
 import { ensureHydrated, refreshState } from "@/lib/persistence";
 
 export async function GET(req: Request, { params }: { params: Promise<{ draftId: string }> }) {
   await ensureHydrated();
   const session = getSession(req);
-  if (!session || session.kind !== "publisher") {
+  const walletMode = Boolean(session && session.kind === "wallet");
+  if (!session || (!canPublish(session) && !walletMode)) {
     return NextResponse.json({ error: "PUBLISHER_SESSION_REQUIRED" }, { status: 403 });
   }
   const { draftId } = await params;

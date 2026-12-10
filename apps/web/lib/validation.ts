@@ -1,4 +1,11 @@
-import type { DraftInput, EvidenceKind, JsonValue } from "./types";
+import {
+  DEFAULT_CATEGORY,
+  EVIDENCE_CATEGORIES,
+  type DraftInput,
+  type EvidenceCategory,
+  type EvidenceKind,
+  type JsonValue,
+} from "./types";
 
 export class ValidationError extends Error {
   constructor(message: string) {
@@ -76,6 +83,17 @@ export function parseDraftInput(body: unknown): DraftInput {
   }
   const thesisBody = stringField(input.thesisBody, "thesisBody", 1, 20000, { multiline: true });
 
+  const category: EvidenceCategory =
+    input.category === undefined || input.category === null || input.category === ""
+      ? DEFAULT_CATEGORY
+      : (EVIDENCE_CATEGORIES as readonly string[]).includes(String(input.category))
+        ? (String(input.category) as EvidenceCategory)
+        : (() => {
+            throw new ValidationError(
+              `category must be one of: ${EVIDENCE_CATEGORIES.join(", ")}`,
+            );
+          })();
+
   const priceText = String(input.unlockPrice6 ?? "");
   if (!/^[0-9]+$/.test(priceText)) throw new ValidationError("unlockPrice6 must be an integer string");
   const price = BigInt(priceText);
@@ -115,6 +133,7 @@ export function parseDraftInput(body: unknown): DraftInput {
     confidenceBps,
     thesisBody,
     unlockPrice6: price.toString(),
+    category,
     evidence,
     methodology: stringList(input.methodology, "methodology"),
     limitations: stringList(input.limitations, "limitations"),

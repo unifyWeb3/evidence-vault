@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { serverEnv } from "./env";
 
-export type SessionKind = "wallet" | "publisher" | "demo-buyer";
+export type SessionKind = "wallet" | "publisher" | "judge" | "demo-buyer";
 
 export type SessionPayload = {
   address: `0x${string}`;
@@ -63,6 +63,14 @@ export function readCookie(req: Request, name: string): string | undefined {
 
 export function getSession(req: Request): SessionPayload | null {
   return verifySession(readCookie(req, SESSION_COOKIE));
+}
+
+/**
+ * Sessions allowed to publish through the custodial publisher key: the
+ * passphrase-gated publisher and the one-click Judge Demo Mode.
+ */
+export function canPublish(session: SessionPayload | null): session is SessionPayload {
+  return Boolean(session && (session.kind === "publisher" || session.kind === "judge"));
 }
 
 export function sessionCookie(token: string): string {

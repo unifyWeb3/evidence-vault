@@ -4,6 +4,8 @@ import { useState } from "react";
 import { EvidenceRepeater } from "./EvidenceRepeater";
 import { CommitmentPipeline } from "./CommitmentPipeline";
 import { LiveCollector } from "./LiveCollector";
+import { signAndLinkPublishedItem } from "./publishClient";
+import { EVIDENCE_CATEGORIES } from "@/lib/types";
 import {
   EMPTY_FORM,
   formatUsdc,
@@ -12,7 +14,13 @@ import {
   type PublishFormState,
 } from "./usePublishPipeline";
 
-export function PublishStudio({ publisherAddress }: { publisherAddress: string }) {
+export function PublishStudio({
+  publisherAddress,
+  publisherMode,
+}: {
+  publisherAddress: string;
+  publisherMode: "server" | "wallet";
+}) {
   const [form, setForm] = useState<PublishFormState>(EMPTY_FORM);
   const [mode, setMode] = useState<"raw" | "live">("raw");
   const [reviewing, setReviewing] = useState(false);
@@ -57,6 +65,7 @@ export function PublishStudio({ publisherAddress }: { publisherAddress: string }
         body: JSON.stringify({
           displayName: form.displayName,
           title: form.title,
+          category: form.category,
           claim: form.claim,
           horizon: new Date(form.horizon).toISOString(),
           confidenceBps: confidence,
@@ -79,6 +88,31 @@ export function PublishStudio({ publisherAddress }: { publisherAddress: string }
       const draft = await draftResponse.json().catch(() => ({}));
       if (!draftResponse.ok) {
         setError(draft.message ?? draft.error ?? "Could not create the draft.");
+        return;
+      }
+
+      if (publisherMode === "wallet") {
+        const commit = draft.commit;
+        if (!commit) {
+          setError("The server did not return the commit arguments.");
+          return;
+        }
+        setError("Waiting for your wallet to sign publishItem on Arc…");
+        await signAndLinkPublishedItem({
+          commit: {
+            evidenceHash: commit.evidenceHash,
+            thesisHash: commit.thesisHash,
+            morseEntryId: commit.morseEntryId,
+            walrusBlobId: commit.walrusBlobId,
+            price6: commit.price6,
+            title: commit.title,
+          },
+          draftId: draft.draftId as string,
+          expectedAddress: publisherAddress,
+        });
+        setError(null);
+        setReviewing(false);
+        start(draft.draftId as string);
         return;
       }
 
@@ -125,7 +159,7 @@ export function PublishStudio({ publisherAddress }: { publisherAddress: string }
       </div>
 
       {mode === "live" ? (
-        <LiveCollector publisherAddress={publisherAddress} />
+        <LiveCollector publisherAddress={publisherAddress} publisherMode={publisherMode} />
       ) : (
     <div className="studio">
       <div>
@@ -155,6 +189,25 @@ export function PublishStudio({ publisherAddress }: { publisherAddress: string }
               onChange={(event) => set("title", event.target.value)}
             />
             <p className="hint">{form.title.length}/120 characters.</p>
+          </div>
+
+          <div className="field">
+            <label htmlFor="category">Category</label>
+            <select
+              id="category"
+              className="input"
+              value={form.category}
+              onChange={(event) =>
+                set("category", event.target.value as PublishFormState["category"])
+              }
+            >
+              {EVIDENCE_CATEGORIES.map((entry) => (
+                <option key={entry} value={entry}>
+                  {entry}
+                </option>
+              ))}
+            </select>
+            <p className="hint">The category is part of the hashed preimage.</p>
           </div>
 
           <div className="field">
@@ -305,7 +358,11 @@ export function PublishStudio({ publisherAddress }: { publisherAddress: string }
                 <span className="val">{formatUsdc(form.unlockPrice6)} USDC</span>
               </li>
               <li>
-                <span>publisher</span>
+                <span>category</span>
+                <span className="val">{form.category}</span>
+              </li>
+              <li>
+                <span>signer</span>
                 <span className="val">{publisherAddress}</span>
               </li>
             </ul>
@@ -324,7 +381,11 @@ export function PublishStudio({ publisherAddress }: { publisherAddress: string }
                 onClick={() => void publish()}
                 disabled={busy}
               >
-                {busy ? "Publishing…" : "Store on Walrus and commit on Arc"}
+                {busy
+                  ? "Publishing…"
+                  : publisherMode === "wallet"
+                    ? "Store on Walrus and sign in your wallet"
+                    : "Store on Walrus and commit on Arc"}
               </button>
               <button type="button" className="btn" onClick={() => setReviewing(false)} disabled={busy}>
                 Cancel

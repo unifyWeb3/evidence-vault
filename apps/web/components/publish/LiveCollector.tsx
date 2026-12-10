@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { CommitmentPipeline } from "./CommitmentPipeline";
 import { formatUsdc, usePublishPipeline } from "./usePublishPipeline";
+import { signAndLinkPublishedItem } from "./publishClient";
+import { EVIDENCE_CATEGORIES, type EvidenceCategory } from "@/lib/types";
 
 type TargetType = "arc-tx" | "arc-address" | "url";
 
@@ -32,17 +34,25 @@ function defaultHorizon(): string {
   return date.toISOString().slice(0, 10);
 }
 
-export function LiveCollector({ publisherAddress }: { publisherAddress: string }) {
+export function LiveCollector({
+  publisherAddress,
+  publisherMode,
+}: {
+  publisherAddress: string;
+  publisherMode: "server" | "wallet";
+}) {
   const [title, setTitle] = useState("");
   const [claim, setClaim] = useState("");
   const [thesisBody, setThesisBody] = useState("");
   const [unlockPrice6, setUnlockPrice6] = useState("250000");
   const [horizon, setHorizon] = useState(defaultHorizon());
+  const [category, setCategory] = useState<EvidenceCategory>("General");
   const [targets, setTargets] = useState<Target[]>([{ type: "arc-tx", value: "" }]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sources, setSources] = useState<CapturedSource[]>([]);
   const [draftId, setDraftId] = useState<string | null>(null);
+  const [txHash, setTxHash] = useState<string | null>(null);
   const { snapshot, start, reset } = usePublishPipeline();
 
   const priceValid = /^[0-9]+$/.test(unlockPrice6);
@@ -69,6 +79,7 @@ export function LiveCollector({ publisherAddress }: { publisherAddress: string }
     setError(null);
     setSources([]);
     setDraftId(null);
+    setTxHash(null);
     reset();
     try {
       const collectResponse = await fetch("/api/collect", {
@@ -80,6 +91,7 @@ export function LiveCollector({ publisherAddress }: { publisherAddress: string }
           thesisBody,
           unlockPrice6,
           horizon: new Date(horizon).toISOString(),
+          category,
           targets: targets.map((target) => ({ type: target.type, value: target.value.trim() })),
         }),
       });
@@ -90,6 +102,31 @@ export function LiveCollector({ publisherAddress }: { publisherAddress: string }
       }
       setSources((collected.sources ?? []) as CapturedSource[]);
       setDraftId(collected.draftId as string);
+
+      if (publisherMode === "wallet") {
+        const commit = collected.commit;
+        if (!commit) {
+          setError("The server did not return the commit arguments.");
+          return;
+        }
+        setError("Waiting for your wallet to sign publishItem on Arc…");
+        const signed = await signAndLinkPublishedItem({
+          commit: {
+            evidenceHash: commit.evidenceHash,
+            thesisHash: commit.thesisHash,
+            morseEntryId: commit.morseEntryId,
+            walrusBlobId: commit.walrusBlobId,
+            price6: commit.price6,
+            title: commit.title,
+          },
+          draftId: collected.draftId as string,
+          expectedAddress: publisherAddress,
+        });
+        setTxHash(signed.txHash);
+        setError(null);
+        start(collected.draftId as string);
+        return;
+      }
 
       const publishResponse = await fetch("/api/publish", {
         method: "POST",
@@ -129,6 +166,23 @@ export function LiveCollector({ publisherAddress }: { publisherAddress: string }
               onChange={(event) => setTitle(event.target.value)}
             />
             <p className="hint">{title.length}/120 characters.</p>
+          </div>
+
+          <div className="field">
+            <label htmlFor="live-category">Category</label>
+            <select
+              id="live-category"
+              className="input"
+              value={category}
+              onChange={(event) => setCategory(event.target.value as EvidenceCategory)}
+            >
+              {EVIDENCE_CATEGORIES.map((entry) => (
+                <option key={entry} value={entry}>
+                  {entry}
+                </option>
+              ))}
+            </select>
+            <p className="hint">The category is part of the hashed preimage.</p>
           </div>
 
           <div className="field">
@@ -251,7 +305,13 @@ export function LiveCollector({ publisherAddress }: { publisherAddress: string }
             disabled={!canPublish || busy}
             onClick={() => void captureAndPublish()}
           >
-            {busy ? "Capturing and publishing…" : "Capture live evidence and publish"}
+            {busy
+              ? publisherMode === "wallet"
+                ? "Capturing and awaiting signature…"
+                : "Capturing and publishing…"
+              : publisherMode === "wallet"
+                ? "Capture live evidence, then sign with your wallet"
+                : "Capture live evidence and publish"}
           </button>
           {!canPublish ? (
             <p className="hint">
@@ -264,6 +324,18 @@ export function LiveCollector({ publisherAddress }: { publisherAddress: string }
             <p className="hint">
               Draft <span className="mono">{draftId.slice(0, 8)}…</span> captured. Publishing to Walrus
               and Arc…
+            </p>
+          ) : null}
+          {txHash ? (
+            <p className="hint">
+              Signed in your wallet · tx{" "}
+              <a
+                href={`https://explorer.testnet.arc.io/tx/${txHash}`}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                {txHash.slice(0, 12)}…
+              </a>
             </p>
           ) : null}
         </section>
@@ -313,7 +385,7 @@ export function LiveCollector({ publisherAddress }: { publisherAddress: string }
               <span className="val">final URL, status, type, bytes, SHA-256, excerpt</span>
             </li>
             <li>
-              <span>publisher</span>
+              <span>signer</span>
               <span className="val">{publisherAddress}</span>
             </li>
           </ul>

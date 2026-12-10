@@ -12,8 +12,9 @@ export function ReceiptPageClient({
 }) {
   return (
     <>
-      <ReceiptLedger itemId={itemId} />
-      <UnlockPanel itemId={itemId} price6={price6} />
+      <ReceiptLedger itemId={itemId}>
+        <UnlockPanel itemId={itemId} price6={price6} />
+      </ReceiptLedger>
     </>
   );
 }

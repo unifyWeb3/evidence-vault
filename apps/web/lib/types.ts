@@ -3,6 +3,22 @@ export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue
 
 export type EvidenceKind = "onchain-receipt" | "document" | "dataset" | "url";
 
+/**
+ * Editorial desks used to group vault items. The value is hash-committed with
+ * the rest of the packet, so a category cannot be swapped after publication.
+ */
+export const EVIDENCE_CATEGORIES = [
+  "On-Chain Accounting",
+  "Market Structure",
+  "Flow Research",
+  "Protocol Security",
+  "General",
+] as const;
+
+export type EvidenceCategory = (typeof EVIDENCE_CATEGORIES)[number];
+
+export const DEFAULT_CATEGORY: EvidenceCategory = "General";
+
 export type EvidenceItem = {
   id: string;
   kind: EvidenceKind;
@@ -26,6 +42,7 @@ export type EvidencePacket = {
     claim: string;
     horizon: string;
     confidenceBps: number;
+    category?: EvidenceCategory;
   };
   evidence: EvidenceItem[];
   methodology: string[];
@@ -40,6 +57,7 @@ export type DraftInput = {
   confidenceBps: number;
   thesisBody: string;
   unlockPrice6: string;
+  category?: EvidenceCategory;
   evidence: Array<{
     kind: EvidenceKind;
     source: string;
@@ -62,6 +80,7 @@ export type DraftStatus =
   | "uploaded"
   | "verifying"
   | "verified"
+  | "awaiting_signature"
   | "broadcasting"
   | "broadcast"
   | "published"

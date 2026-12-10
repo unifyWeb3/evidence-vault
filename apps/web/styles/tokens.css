@@ -1,25 +1,58 @@
+/* ==========================================================================
+   Evidence Vault — editorial light design tokens
+   A Swiss-grid, paper-white system: off-white canvas, white cards, hairline
+   rules, near-black display type, and tabular monospace for every number,
+   hash, byte count and USDC amount.
+   ========================================================================== */
+
 :root {
-  --bg: #0a0b0d;
-  --surface: #101215;
-  --surface-raised: #15181c;
-  --line: #24282e;
-  --line-strong: #343a42;
-  --text: #f4f5f7;
-  --muted: #9aa1ab;
+  /* surfaces */
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f3f4f6;
+  --surface-tint: #f9fafb;
+
+  /* architectural hairlines */
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --line-dark: #0a0a0a;
+
+  /* type */
+  --text: #0a0a0a;
+  --text-soft: #1f2937;
+  --muted: #4b5563;
   --faint: #6b7280;
-  --verified: #b8f27a;
-  --pending: #f0c674;
-  --failed: #ff7a6e;
-  --focus: #8ab4ff;
+
+  /* proof states */
+  --verified: #047857;
+  --verified-soft: #ecfdf5;
+  --verified-line: #a7f3d0;
+  --failed: #b42318;
+  --failed-soft: #fef3f2;
+  --failed-line: #fecdca;
+  --pending: #b54708;
+  --pending-soft: #fffaeb;
+  --pending-line: #fedf89;
+  --focus: #1d4ed8;
 
   --font-sans: var(--font-sans-loaded), ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif;
   --font-mono: var(--font-mono-loaded), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  --radius: 2px;
+  --radius: 3px;
   --measure: 1240px;
-  --ease: 120ms;
+  --ease: 140ms;
+
+  --step-1: 4px;
+  --step-2: 8px;
+  --step-3: 12px;
+  --step-4: 16px;
+  --step-5: 24px;
+  --step-6: 32px;
+  --step-7: 48px;
+  --step-8: 72px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -40,8 +73,15 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image: linear-gradient(to bottom, #ffffff 0, #fafafa 220px);
+  background-repeat: no-repeat;
 }
 
 a {
@@ -63,7 +103,8 @@ select {
 }
 
 ::selection {
-  background: #2b3440;
+  background: #dbeafe;
+  color: #0a0a0a;
 }
 
 code,
@@ -75,10 +116,11 @@ pre,
 
 .micro {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
+  font-weight: 500;
 }
 
 .num {

@@ -54,6 +54,13 @@ export function Masthead() {
           >
             Vault
           </Link>
+          <Link
+            className="masthead-link"
+            href="/docs"
+            aria-current={pathname === "/docs" ? "page" : undefined}
+          >
+            Docs
+          </Link>
           <a
             className="masthead-link"
             href={`https://explorer.testnet.arc.io/address/${VAULT_ADDRESS}`}

@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { getDraft, getJob } from "@/lib/db";
-import { getSession } from "@/lib/session";
+import { canPublish, getSession } from "@/lib/session";
 import { createJob, updateJob } from "@/lib/db";
 import {
   isPublishRunning,
+  JobFailure,
+  linkPublishedItem,
   runPublishJob,
   setPublishTestHook,
   startPublishJob,
@@ -13,10 +15,13 @@ import { ensureHydrated, flushState } from "@/lib/persistence";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
+const TX_RE = /^0x[0-9a-fA-F]{64}$/;
+
 export async function POST(req: Request) {
   await ensureHydrated();
   const session = getSession(req);
-  if (!session || session.kind !== "publisher") {
+  const walletMode = Boolean(session && session.kind === "wallet");
+  if (!session || (!canPublish(session) && !walletMode)) {
     return NextResponse.json({ error: "PUBLISHER_SESSION_REQUIRED" }, { status: 403 });
   }
 
@@ -26,7 +31,11 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "INVALID_JSON" }, { status: 400 });
   }
-  const { draftId, simulate } = body as { draftId?: unknown; simulate?: unknown };
+  const { draftId, simulate, txHash } = body as {
+    draftId?: unknown;
+    simulate?: unknown;
+    txHash?: unknown;
+  };
   if (typeof draftId !== "string" || draftId.length === 0) {
     return NextResponse.json({ error: "DRAFT_ID_REQUIRED" }, { status: 400 });
   }
@@ -43,6 +52,44 @@ export async function POST(req: Request) {
       itemId: draft.item_id,
       pollUrl: `/api/publish/${draftId}`,
     });
+  }
+
+  // Wallet mode: the publisher already signed `publishItem` in their own
+  // wallet. The server only confirms the mined transaction and links the item.
+  if (walletMode) {
+    if (typeof txHash !== "string" || !TX_RE.test(txHash)) {
+      return NextResponse.json({ error: "TX_HASH_REQUIRED" }, { status: 400 });
+    }
+    if (!draft.morse_blob_id || !draft.evidence_hash) {
+      return NextResponse.json({ error: "EVIDENCE_NOT_PREPARED" }, { status: 409 });
+    }
+    try {
+      const itemId = await linkPublishedItem(
+        draftId,
+        txHash as `0x${string}`,
+        session.address,
+      );
+      const current = getDraft(draftId);
+      return NextResponse.json({
+        draftId,
+        jobStatus: current?.status ?? "published",
+        itemId,
+        txHash,
+        pollUrl: `/api/publish/${draftId}`,
+      });
+    } catch (error) {
+      if (error instanceof JobFailure) {
+        return NextResponse.json(
+          { error: error.code, message: error.detail, draftId, pollUrl: `/api/publish/${draftId}` },
+          { status: 409 },
+        );
+      }
+      console.error("[publish] wallet link failed", error);
+      return NextResponse.json(
+        { error: "LINK_FAILED", message: error instanceof Error ? error.message : "Link failed" },
+        { status: 500 },
+      );
+    }
   }
 
   if (simulate !== undefined && process.env.ALLOW_TEST_HOOKS !== "1") {

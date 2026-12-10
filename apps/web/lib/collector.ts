@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import dns from "node:dns/promises";
 import { serverEnv } from "./env";
 import { ARC_EXPLORER } from "./arc";
-import type { DraftInput, JsonValue } from "./types";
+import { DEFAULT_CATEGORY, type DraftInput, type EvidenceCategory, type JsonValue } from "./types";
 
 export class CollectorError extends Error {
   code: string;
@@ -33,6 +33,7 @@ export type CollectorInput = {
   unlockPrice6: string;
   horizon?: string;
   confidenceBps?: number;
+  category?: EvidenceCategory;
   targets: LiveTarget[];
 };
 
@@ -448,6 +449,7 @@ export async function collectLiveEvidence(
     confidenceBps: input.confidenceBps ?? 7000,
     thesisBody: input.thesisBody,
     unlockPrice6: input.unlockPrice6,
+    category: input.category ?? DEFAULT_CATEGORY,
     evidence: captured.map((entry) => entry.evidence),
     methodology: [
       `Live targets were fetched server-side at capture time and encoded once with canon-json-1.`,

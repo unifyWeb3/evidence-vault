@@ -70,6 +70,9 @@ export const serverEnv = {
   get publisherPassphrase() {
     return requireEnv("PUBLISHER_PASSPHRASE");
   },
+  get judgeDemoMode() {
+    return envFlag("JUDGE_DEMO_MODE");
+  },
   get demoMode() {
     return envFlag("DEMO_MODE");
   },

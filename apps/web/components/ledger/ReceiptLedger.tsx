@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { StatusMark } from "@/components/ui/StatusMark";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { LiveVerifierPanel, useLiveVerification } from "./LiveVerifier";
 import { EvidenceSources } from "./EvidenceSources";
+import { TamperLab } from "./TamperLab";
 import { TrackRecord, type TrackRecordData } from "./TrackRecord";
 import type { EvidencePacket } from "@/lib/types";
 
@@ -100,7 +101,13 @@ function isStale(checkedAt: string): boolean {
   return Date.now() - timestamp > 300_000;
 }
 
-export function ReceiptLedger({ itemId }: { itemId: string }) {
+export function ReceiptLedger({
+  itemId,
+  children,
+}: {
+  itemId: string;
+  children?: ReactNode;
+}) {
   const [data, setData] = useState<ReceiptPayload | null>(null);
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -141,7 +148,10 @@ export function ReceiptLedger({ itemId }: { itemId: string }) {
     <>
       <div className={VERDICT_CLASS[data.verdict]}>
         <div className="verdict-label">
-          <StatusMark state={data.verdict} />
+          <StatusMark
+            state={data.verdict}
+            label={data.verdict === "MATCH" ? "VERIFIED MATCH" : undefined}
+          />
         </div>
         <p>{VERDICT_COPY[data.verdict]}</p>
         {data.error ? (
@@ -151,9 +161,11 @@ export function ReceiptLedger({ itemId }: { itemId: string }) {
         ) : null}
       </div>
 
+      <EvidenceSources packet={data.packet} />
+
       <div className="ledger">
         <div className="ledger-row">
-          <div className="ledger-label">Arc commitment</div>
+          <div className="ledger-label">Arc Commitment</div>
           <div className="ledger-value">
             <span className="primary">keccak256(evidence) = {data.arc.evidenceHash}</span>
             <span className="secondary">contract {data.arc.contract}</span>
@@ -181,7 +193,7 @@ export function ReceiptLedger({ itemId }: { itemId: string }) {
         </div>
 
         <div className="ledger-row">
-          <div className="ledger-label">Morse entry</div>
+          <div className="ledger-label">Morse/Sui Entry</div>
           <div className="ledger-value">
             <span className="primary">
               entry {data.morse.entryId || "unavailable"}
@@ -206,7 +218,7 @@ export function ReceiptLedger({ itemId }: { itemId: string }) {
         </div>
 
         <div className="ledger-row">
-          <div className="ledger-label">Walrus blob</div>
+          <div className="ledger-label">Walrus Blob</div>
           <div className="ledger-value">
             <span className="primary">{data.arc.walrusBlobId || "unavailable"}</span>
             <span className="secondary">
@@ -240,7 +252,7 @@ export function ReceiptLedger({ itemId }: { itemId: string }) {
         </div>
 
         <div className="ledger-row">
-          <div className="ledger-label">Live recompute</div>
+          <div className="ledger-label">Live Keccak-256 Check</div>
           <div className="ledger-value">
             <span className="primary">keccak256(fetched bytes) = {data.recompute.hash ?? "unavailable"}</span>
             <span className="secondary">
@@ -274,7 +286,9 @@ export function ReceiptLedger({ itemId }: { itemId: string }) {
 
       <LiveVerifierPanel {...live} />
 
-      <EvidenceSources packet={data.packet} />
+      <TamperLab blobId={data.arc.walrusBlobId} arcEvidenceHash={data.arc.evidenceHash} />
+
+      {children}
 
       <TrackRecord creator={data.creator} record={data.trackRecord} />
 

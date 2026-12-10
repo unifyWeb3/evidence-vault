@@ -1,5 +1,5 @@
 import { keccak256 } from "./hash";
-import type { DraftInput, EvidencePacket } from "./types";
+import { DEFAULT_CATEGORY, type DraftInput, type EvidencePacket } from "./types";
 
 /**
  * canon-json-1: deterministic JSON used as the single hashed preimage.
@@ -87,6 +87,7 @@ export function buildEvidencePacket(args: {
       claim: input.claim,
       horizon: input.horizon,
       confidenceBps: input.confidenceBps,
+      category: input.category ?? DEFAULT_CATEGORY,
     },
     evidence: input.evidence.map((item, index) => {
       const base = {

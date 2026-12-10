@@ -31,11 +31,9 @@ export function PublisherGate({ onAuthorized }: { onAuthorized: (address: string
   }
 
   return (
-    <form className="panel" style={{ padding: 20, marginBottom: 28 }} onSubmit={submit}>
-      <div className="section-head" style={{ marginBottom: 12 }}>
-        <h2>Publisher access</h2>
-      </div>
-      <p className="hint" style={{ marginTop: 0, marginBottom: 14 }}>
+    <form className="access-card" onSubmit={submit}>
+      <h2>Publisher access</h2>
+      <p>
         The studio signs Arc transactions with the server-held publisher key. Authorize with the
         publisher passphrase to continue.
       </p>
@@ -52,7 +50,7 @@ export function PublisherGate({ onAuthorized }: { onAuthorized: (address: string
         />
         {error ? <p className="error-text">{error}</p> : null}
       </div>
-      <button className="btn btn-primary" type="submit" disabled={busy || passphrase.length === 0}>
+      <button className="btn" type="submit" disabled={busy || passphrase.length === 0}>
         {busy ? "Authorizing…" : "Authorize publisher"}
       </button>
     </form>

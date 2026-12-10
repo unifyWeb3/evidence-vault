@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { DEFAULT_CATEGORY, type EvidenceCategory } from "@/lib/types";
 
 export type EvidenceDraft = {
   kind: "onchain-receipt" | "document" | "dataset" | "url";
@@ -14,6 +15,7 @@ export type EvidenceDraft = {
 export type PublishFormState = {
   displayName: string;
   title: string;
+  category: EvidenceCategory;
   claim: string;
   horizon: string;
   confidenceBps: string;
@@ -42,6 +44,7 @@ export type PipelineSnapshot = {
 export const EMPTY_FORM: PublishFormState = {
   displayName: "Evidence Vault research desk",
   title: "",
+  category: DEFAULT_CATEGORY,
   claim: "",
   horizon: "",
   confidenceBps: "7000",

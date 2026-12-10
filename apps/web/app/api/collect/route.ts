@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/session";
+import { canPublish, getSession } from "@/lib/session";
 import { collectLiveEvidence, CollectorError, type LiveTarget } from "@/lib/collector";
 import { parseDraftInput, ValidationError } from "@/lib/validation";
 import { createDraftRecord } from "@/lib/drafts";
 import { ensureHydrated, flushState } from "@/lib/persistence";
+import { prepareEvidence } from "@/lib/jobs/publish";
+import { EVIDENCE_CATEGORIES, type EvidenceCategory } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -31,10 +33,20 @@ function parseTargets(value: unknown): LiveTarget[] {
   });
 }
 
+function parseCategory(value: unknown): EvidenceCategory | undefined {
+  if (value === undefined || value === null || value === "") return undefined;
+  const text = String(value);
+  if (!(EVIDENCE_CATEGORIES as readonly string[]).includes(text)) {
+    throw new CollectorError("CATEGORY_INVALID", `Unknown category: ${text}`);
+  }
+  return text as EvidenceCategory;
+}
+
 export async function POST(req: Request) {
   await ensureHydrated();
   const session = getSession(req);
-  if (!session || session.kind !== "publisher") {
+  const walletMode = Boolean(session && session.kind === "wallet");
+  if (!session || (!canPublish(session) && !walletMode)) {
     return NextResponse.json({ error: "PUBLISHER_SESSION_REQUIRED" }, { status: 403 });
   }
 
@@ -59,6 +71,7 @@ export async function POST(req: Request) {
         input.confidenceBps === undefined || input.confidenceBps === ""
           ? undefined
           : Number(input.confidenceBps),
+      category: parseCategory(input.category),
       targets,
     });
 
@@ -66,11 +79,32 @@ export async function POST(req: Request) {
     const { draftId, thesisHash } = createDraftRecord(parsed, session.address);
     await flushState();
 
+    // Wallet mode stops before the Arc call: the evidence is pinned on Walrus
+    // and the exact commit arguments are returned so the publisher's wallet can
+    // sign `publishItem` itself.
+    if (walletMode) {
+      const commit = await prepareEvidence(draftId);
+      return NextResponse.json(
+        {
+          draftId,
+          thesisHash,
+          unlockPrice6: parsed.unlockPrice6,
+          category: parsed.category,
+          sources,
+          capturedAt: new Date().toISOString(),
+          commit,
+          pollUrl: `/api/publish/${draftId}`,
+        },
+        { status: 201 },
+      );
+    }
+
     return NextResponse.json(
       {
         draftId,
         thesisHash,
         unlockPrice6: parsed.unlockPrice6,
+        category: parsed.category,
         sources,
         capturedAt: new Date().toISOString(),
         pollUrl: `/api/publish/${draftId}`,
