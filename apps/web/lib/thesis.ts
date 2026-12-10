@@ -2,6 +2,7 @@ import { getDraftByItemId } from "./db";
 import { getItem, isUnlocked } from "./arc";
 import { decryptThesis } from "./session";
 import { keccak256Utf8 } from "./hash";
+import { ensureHydrated } from "./persistence";
 
 export type ThesisRelease =
   | {
@@ -18,6 +19,7 @@ export type ThesisRelease =
     };
 
 export async function releaseThesis(itemId: number, buyer: `0x${string}`): Promise<ThesisRelease> {
+  await ensureHydrated();
   let item;
   try {
     item = await getItem(itemId);

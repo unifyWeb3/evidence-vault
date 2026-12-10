@@ -169,7 +169,7 @@ CREATE INDEX IF NOT EXISTS items_created_idx ON items(published_at DESC);
 
 type GlobalWithDb = typeof globalThis & { __evidenceVaultDb?: DatabaseSync };
 
-function dbPath(): string {
+export function dbFilePath(): string {
   const dataDir = process.env.DATA_DIR ?? path.join(process.cwd(), "data");
   fs.mkdirSync(dataDir, { recursive: true });
   return process.env.DATABASE_PATH ?? path.join(dataDir, "evidence-vault.db");
@@ -178,7 +178,7 @@ function dbPath(): string {
 export function getDb(): DatabaseSync {
   const globalRef = globalThis as GlobalWithDb;
   if (globalRef.__evidenceVaultDb) return globalRef.__evidenceVaultDb;
-  const db = new DatabaseSync(dbPath());
+  const db = new DatabaseSync(dbFilePath());
   db.exec(SCHEMA);
   globalRef.__evidenceVaultDb = db;
   return db;

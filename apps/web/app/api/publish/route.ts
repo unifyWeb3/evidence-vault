@@ -2,9 +2,19 @@ import { NextResponse } from "next/server";
 import { getDraft, getJob } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { createJob, updateJob } from "@/lib/db";
-import { isPublishRunning, setPublishTestHook, startPublishJob } from "@/lib/jobs/publish";
+import {
+  isPublishRunning,
+  runPublishJob,
+  setPublishTestHook,
+  startPublishJob,
+} from "@/lib/jobs/publish";
+import { ensureHydrated, flushState } from "@/lib/persistence";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 300;
 
 export async function POST(req: Request) {
+  await ensureHydrated();
   const session = getSession(req);
   if (!session || session.kind !== "publisher") {
     return NextResponse.json({ error: "PUBLISHER_SESSION_REQUIRED" }, { status: 403 });
@@ -50,6 +60,24 @@ export async function POST(req: Request) {
     createJob(draftId, "queued", "serialize");
   } else {
     updateJob(draftId, "queued", job.step);
+  }
+
+  // Serverless functions freeze once the response is sent, so on Vercel the
+  // pipeline runs inline and the client polls the final state. Local dev keeps
+  // the asynchronous 202 behavior.
+  if (process.env.SYNC_PUBLISH === "1") {
+    try {
+      await runPublishJob(draftId);
+    } finally {
+      await flushState();
+    }
+    const current = getDraft(draftId);
+    return NextResponse.json({
+      draftId,
+      jobStatus: current?.status ?? "unknown",
+      itemId: current?.item_id ?? null,
+      pollUrl: `/api/publish/${draftId}`,
+    });
   }
 
   if (!isPublishRunning(draftId)) {

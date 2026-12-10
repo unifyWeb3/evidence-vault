@@ -2,8 +2,10 @@ import { NextResponse } from "next/server";
 import { getDraft, getJob } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { explorerTx } from "@/lib/arc";
+import { ensureHydrated } from "@/lib/persistence";
 
 export async function GET(req: Request, { params }: { params: Promise<{ draftId: string }> }) {
+  await ensureHydrated();
   const session = getSession(req);
   if (!session || session.kind !== "publisher") {
     return NextResponse.json({ error: "PUBLISHER_SESSION_REQUIRED" }, { status: 403 });

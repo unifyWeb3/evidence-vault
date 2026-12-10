@@ -2,6 +2,7 @@ import { listItems } from "./db";
 import { getBlockNumber } from "./arc";
 import { fetchBlobWithRetry } from "./walrus";
 import { keccak256 } from "./hash";
+import { ensureHydrated } from "./persistence";
 import type { ReceiptVerdict } from "./types";
 
 export type FeedItem = {
@@ -23,6 +24,7 @@ export type FeedData = {
 };
 
 export async function buildFeed(): Promise<FeedData> {
+  await ensureHydrated();
   const items = listItems();
   let asOfBlock: number | null = null;
   let arcReachable = true;

@@ -8,6 +8,7 @@ import { fetchBlobWithRetry } from "../walrus";
 import { getBlobMetadata } from "../sui";
 import { MorseError, reconcileEntry, uploadPreimage } from "../morse";
 import { broadcastPublishItem, waitForPublishReceipt } from "../arc";
+import { flushState } from "../persistence";
 import type { StoredDraftInput } from "../types";
 
 class JobFailure extends Error {
@@ -274,6 +275,9 @@ export async function runPublishJob(draftId: string): Promise<void> {
         error_detail: null,
       });
       draft = getDraft(draftId)!;
+      // Persist the tx hash before doing anything else: a retry must never
+      // broadcast a second publishItem transaction.
+      await flushState();
       console.log(`[publish ${draftId}] arc broadcast ${txHash}`);
     } catch (error) {
       fail(
@@ -337,6 +341,7 @@ export async function runPublishJob(draftId: string): Promise<void> {
       error_detail: null,
     });
     updateJob(draftId, "published", "done");
+    await flushState();
     console.log(`[publish ${draftId}] published item ${result.itemId} block ${result.blockNumber}`);
   } catch (error) {
     if (error instanceof JobFailure) {

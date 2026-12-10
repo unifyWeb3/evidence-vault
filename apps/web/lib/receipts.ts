@@ -1,10 +1,17 @@
+import { parseAbiItem } from "viem";
 import { getDraftByItemId, getItem as getItemRow } from "./db";
-import { getItem as getItemOnChain, type ChainItem } from "./arc";
+import { arcPublicClient, getItem as getItemOnChain, type ChainItem } from "./arc";
 import { fetchBlobWithRetry } from "./walrus";
 import { keccak256 } from "./hash";
 import { getBlobMetadata } from "./sui";
-import { ARC_CHAIN_ID, ARC_VAULT_ADDRESS, MORSE_PUBLICATION_ID } from "./constants";
-import type { ReceiptVerdict } from "./types";
+import {
+  ARC_CHAIN_ID,
+  ARC_DEPLOY_BLOCK,
+  ARC_VAULT_ADDRESS,
+  MORSE_PUBLICATION_ID,
+} from "./constants";
+import { ensureHydrated } from "./persistence";
+import type { EvidencePacket, ReceiptVerdict } from "./types";
 
 export type ReceiptData = {
   itemId: string;
@@ -53,9 +60,77 @@ export type ReceiptData = {
     matchesArc: boolean | null;
     checkedAt: string;
   };
+  packet: EvidencePacket | null;
+  trackRecord: {
+    published: number;
+    unlocks: number;
+    earned6: string;
+    latest: Array<{ itemId: number; title: string; publishedAt: number }>;
+    error: string | null;
+  };
   verdict: ReceiptVerdict;
   error: { code: string; message: string } | null;
 };
+
+const ITEM_PUBLISHED = parseAbiItem(
+  "event ItemPublished(uint256 indexed itemId, address indexed creator, bytes32 evidenceHash, bytes32 thesisHash, string morseEntryId, string walrusBlobId, uint64 unlockPrice6, string title)",
+);
+const THESIS_UNLOCKED = parseAbiItem(
+  "event ThesisUnlocked(uint256 indexed itemId, address indexed buyer, address indexed creator, uint64 price6)",
+);
+
+async function buildTrackRecord(creator: `0x${string}`): Promise<ReceiptData["trackRecord"]> {
+  try {
+    const client = arcPublicClient();
+    const [published, unlocks] = await Promise.all([
+      client.getLogs({
+        address: ARC_VAULT_ADDRESS,
+        event: ITEM_PUBLISHED,
+        args: { creator },
+        fromBlock: BigInt(ARC_DEPLOY_BLOCK),
+        toBlock: "latest",
+      }),
+      client.getLogs({
+        address: ARC_VAULT_ADDRESS,
+        event: THESIS_UNLOCKED,
+        args: { creator },
+        fromBlock: BigInt(ARC_DEPLOY_BLOCK),
+        toBlock: "latest",
+      }),
+    ]);
+
+    const earned = unlocks.reduce((sum, log) => sum + (log.args.price6 ?? 0n), 0n);
+    const latestLogs = published.slice(-5).reverse();
+    const latest = await Promise.all(
+      latestLogs.map(async (log) => {
+        let publishedAt = 0;
+        if (log.blockNumber !== null) {
+          try {
+            const block = await client.getBlock({ blockNumber: log.blockNumber });
+            publishedAt = Number(block.timestamp);
+          } catch {
+            // Keep zero; the title and item link are still correct.
+          }
+        }
+        return {
+          itemId: Number(log.args.itemId ?? 0n),
+          title: log.args.title ?? "",
+          publishedAt,
+        };
+      }),
+    );
+
+    return { published: published.length, unlocks: unlocks.length, earned6: earned.toString(), latest, error: null };
+  } catch (error) {
+    return {
+      published: 0,
+      unlocks: 0,
+      earned6: "0",
+      latest: [],
+      error: error instanceof Error ? error.message : "Arc event history unavailable",
+    };
+  }
+}
 
 function fromDbRow(itemId: number, row: NonNullable<ReturnType<typeof getItemRow>>): ChainItem {
   return {
@@ -73,6 +148,7 @@ function fromDbRow(itemId: number, row: NonNullable<ReturnType<typeof getItemRow
 }
 
 export async function buildReceipt(itemId: number): Promise<ReceiptData | null> {
+  await ensureHydrated();
   const dbRow = getItemRow(itemId);
   const draft = getDraftByItemId(itemId);
 
@@ -126,6 +202,8 @@ export async function buildReceipt(itemId: number): Promise<ReceiptData | null> 
         },
         localPreimage: { available: false, bytes: null, hash: null, matchesArc: null },
         recompute: { algorithm: "keccak256", hash: null, matchesArc: null, checkedAt: new Date().toISOString() },
+        packet: null,
+        trackRecord: { published: 0, unlocks: 0, earned6: "0", latest: [], error: arcError },
         verdict: "ARC_UNREACHABLE",
         error: { code: "ARC_UNREACHABLE", message: arcError ?? "Arc RPC unreachable" },
       };
@@ -170,6 +248,20 @@ export async function buildReceipt(itemId: number): Promise<ReceiptData | null> 
   const blobMeta = draft?.morse_blob_object_id ? await getBlobMetadata(draft.morse_blob_object_id, 4_000) : null;
 
   let blockNumber: number | null = draft?.arc_block ?? null;
+
+  let packet: EvidencePacket | null = null;
+  if (blob?.bytes) {
+    try {
+      const parsed = JSON.parse(new TextDecoder().decode(blob.bytes)) as EvidencePacket;
+      if (parsed && parsed.schema === "evidence-vault/v1" && Array.isArray(parsed.evidence)) {
+        packet = parsed;
+      }
+    } catch {
+      // The raw bytes are still covered by the hash; only the source cards are lost.
+    }
+  }
+
+  const trackRecord = await buildTrackRecord(item.creator);
 
   return {
     itemId: String(itemId),
@@ -218,6 +310,8 @@ export async function buildReceipt(itemId: number): Promise<ReceiptData | null> 
       matchesArc: fetchedHash ? fetchedHash.toLowerCase() === item.evidenceHash.toLowerCase() : null,
       checkedAt,
     },
+    packet,
+    trackRecord,
     verdict,
     error,
   };

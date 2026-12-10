@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { StatusMark } from "@/components/ui/StatusMark";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { LiveVerifierPanel, useLiveVerification } from "./LiveVerifier";
+import { EvidenceSources } from "./EvidenceSources";
+import { TrackRecord, type TrackRecordData } from "./TrackRecord";
+import type { EvidencePacket } from "@/lib/types";
 
 export type ReceiptPayload = {
   itemId: string;
@@ -51,6 +55,8 @@ export type ReceiptPayload = {
     matchesArc: boolean | null;
     checkedAt: string;
   };
+  packet: EvidencePacket | null;
+  trackRecord: TrackRecordData;
   verdict: "MATCH" | "PREIMAGE_UNAVAILABLE" | "HASH_MISMATCH" | "ARC_UNREACHABLE";
   error: { code: string; message: string } | null;
 };
@@ -98,6 +104,7 @@ export function ReceiptLedger({ itemId }: { itemId: string }) {
   const [data, setData] = useState<ReceiptPayload | null>(null);
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const live = useLiveVerification(itemId);
 
   const load = useCallback(async () => {
     setChecking(true);
@@ -249,12 +256,27 @@ export function ReceiptLedger({ itemId }: { itemId: string }) {
             </span>
           </div>
           <div className="ledger-action">
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => void live.run()}
+              disabled={live.running}
+              title="Runs eth_call against the Arc RPC and fetches the blob from Walrus directly in this browser"
+            >
+              {live.running ? "Verifying…" : "Re-verify Live"}
+            </button>
             <button type="button" className="btn btn-sm" onClick={() => void load()} disabled={checking}>
-              {checking ? "Checking…" : "Re-verify Live"}
+              {checking ? "Checking…" : "Refresh"}
             </button>
           </div>
         </div>
       </div>
+
+      <LiveVerifierPanel {...live} />
+
+      <EvidenceSources packet={data.packet} />
+
+      <TrackRecord creator={data.creator} record={data.trackRecord} />
 
       <div className="disclosure">
         <h2>Scope of this receipt</h2>

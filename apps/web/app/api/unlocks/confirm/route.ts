@@ -4,10 +4,12 @@ import { getSession } from "@/lib/session";
 import { verifyUnlockReceipt, isUnlocked, getItem } from "@/lib/arc";
 import { upsertUnlock, getUnlock } from "@/lib/db";
 import { releaseThesis } from "@/lib/thesis";
+import { ensureHydrated, flushState } from "@/lib/persistence";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  await ensureHydrated();
   const session = getSession(req);
   if (!session) {
     return NextResponse.json({ error: "SESSION_REQUIRED" }, { status: 403 });
@@ -59,6 +61,7 @@ export async function POST(req: Request) {
     txHash,
     price6: verification.price6!.toString(),
   });
+  await flushState();
 
   const release = await releaseThesis(numericItemId, session.address);
   if (!release.ok) {

@@ -6,6 +6,7 @@ export const ARC_VAULT_ADDRESS = (process.env.NEXT_PUBLIC_ARC_VAULT_ADDRESS ??
 export const USDC_ADDRESS = (process.env.NEXT_PUBLIC_USDC_ADDRESS ??
   "0x3600000000000000000000000000000000000000") as `0x${string}`;
 
+export const ARC_DEPLOY_BLOCK = 76400624;
 export const ARC_EXPLORER = "https://explorer.testnet.arc.io";
 export const WALRUS_AGGREGATOR = "https://aggregator.walrus-testnet.walrus.space";
 export const MORSE_PUBLICATION_ID = "0x0a74c7526ec3e2c6a40e7fc45953c11852b4d4a79cfe5f478f3e5088dfaf3122";

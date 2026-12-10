@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
-import { randomUUID } from "node:crypto";
-import { insertDraft } from "@/lib/db";
 import { getSession } from "@/lib/session";
-import { encryptThesis } from "@/lib/session";
-import { keccak256Utf8 } from "@/lib/hash";
 import { parseDraftInput, ValidationError } from "@/lib/validation";
+import { createDraftRecord } from "@/lib/drafts";
+import { ensureHydrated, flushState } from "@/lib/persistence";
 
 export async function POST(req: Request) {
+  await ensureHydrated();
   const session = getSession(req);
   if (!session || session.kind !== "publisher") {
     return NextResponse.json({ error: "PUBLISHER_SESSION_REQUIRED" }, { status: 403 });
@@ -29,18 +28,8 @@ export async function POST(req: Request) {
     throw error;
   }
 
-  const draftId = randomUUID();
-  const thesisHash = keccak256Utf8(input.thesisBody);
-  const { thesisBody: _thesisBody, ...stored } = input;
-  insertDraft({
-    id: draftId,
-    authorAddress: session.address,
-    title: input.title,
-    thesisBodyEncrypted: encryptThesis(input.thesisBody),
-    thesisHash,
-    evidenceInput: JSON.stringify(stored),
-    unlockPrice6: input.unlockPrice6,
-  });
+  const { draftId, thesisHash } = createDraftRecord(input, session.address);
+  await flushState();
 
   return NextResponse.json(
     { draftId, status: "draft", thesisHash, unlockPrice6: input.unlockPrice6 },

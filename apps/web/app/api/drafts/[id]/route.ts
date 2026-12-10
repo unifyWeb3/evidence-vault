@@ -3,8 +3,10 @@ import { getDraft, updateDraftContent } from "@/lib/db";
 import { getSession, encryptThesis } from "@/lib/session";
 import { keccak256Utf8 } from "@/lib/hash";
 import { parseDraftInput, ValidationError } from "@/lib/validation";
+import { ensureHydrated, flushState } from "@/lib/persistence";
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  await ensureHydrated();
   const session = getSession(req);
   if (!session || session.kind !== "publisher") {
     return NextResponse.json({ error: "PUBLISHER_SESSION_REQUIRED" }, { status: 403 });
@@ -43,5 +45,6 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     evidenceInput: JSON.stringify(stored),
     unlockPrice6: input.unlockPrice6,
   });
+  await flushState();
   return NextResponse.json({ draftId: id, status: "draft" });
 }

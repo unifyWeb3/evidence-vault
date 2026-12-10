@@ -5,6 +5,7 @@ import { serverEnv } from "@/lib/env";
 import { unlockWithKey, verifyUnlockReceipt, isUnlocked, getItem } from "@/lib/arc";
 import { upsertUnlock } from "@/lib/db";
 import { releaseThesis } from "@/lib/thesis";
+import { ensureHydrated, flushState } from "@/lib/persistence";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ export const dynamic = "force-dynamic";
  * behind DEMO_MODE and a signed-in demo-buyer session.
  */
 export async function POST(req: Request) {
+  await ensureHydrated();
   if (!serverEnv.demoMode || !serverEnv.demoBuyerPrivateKey) {
     return NextResponse.json({ error: "DEMO_DISABLED" }, { status: 404 });
   }
@@ -66,6 +68,7 @@ export async function POST(req: Request) {
     txHash,
     price6: price6.toString(),
   });
+  await flushState();
 
   const release = await releaseThesis(itemId, session.address);
   if (!release.ok) {

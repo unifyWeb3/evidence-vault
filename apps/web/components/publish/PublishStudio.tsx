@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { EvidenceRepeater } from "./EvidenceRepeater";
 import { CommitmentPipeline } from "./CommitmentPipeline";
+import { LiveCollector } from "./LiveCollector";
 import {
   EMPTY_FORM,
   formatUsdc,
@@ -13,6 +14,7 @@ import {
 
 export function PublishStudio({ publisherAddress }: { publisherAddress: string }) {
   const [form, setForm] = useState<PublishFormState>(EMPTY_FORM);
+  const [mode, setMode] = useState<"raw" | "live">("raw");
   const [reviewing, setReviewing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -100,6 +102,31 @@ export function PublishStudio({ publisherAddress }: { publisherAddress: string }
   }
 
   return (
+    <div>
+      <div className="mode-tabs" role="tablist" aria-label="Publish mode">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "raw"}
+          className={`mode-tab${mode === "raw" ? " active" : ""}`}
+          onClick={() => setMode("raw")}
+        >
+          Raw evidence
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "live"}
+          className={`mode-tab${mode === "live" ? " active" : ""}`}
+          onClick={() => setMode("live")}
+        >
+          Collect Live Evidence
+        </button>
+      </div>
+
+      {mode === "live" ? (
+        <LiveCollector publisherAddress={publisherAddress} />
+      ) : (
     <div className="studio">
       <div>
         <section className="form-section">
@@ -306,6 +333,8 @@ export function PublishStudio({ publisherAddress }: { publisherAddress: string }
           </div>
         ) : null}
       </div>
+    </div>
+      )}
     </div>
   );
 }

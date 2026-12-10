@@ -7,6 +7,15 @@ import { serverEnv } from "./env";
 
 const requireFromApp = createRequire(path.join(process.cwd(), "package.json"));
 
+// Never executed. This literal dynamic import lets Next's output file tracer
+// discover the Morse CLI and its dependency graph (including the Walrus WASM
+// binding) so they are present in a serverless function bundle. The CLI is
+// still spawned as a child process by runMorse().
+function traceMorsePackage(): Promise<unknown> {
+  return import("@arcadiasystems/morse-cli/dist/index.js");
+}
+void traceMorsePackage;
+
 function cliEntry(): string {
   // Resolve from the app directory at runtime. A literal require.resolve() is
   // rewritten to a webpack module id inside Next's server bundle, which is not
