@@ -184,6 +184,22 @@ export function getDb(): DatabaseSync {
   return db;
 }
 
+/**
+ * Drop the cached connection so the file on disk can be replaced safely.
+ * SQLite keeps its own page cache per connection; overwriting the file under
+ * an open handle leaves that handle serving the old database.
+ */
+export function closeDb(): void {
+  const globalRef = globalThis as GlobalWithDb;
+  if (!globalRef.__evidenceVaultDb) return;
+  try {
+    globalRef.__evidenceVaultDb.close();
+  } catch {
+    // Already closed or failed mid-query; the file is replaced next anyway.
+  }
+  delete globalRef.__evidenceVaultDb;
+}
+
 export function nowIso(): string {
   return new Date().toISOString();
 }
