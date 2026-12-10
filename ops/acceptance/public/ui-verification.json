@@ -1,27 +1,58 @@
 {
-  "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
-  "ledgerRows": 4,
-  "sourceCards": 2,
-  "trackHeading": 1,
-  "rawToggle": 2,
-  "rawSnippet": "{\n  \"bytes\": 229184,\n  \"capturedAt\": \"2026-12-10T01:22:38.932Z\",\n  \"contentLength\": null,\n  \"contentType\": \"text/html; c",
-  "badge": "MATCH",
-  "doneSteps": 6,
-  "stepDetails": [
-    "✓Arc chain idchain 5042002706ms",
-    "✓Arc commitmenteth_call 0xb3C39e05… · 608 bytes204ms",
-    "✓Decode on-chain item0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D · Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei6ms",
-    "✓Fetch Walrus preimageHTTP 200 · 5,228 bytes519ms",
-    "✓Recompute keccak2560x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee29ms",
-    "✓Compare commitmentshash equals the Arc commitment"
+  "check": "browser-direct verification against the public deployment",
+  "at": "2026-12-10T07:07:51.834Z",
+  "base": "https://evidence-vault-one.vercel.app",
+  "results": [
+    {
+      "itemId": 5,
+      "badge": "MATCH",
+      "steps": 6,
+      "ledgerRows": 4,
+      "sourceCards": 2,
+      "rawToggle": 2,
+      "trackHeading": 1,
+      "sameOriginApiRequestsDuringVerification": 0,
+      "arcRpcRequests": 2,
+      "walrusRequests": 1
+    },
+    {
+      "itemId": 6,
+      "badge": "MATCH",
+      "steps": 6,
+      "ledgerRows": 4,
+      "sourceCards": 2,
+      "rawToggle": 2,
+      "trackHeading": 1,
+      "sameOriginApiRequestsDuringVerification": 0,
+      "arcRpcRequests": 2,
+      "walrusRequests": 1
+    },
+    {
+      "itemId": 2,
+      "badge": "HASH_MISMATCH",
+      "steps": 5,
+      "ledgerRows": 4,
+      "sourceCards": 3,
+      "rawToggle": 3,
+      "trackHeading": 1,
+      "sameOriginApiRequestsDuringVerification": 0,
+      "arcRpcRequests": 2,
+      "walrusRequests": 1
+    }
   ],
-  "apiRequests": [],
-  "arcRequests": 2,
-  "walrusRequests": 1,
-  "liveTabTitle": true,
-  "rawTab": true,
-  "consoleErrors": [
-    "Failed to load resource: the server responded with a status of 404 ()"
-  ],
-  "badResponses": []
+  "collector": {
+    "collectorVisible": true,
+    "rawTabVisible": true
+  },
+  "feed": {
+    "itemIds": [
+      6,
+      5,
+      4,
+      3,
+      1
+    ],
+    "asOfBlock": 76557578
+  },
+  "passed": true
 }

@@ -1,6 +1,6 @@
 # Submission — Evidence Vault
 
-Generated 2026-12-10T06:59:28.661Z from the public acceptance evidence in `ops/acceptance/public/`. Every identifier, hash, count, and duration below is copied from `ops/claims.json`.
+Generated 2026-12-10T07:17:12.403Z from the public acceptance evidence in `ops/acceptance/public/`. Every identifier, hash, count, and duration below is copied from `ops/claims.json`.
 
 ## Fields
 
@@ -48,7 +48,7 @@ A real unlock is on chain for item 4: buyer `0x246C408BAe6103151981d1a329D4Aa39d
 
 ## Zero-trust verification
 
-Browser: MATCH on item 5 in 6/6 steps, 0 same-origin `/api/` requests, 2 Arc RPC requests, 1 Walrus request.
+Browser: item 5 MATCH in 6 steps, item 6 MATCH in 6 steps, item 2 HASH_MISMATCH in 5 steps. Same-origin `/api/` calls during verification: 0, 0, 0.
 
 | CLI run | Verdict | Exit code |
 | --- | --- | --- |

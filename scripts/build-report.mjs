@@ -211,13 +211,22 @@ const cliOk =
   cliCheck.runs.find((entry) => entry.itemId === "999999")?.verdict === "ITEM_NOT_FOUND" &&
   cliCheck.runs.find((entry) => entry.itemId === "999999")?.exitCode === 1;
 
+const uiResults = uiVerification.results ?? [];
 const uiOk =
-  uiVerification.badge === "MATCH" &&
-  uiVerification.doneSteps === 6 &&
-  Array.isArray(uiVerification.apiRequests) &&
-  uiVerification.apiRequests.length === 0 &&
-  uiVerification.arcRequests >= 1 &&
-  uiVerification.walrusRequests >= 1;
+  uiVerification.passed === true &&
+  uiResults.length >= 3 &&
+  uiResults.every((entry) => {
+    const expected = entry.itemId === 2 ? "HASH_MISMATCH" : "MATCH";
+    return (
+      entry.badge === expected &&
+      entry.sameOriginApiRequestsDuringVerification === 0 &&
+      entry.arcRpcRequests >= 1 &&
+      entry.walrusRequests >= 1
+    );
+  }) &&
+  uiVerification.collector?.collectorVisible === true &&
+  uiVerification.collector?.rawTabVisible === true;
+const uiItem = (id) => uiResults.find((entry) => entry.itemId === id) ?? null;
 
 const demoFile = path.join(root, "ops", "demo", "demo.json");
 const demo = existsSync(demoFile) ? readJson("demo.json", path.join(root, "ops", "demo")) : null;
@@ -266,14 +275,25 @@ const claims = {
   },
   browserVerification: {
     itemId: 5,
-    verdict: uiVerification.badge,
-    steps: uiVerification.doneSteps,
-    ledgerRows: uiVerification.ledgerRows,
-    sourceCards: uiVerification.sourceCards,
-    sameOriginApiRequests: uiVerification.apiRequests.length,
-    arcRpcRequests: uiVerification.arcRequests,
-    walrusRequests: uiVerification.walrusRequests,
-    rawJsonToggles: uiVerification.rawToggle,
+    verdict: uiItem(5)?.badge ?? null,
+    steps: uiItem(5)?.steps ?? null,
+    ledgerRows: uiItem(5)?.ledgerRows ?? null,
+    sourceCards: uiItem(5)?.sourceCards ?? null,
+    sameOriginApiRequests: uiItem(5)?.sameOriginApiRequestsDuringVerification ?? null,
+    arcRpcRequests: uiItem(5)?.arcRpcRequests ?? null,
+    walrusRequests: uiItem(5)?.walrusRequests ?? null,
+    rawJsonToggles: uiItem(5)?.rawToggle ?? null,
+    results: uiResults.map((entry) => ({
+      itemId: entry.itemId,
+      verdict: entry.badge,
+      steps: entry.steps,
+      ledgerRows: entry.ledgerRows,
+      sourceCards: entry.sourceCards,
+      sameOriginApiRequests: entry.sameOriginApiRequestsDuringVerification,
+      arcRpcRequests: entry.arcRpcRequests,
+      walrusRequests: entry.walrusRequests,
+    })),
+    collector: uiVerification.collector ?? null,
     screenshots: [
       "ui/receipt5-verified.png",
       "ui/receipt5-verifier-panel.png",
@@ -377,8 +397,16 @@ lines.push("");
 lines.push("## Browser-direct verification");
 lines.push("");
 lines.push(
-  `On receipt 5, “Re-verify Live” ran ${claims.browserVerification.steps}/6 steps and returned ${claims.browserVerification.verdict}. It made ${claims.browserVerification.sameOriginApiRequests} same-origin \`/api/\` requests, ${claims.browserVerification.arcRpcRequests} requests to \`https://rpc.testnet.arc.io\`, and ${claims.browserVerification.walrusRequests} request to the Walrus aggregator. The record has ${claims.browserVerification.ledgerRows} ledger rows and ${claims.browserVerification.sourceCards} structured source cards.`,
+  `“Re-verify Live” ran in the browser on the public deployment and never called the Evidence Vault backend.`,
 );
+lines.push("");
+lines.push("| Item | Verdict | Steps | Same-origin API calls | Arc RPC | Walrus | Ledger rows | Source cards |");
+lines.push("| --- | --- | --- | --- | --- | --- | --- | --- |");
+for (const entry of claims.browserVerification.results) {
+  lines.push(
+    `| ${entry.itemId} | ${entry.verdict} | ${entry.steps} | ${entry.sameOriginApiRequests} | ${entry.arcRpcRequests} | ${entry.walrusRequests} | ${entry.ledgerRows} | ${entry.sourceCards} |`,
+  );
+}
 lines.push("");
 lines.push(
   `Evidence: \`ops/acceptance/public/ui-verification.json\`, ${claims.browserVerification.screenshots.map((file) => `\`ops/acceptance/public/${file}\``).join(", ")}.`,
@@ -512,7 +540,7 @@ submission.push("");
 submission.push("## Zero-trust verification");
 submission.push("");
 submission.push(
-  `Browser: ${claims.browserVerification.verdict} on item ${claims.browserVerification.itemId} in ${claims.browserVerification.steps}/6 steps, ${claims.browserVerification.sameOriginApiRequests} same-origin \`/api/\` requests, ${claims.browserVerification.arcRpcRequests} Arc RPC requests, ${claims.browserVerification.walrusRequests} Walrus request.`,
+  `Browser: ${claims.browserVerification.results.map((entry) => `item ${entry.itemId} ${entry.verdict} in ${entry.steps} steps`).join(", ")}. Same-origin \`/api/\` calls during verification: ${claims.browserVerification.results.map((entry) => entry.sameOriginApiRequests).join(", ")}.`,
 );
 submission.push("");
 submission.push("| CLI run | Verdict | Exit code |");

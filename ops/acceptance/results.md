@@ -1,6 +1,6 @@
 # Acceptance results — Evidence Vault
 
-Generated 2026-12-10T06:59:28.661Z from public evidence captured against the deployed app, Arc RPC, the Walrus aggregator, and the Arc explorer. 10/10 checks pass.
+Generated 2026-12-10T07:17:12.403Z from public evidence captured against the deployed app, Arc RPC, the Walrus aggregator, and the Arc explorer. 10/10 checks pass.
 
 ## Public identifiers
 
@@ -104,7 +104,13 @@ after restart: item 1 MATCH, item 3 MATCH, item 4 MATCH, tamper item 2 HASH_MISM
 
 ## Browser-direct verification
 
-On receipt 5, “Re-verify Live” ran 6/6 steps and returned MATCH. It made 0 same-origin `/api/` requests, 2 requests to `https://rpc.testnet.arc.io`, and 1 request to the Walrus aggregator. The record has 4 ledger rows and 2 structured source cards.
+“Re-verify Live” ran in the browser on the public deployment and never called the Evidence Vault backend.
+
+| Item | Verdict | Steps | Same-origin API calls | Arc RPC | Walrus | Ledger rows | Source cards |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | MATCH | 6 | 0 | 2 | 1 | 4 | 2 |
+| 6 | MATCH | 6 | 0 | 2 | 1 | 4 | 2 |
+| 2 | HASH_MISMATCH | 5 | 0 | 2 | 1 | 4 | 3 |
 
 Evidence: `ops/acceptance/public/ui-verification.json`, `ops/acceptance/public/ui/receipt5-verified.png`, `ops/acceptance/public/ui/receipt5-verifier-panel.png`, `ops/acceptance/public/ui/receipt5-sources.png`.
 

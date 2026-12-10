@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T06:59:28.661Z",
+  "generatedAt": "2026-12-10T07:17:12.403Z",
   "phase": "2.1",
   "links": {
     "repository": "https://github.com/unifyWeb3/evidence-vault",
@@ -212,6 +212,42 @@
     "arcRpcRequests": 2,
     "walrusRequests": 1,
     "rawJsonToggles": 2,
+    "results": [
+      {
+        "itemId": 5,
+        "verdict": "MATCH",
+        "steps": 6,
+        "ledgerRows": 4,
+        "sourceCards": 2,
+        "sameOriginApiRequests": 0,
+        "arcRpcRequests": 2,
+        "walrusRequests": 1
+      },
+      {
+        "itemId": 6,
+        "verdict": "MATCH",
+        "steps": 6,
+        "ledgerRows": 4,
+        "sourceCards": 2,
+        "sameOriginApiRequests": 0,
+        "arcRpcRequests": 2,
+        "walrusRequests": 1
+      },
+      {
+        "itemId": 2,
+        "verdict": "HASH_MISMATCH",
+        "steps": 5,
+        "ledgerRows": 4,
+        "sourceCards": 3,
+        "sameOriginApiRequests": 0,
+        "arcRpcRequests": 2,
+        "walrusRequests": 1
+      }
+    ],
+    "collector": {
+      "collectorVisible": true,
+      "rawTabVisible": true
+    },
     "screenshots": [
       "ui/receipt5-verified.png",
       "ui/receipt5-verifier-panel.png",
