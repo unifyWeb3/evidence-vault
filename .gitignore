@@ -18,3 +18,5 @@ apps/web/data/
 # Logs and OS files
 *.log
 .DS_Store
+.vercel
+.env*
