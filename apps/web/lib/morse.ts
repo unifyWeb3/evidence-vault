@@ -1,8 +1,9 @@
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { promises as fs } from "node:fs";
+import { promises as fsPromises } from "node:fs";
 import { serverEnv } from "./env";
 
 const requireFromApp = createRequire(path.join(process.cwd(), "package.json"));
@@ -17,9 +18,33 @@ function traceMorsePackage(): Promise<unknown> {
 void traceMorsePackage;
 
 function cliEntry(): string {
-  // Resolve from the app directory at runtime. A literal require.resolve() is
-  // rewritten to a webpack module id inside Next's server bundle, which is not
-  // a filesystem path.
+  // pnpm links the package through a symlink in the app's node_modules, which
+  // Next's file tracer does not reproduce in the function bundle. Search the
+  // pnpm virtual store instead, walking up from the function root.
+  let dir = process.cwd();
+  for (let depth = 0; depth < 6; depth += 1) {
+    const store = path.join(dir, "node_modules", ".pnpm");
+    if (fs.existsSync(store)) {
+      for (const entry of fs.readdirSync(store)) {
+        if (!entry.startsWith("@arcadiasystems+morse-cli@")) continue;
+        const candidate = path.join(
+          store,
+          entry,
+          "node_modules",
+          "@arcadiasystems",
+          "morse-cli",
+          "dist",
+          "index.js",
+        );
+        if (fs.existsSync(candidate)) return candidate;
+      }
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+
+  // Local development, where the app's node_modules link exists.
   const pkgPath = requireFromApp.resolve("@arcadiasystems/morse-cli/package.json");
   return path.join(path.dirname(pkgPath), "dist", "index.js");
 }
@@ -120,10 +145,10 @@ export async function uploadPreimage(args: {
   entryName: string;
   bytes: Uint8Array;
 }): Promise<MorseUploadResult> {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "evidence-vault-"));
+  const tmpDir = await fsPromises.mkdtemp(path.join(os.tmpdir(), "evidence-vault-"));
   const file = path.join(tmpDir, "preimage.json");
   try {
-    await fs.writeFile(file, args.bytes, { mode: 0o600 });
+    await fsPromises.writeFile(file, args.bytes, { mode: 0o600 });
     const result = await runMorse([
       "--json",
       "--network",
@@ -158,7 +183,7 @@ export async function uploadPreimage(args: {
       gasUsedMist: readString(result.gasUsedMist),
     };
   } finally {
-    await fs.rm(tmpDir, { recursive: true, force: true });
+    await fsPromises.rm(tmpDir, { recursive: true, force: true });
   }
 }
 
