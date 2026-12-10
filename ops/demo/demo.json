@@ -1,0 +1,11 @@
+{
+  "file": "ops/demo/evidence-vault-demo.mp4",
+  "bytes": 2880022,
+  "sha256": "07daf854750b6062e2decc9b4f12808776d6f676824077e4a52ef3d7a409f1d7",
+  "durationSeconds": 99.6,
+  "width": 1280,
+  "height": 720,
+  "codec": "h264",
+  "frameRate": "25/1",
+  "recordedAt": "2026-12-10T06:12:02.993Z"
+}

@@ -1,0 +1,63 @@
+{
+  "check": "4 - Morse entry, Walrus blob, and Sui digest linked to the Arc item",
+  "at": "2026-12-10T01:53:08.742Z",
+  "base": "https://evidence-vault-one.vercel.app",
+  "items": [
+    {
+      "itemId": 1,
+      "morseEntryId": "3",
+      "revisionId": 0,
+      "suiDigest": "AY7xKDoeJ9PKS42dZGVrwVrzoUEUKZaiDK8L8NZZLJom",
+      "blobId": "zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ",
+      "arcTxHash": "0x4750d2187ae3102fd3a76a2a397da19c31c460f4bb8ba75154a46f07d8c659b2",
+      "arcBlock": 76485193,
+      "verdict": "MATCH",
+      "passed": true
+    },
+    {
+      "itemId": 3,
+      "morseEntryId": "4",
+      "revisionId": 0,
+      "suiDigest": "Dty1BnAY7JgRfmyWd9ocCt6DEu12j2xFy7MwvMdDKKqg",
+      "blobId": "NKsgbS09bBPZZVbNdevW1_KAe5xTBzGAK_AmvGTB4B4",
+      "arcTxHash": "0xf43ab695074f047e123af06a6bd66a4f6d81177540aa6083724aeec70d91af37",
+      "arcBlock": 76486492,
+      "verdict": "MATCH",
+      "passed": true
+    },
+    {
+      "itemId": 4,
+      "morseEntryId": "5",
+      "revisionId": 0,
+      "suiDigest": "6hJ8LL87CC1m8Qjhbsa838HHc1pSaCEVURPnQczdc9JG",
+      "blobId": "mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA",
+      "arcTxHash": "0x4528cd349138db30a03e0054cfc18f73b97c2dceceb715c90746b1273863f7a5",
+      "arcBlock": 76490403,
+      "verdict": "MATCH",
+      "passed": true
+    },
+    {
+      "itemId": 5,
+      "morseEntryId": "6",
+      "revisionId": 0,
+      "suiDigest": "7Tdz9FwnafCNWqFg6h9FsGe2EDpaW39v6yyDLp1BC9RJ",
+      "blobId": "-X2Btm4Tg1IKJYnoBD69voAtQi3urw1vyLVtoA_fRDg",
+      "arcTxHash": "0x3d4f5bbefb940f67f9a77b39b43a25c4566a4dfb1e345ab4cd04795f9e149dd4",
+      "arcBlock": 76516239,
+      "verdict": "MATCH",
+      "passed": true
+    },
+    {
+      "itemId": 6,
+      "morseEntryId": "7",
+      "revisionId": 0,
+      "suiDigest": "9iVQoL14Yf8r3Jg8EpnV2AJze5khwkAY4p2ekP1x7yYL",
+      "blobId": "os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE",
+      "arcTxHash": "0x8820eca4d23d5139fb49644c3900b5b25b132e207e51fac71dc41da3721be400",
+      "arcBlock": 76518040,
+      "verdict": "MATCH",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

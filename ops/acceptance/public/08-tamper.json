@@ -1,0 +1,11 @@
+{
+  "check": "8 - tampered commitment produces HASH_MISMATCH",
+  "at": "2026-12-10T01:53:10.068Z",
+  "base": "https://evidence-vault-one.vercel.app",
+  "itemId": 2,
+  "httpStatus": 200,
+  "verdict": "HASH_MISMATCH",
+  "committed": "0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd",
+  "fetchedKeccak": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+  "passed": true
+}

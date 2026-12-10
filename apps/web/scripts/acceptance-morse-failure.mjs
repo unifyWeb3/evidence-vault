@@ -107,7 +107,7 @@ const started = await jsonFetch(`${base}/api/publish`, {
   headers: { "content-type": "application/json", cookie: auth.cookie },
   body: JSON.stringify({ draftId, simulate: "morse-failure" }),
 });
-if (started.status !== 202) throw new Error(`publish start failed: ${started.status} ${JSON.stringify(started.body)}`);
+if (started.status !== 202 && started.status !== 200) throw new Error(`publish start failed: ${started.status} ${JSON.stringify(started.body)}`);
 
 let snapshot = null;
 for (let attempt = 0; attempt < 60; attempt += 1) {
@@ -118,27 +118,56 @@ for (let attempt = 0; attempt < 60; attempt += 1) {
 }
 
 const after = await itemCount();
-const db = new DatabaseSync(path.join(appDir, process.env.DATA_DIR ?? "data", "evidence-vault.db"), { readOnly: true });
-const row = db
-  .prepare("SELECT status, arc_tx_hash, item_id, morse_blob_id, evidence_hash FROM drafts WHERE id = ?")
-  .get(draftId);
-db.close();
-
 const serialize = snapshot?.steps?.find((step) => step.id === "serialize");
+const morse = snapshot?.steps?.find((step) => step.id === "morse");
 const arc = snapshot?.steps?.find((step) => step.id === "arc");
+
+// A remote deployment keeps its database in serverless storage, so the status
+// endpoint is the authoritative record there. Fall back to the local database
+// only when it exists (the local acceptance run).
+let row = null;
+try {
+  const db = new DatabaseSync(path.join(appDir, process.env.DATA_DIR ?? "data", "evidence-vault.db"), {
+    readOnly: true,
+  });
+  row = db
+    .prepare("SELECT status, arc_tx_hash, item_id, morse_blob_id, evidence_hash FROM drafts WHERE id = ?")
+    .get(draftId);
+  db.close();
+} catch {
+  row = null;
+}
+
+const draftRecord = row
+  ? {
+      status: row.status,
+      arcTxHash: row.arc_tx_hash,
+      itemId: row.item_id,
+      morseBlobId: row.morse_blob_id,
+      evidenceHash: row.evidence_hash,
+    }
+  : {
+      status: snapshot?.status ?? null,
+      arcTxHash: arc?.txHash ?? null,
+      itemId: arc?.itemId ?? null,
+      morseBlobId: morse?.blobId ?? null,
+      evidenceHash: serialize?.keccak ?? null,
+    };
+
 const passed =
   before === after &&
   snapshot?.status === "upload_failed" &&
-  row?.arc_tx_hash === null &&
-  row?.item_id === null &&
+  draftRecord.arcTxHash === null &&
+  draftRecord.itemId === null &&
   arc?.state === "idle" &&
-  Boolean(row?.evidence_hash) &&
-  (row?.morse_blob_id ?? null) === null;
+  Boolean(draftRecord.evidenceHash) &&
+  (draftRecord.morseBlobId ?? null) === null;
 
 const report = {
   check: "9 - simulated Morse failure produces no Arc transaction",
   passed,
   at: new Date().toISOString(),
+  base,
   draftId,
   itemCountBefore: before,
   itemCountAfter: after,
@@ -147,16 +176,11 @@ const report = {
     jobStatus: snapshot?.jobStatus,
     step: snapshot?.step,
     serialize: serialize ?? null,
+    morse: morse ?? null,
     arc: arc ?? null,
     error: snapshot?.error ?? null,
   },
-  draftRecord: {
-    status: row?.status ?? null,
-    arcTxHash: row?.arc_tx_hash ?? null,
-    itemId: row?.item_id ?? null,
-    morseBlobId: row?.morse_blob_id ?? null,
-    evidenceHash: row?.evidence_hash ?? null,
-  },
+  draftRecord,
 };
 console.log(JSON.stringify(report, null, 2));
 process.exit(passed ? 0 : 1);

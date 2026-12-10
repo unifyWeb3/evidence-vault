@@ -1,0 +1,15 @@
+{
+  "check": "6 - real Arc USDC unlock confirmed on chain",
+  "at": "2026-12-10T01:53:09.712Z",
+  "itemId": 4,
+  "buyer": "0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e",
+  "txHash": "0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56",
+  "status": "success",
+  "blockNumber": 76491815,
+  "gasUsed": "91631",
+  "logCount": 3,
+  "price6": "200000",
+  "unlockCount": 1,
+  "isUnlocked": true,
+  "passed": true
+}

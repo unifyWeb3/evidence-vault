@@ -1,0 +1,48 @@
+{
+  "check": "9 - simulated Morse failure produces no Arc transaction",
+  "passed": true,
+  "at": "2026-12-10T06:41:23.431Z",
+  "base": "https://evidence-vault-one.vercel.app",
+  "draftId": "8f6c3153-5b3b-4f5d-ad5c-6e0519292032",
+  "itemCountBefore": 6,
+  "itemCountAfter": 6,
+  "job": {
+    "status": "upload_failed",
+    "jobStatus": "upload_failed",
+    "step": "morse",
+    "serialize": {
+      "id": "serialize",
+      "state": "done",
+      "bytes": 741,
+      "keccak": "0xaf57260b6e23fa9ab25b10eb3597a194f94d3b0847bc764f364c27e95af35a88",
+      "serializationVersion": "canon-json-1"
+    },
+    "morse": {
+      "id": "morse",
+      "state": "idle",
+      "entryId": null,
+      "blobId": null,
+      "suiDigest": null,
+      "blobObjectId": null
+    },
+    "arc": {
+      "id": "arc",
+      "state": "idle",
+      "txHash": null,
+      "blockNumber": null,
+      "itemId": null,
+      "explorerUrl": null
+    },
+    "error": {
+      "code": "upload_failed",
+      "detail": "Test hook: upload refused before any Arc transaction"
+    }
+  },
+  "draftRecord": {
+    "status": "upload_failed",
+    "arcTxHash": null,
+    "itemId": null,
+    "morseBlobId": null,
+    "evidenceHash": "0xaf57260b6e23fa9ab25b10eb3597a194f94d3b0847bc764f364c27e95af35a88"
+  }
+}

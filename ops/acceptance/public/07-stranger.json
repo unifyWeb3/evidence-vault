@@ -1,0 +1,13 @@
+{
+  "check": "7 - unauthorized wallet cannot read the gated thesis",
+  "passed": true,
+  "at": "2026-12-10T06:41:15.720Z",
+  "itemId": 1,
+  "strangerAddress": "0x7b98ba5A5987B409ea950a521F718dD1532fF9E4",
+  "sessionCreated": true,
+  "thesisStatus": 403,
+  "response": {
+    "error": "NOT_UNLOCKED",
+    "message": "This wallet has not unlocked the thesis on Arc"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "check": "independent CLI verification (no keys)",
+  "at": "2026-12-10T01:53:25.880Z",
+  "base": "https://evidence-vault-one.vercel.app",
+  "runs": [
+    {
+      "itemId": "1",
+      "exitCode": 0,
+      "verdict": "MATCH",
+      "output": "Evidence Vault — independent verification\nitem:    1\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Arc testnet enforces a 20 Gwei fee floor at the mempool\nprice6:  250000\nblob:    zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ\nevidenceHash (Arc): 0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1\n\nwalrus HTTP 200, 2788 bytes\nkeccak256 (local):   0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1\n\nMATCH"
+    },
+    {
+      "itemId": "4",
+      "exitCode": 0,
+      "verdict": "MATCH",
+      "output": "Evidence Vault — independent verification\nitem:    4\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Arc emits two USDC transfer logs for one payment\nprice6:  200000\nblob:    mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA\nevidenceHash (Arc): 0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1\n\nwalrus HTTP 200, 2858 bytes\nkeccak256 (local):   0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1\n\nMATCH"
+    },
+    {
+      "itemId": "5",
+      "exitCode": 0,
+      "verdict": "MATCH",
+      "output": "Evidence Vault — independent verification\nitem:    5\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei\nprice6:  150000\nblob:    -X2Btm4Tg1IKJYnoBD69voAtQi3urw1vyLVtoA_fRDg\nevidenceHash (Arc): 0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee\n\nwalrus HTTP 200, 5228 bytes\nkeccak256 (local):   0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee\n\nMATCH"
+    },
+    {
+      "itemId": "6",
+      "exitCode": 0,
+      "verdict": "MATCH",
+      "output": "Evidence Vault — independent verification\nitem:    6\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment\nprice6:  150000\nblob:    os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE\nevidenceHash (Arc): 0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b\n\nwalrus HTTP 200, 10942 bytes\nkeccak256 (local):   0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b\n\nMATCH"
+    },
+    {
+      "itemId": "2",
+      "exitCode": 1,
+      "verdict": "HASH_MISMATCH",
+      "output": "Evidence Vault — independent verification\nitem:    2\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   TAMPER TEST — wrong evidenceHash for a real blob\nprice6:  100000\nblob:    zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ\nevidenceHash (Arc): 0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd\n\nwalrus HTTP 200, 2788 bytes\nkeccak256 (local):   0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1\n\narc:     0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd\ncomputed:0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1\nHASH_MISMATCH"
+    },
+    {
+      "itemId": "999999",
+      "exitCode": 1,
+      "verdict": "ITEM_NOT_FOUND",
+      "output": "Evidence Vault — independent verification\nitem:    999999\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\ncode:    ITEM_NOT_FOUND\ndetail:  item 999999 does not exist on Arc\nITEM_NOT_FOUND"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,17 @@
+{
+  "check": "2 - real end-to-end item published through the app API and UI",
+  "at": "2026-12-10T01:53:08.743Z",
+  "base": "https://evidence-vault-one.vercel.app",
+  "itemId": 6,
+  "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+  "draftId": "fe5fa8c8-96d3-443f-b576-e953c581d6b7",
+  "evidenceHash": "0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b",
+  "thesisHash": "0x4a7cfb06593f5c8be9999251e824cf3e17f29efa104f79a95362e60fbb7e9ff6",
+  "morseEntryId": "7",
+  "walrusBlobId": "os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE",
+  "arcTxHash": "0x8820eca4d23d5139fb49644c3900b5b25b132e207e51fac71dc41da3721be400",
+  "arcBlock": 76518040,
+  "sourceCards": 2,
+  "verdict": "MATCH",
+  "passed": true
+}

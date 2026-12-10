@@ -1,0 +1,13 @@
+{
+  "check": "1 - contract deployed and verified on Arc Testnet",
+  "at": "2026-12-10T01:53:04.587Z",
+  "chainId": 5042002,
+  "address": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+  "codeBytes": 4120,
+  "isContract": true,
+  "explorerStatus": 200,
+  "isVerified": true,
+  "explorerName": "EvidenceVault",
+  "creationTx": "0xecf5cd9efd63b17e23df91534a08c03c875130d473c3444f0a4ec760754b03b4",
+  "passed": true
+}

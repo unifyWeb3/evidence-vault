@@ -1,10 +1,16 @@
 {
-  "generatedAt": "2026-12-09T22:27:20.437Z",
+  "generatedAt": "2026-12-10T06:43:07.201Z",
+  "phase": "2.1",
+  "links": {
+    "repository": "https://github.com/unifyWeb3/evidence-vault",
+    "liveApp": "https://evidence-vault-one.vercel.app"
+  },
   "network": {
     "name": "Arc Testnet",
     "chainId": 5042002,
     "rpc": "https://rpc.testnet.arc.io",
     "explorer": "https://explorer.testnet.arc.io",
+    "walrusAggregator": "https://aggregator.walrus-testnet.walrus.space",
     "usdcErc20": "0x3600000000000000000000000000000000000000"
   },
   "contract": {
@@ -29,18 +35,23 @@
       "evidenceHash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
       "thesisHash": "0x9b720803cddacd83a58545e4ed4c332eede3f69a5f64d0d0227c4b8baaa9f118",
       "unlockPrice6": "250000",
+      "unlockCount": 1,
       "morseEntryId": "3",
       "morseRevisionId": 0,
       "walrusBlobId": "zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ",
-      "blobObjectId": "0xd7955f42978ce0cc982de0f4d2f5587bc5053ec3e1457dd9ecd6d31fee531d78",
       "suiDigest": "AY7xKDoeJ9PKS42dZGVrwVrzoUEUKZaiDK8L8NZZLJom",
-      "readback": {
-        "httpStatus": 200,
-        "bytes": 2788,
-        "hash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1"
-      },
+      "blobObjectId": "0xd7955f42978ce0cc982de0f4d2f5587bc5053ec3e1457dd9ecd6d31fee531d78",
+      "walrusBytes": 2788,
+      "sourceCards": 3,
       "arcTxHash": "0x4750d2187ae3102fd3a76a2a397da19c31c460f4bb8ba75154a46f07d8c659b2",
-      "arcBlock": 76485193
+      "arcBlock": 76485193,
+      "readback": {
+        "available": true,
+        "bytes": 2788,
+        "hash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
     },
     {
       "itemId": 3,
@@ -49,18 +60,23 @@
       "evidenceHash": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
       "thesisHash": "0x51cbb42a6b2ae2d5720e78364a8c64deb6a57a19fcdfdce03c0e282035fdf8d5",
       "unlockPrice6": "300000",
+      "unlockCount": 1,
       "morseEntryId": "4",
       "morseRevisionId": 0,
       "walrusBlobId": "NKsgbS09bBPZZVbNdevW1_KAe5xTBzGAK_AmvGTB4B4",
-      "blobObjectId": "0x7c6db1eff2da2bbb34ffdcd78a84f745dde13d67308ce3ed2d647eced3e5fb0b",
       "suiDigest": "Dty1BnAY7JgRfmyWd9ocCt6DEu12j2xFy7MwvMdDKKqg",
-      "readback": {
-        "httpStatus": 200,
-        "bytes": 1506,
-        "hash": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c"
-      },
+      "blobObjectId": "0x7c6db1eff2da2bbb34ffdcd78a84f745dde13d67308ce3ed2d647eced3e5fb0b",
+      "walrusBytes": 1506,
+      "sourceCards": 1,
       "arcTxHash": "0xf43ab695074f047e123af06a6bd66a4f6d81177540aa6083724aeec70d91af37",
-      "arcBlock": 76486492
+      "arcBlock": 76486492,
+      "readback": {
+        "available": true,
+        "bytes": 1506,
+        "hash": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
     },
     {
       "itemId": 4,
@@ -69,47 +85,191 @@
       "evidenceHash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
       "thesisHash": "0x57e8012515d01f688362bdb55b0d26c6c4b0307427cf2a55f676fc140b567a3d",
       "unlockPrice6": "200000",
+      "unlockCount": 1,
       "morseEntryId": "5",
       "morseRevisionId": 0,
       "walrusBlobId": "mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA",
-      "blobObjectId": "0xba3125ad984ed6996094ab887061d5b97f0f76292710fef7b69cacc4a3e81617",
       "suiDigest": "6hJ8LL87CC1m8Qjhbsa838HHc1pSaCEVURPnQczdc9JG",
-      "readback": {
-        "httpStatus": 200,
-        "bytes": 2858,
-        "hash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1"
-      },
+      "blobObjectId": "0xba3125ad984ed6996094ab887061d5b97f0f76292710fef7b69cacc4a3e81617",
+      "walrusBytes": 2858,
+      "sourceCards": 3,
       "arcTxHash": "0x4528cd349138db30a03e0054cfc18f73b97c2dceceb715c90746b1273863f7a5",
-      "arcBlock": 76490403
+      "arcBlock": 76490403,
+      "readback": {
+        "available": true,
+        "bytes": 2858,
+        "hash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "itemId": 5,
+      "draftId": "fa55b1f6-8132-4847-bf3d-ccc37571c44b",
+      "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
+      "evidenceHash": "0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee",
+      "thesisHash": "0x17c691ada982ac87f0bbf8009439c1ec416e11266f77ecc1d0258a09e79a74e4",
+      "unlockPrice6": "150000",
+      "unlockCount": 0,
+      "morseEntryId": "6",
+      "morseRevisionId": 0,
+      "walrusBlobId": "-X2Btm4Tg1IKJYnoBD69voAtQi3urw1vyLVtoA_fRDg",
+      "suiDigest": "7Tdz9FwnafCNWqFg6h9FsGe2EDpaW39v6yyDLp1BC9RJ",
+      "blobObjectId": "0x87f36a1977430069e978e6fd869f60514171760c308ff62cd24d4f6f7f074007",
+      "walrusBytes": 5228,
+      "sourceCards": 2,
+      "arcTxHash": "0x3d4f5bbefb940f67f9a77b39b43a25c4566a4dfb1e345ab4cd04795f9e149dd4",
+      "arcBlock": 76516239,
+      "readback": {
+        "available": true,
+        "bytes": 5228,
+        "hash": "0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "itemId": 6,
+      "draftId": "fe5fa8c8-96d3-443f-b576-e953c581d6b7",
+      "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+      "evidenceHash": "0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b",
+      "thesisHash": "0x4a7cfb06593f5c8be9999251e824cf3e17f29efa104f79a95362e60fbb7e9ff6",
+      "unlockPrice6": "150000",
+      "unlockCount": 0,
+      "morseEntryId": "7",
+      "morseRevisionId": 0,
+      "walrusBlobId": "os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE",
+      "suiDigest": "9iVQoL14Yf8r3Jg8EpnV2AJze5khwkAY4p2ekP1x7yYL",
+      "blobObjectId": "0x7148d2f3eeac3f68881f7cff057bd8df55fb13f6d59000e2433d1a4553f95037",
+      "walrusBytes": 10942,
+      "sourceCards": 2,
+      "arcTxHash": "0x8820eca4d23d5139fb49644c3900b5b25b132e207e51fac71dc41da3721be400",
+      "arcBlock": 76518040,
+      "readback": {
+        "available": true,
+        "bytes": 10942,
+        "hash": "0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
     }
   ],
+  "creatorTrackRecord": {
+    "published": 6,
+    "unlocks": 3,
+    "earned6": "750000",
+    "latest": [
+      {
+        "itemId": 6,
+        "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+        "publishedAt": 1796866675
+      },
+      {
+        "itemId": 5,
+        "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
+        "publishedAt": 1796865774
+      },
+      {
+        "itemId": 4,
+        "title": "Arc emits two USDC transfer logs for one payment",
+        "publishedAt": 1796852855
+      },
+      {
+        "itemId": 3,
+        "title": "Walrus blob IDs encode a little-endian object ID",
+        "publishedAt": 1796850900
+      },
+      {
+        "itemId": 2,
+        "title": "TAMPER TEST — wrong evidenceHash for a real blob",
+        "publishedAt": 1796850570
+      }
+    ],
+    "error": null
+  },
   "tamperItem": {
     "itemId": 2,
-    "title": "TAMPER TEST — wrong evidenceHash for a real blob",
-    "txHash": "0x5f49f0af7286c4bf06149e7f63a14c47d637edf4bfc81ee735a07992f587de55",
-    "blockNumber": 76485832,
     "committedEvidenceHash": "0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd",
-    "walrusBlobId": "zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ",
     "fetchedKeccak": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
     "verdict": "HASH_MISMATCH"
   },
   "unlock": {
-    "itemId": 1,
-    "buyer": "0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e",
-    "txHash": "0xbebfb788523078ed9e6718ff34a71c98246c3d132b6c7828299d3564af52c201",
-    "blockNumber": 76485406,
-    "price6": "250000",
-    "onchainIsUnlocked": true
-  },
-  "demoUnlock": {
     "itemId": 4,
     "buyer": "0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e",
     "txHash": "0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56",
     "blockNumber": 76491815,
     "price6": "200000",
-    "erc20Transfer6": "200000",
-    "systemEmitter18": "200000000000000000",
+    "unlockCount": 1,
     "onchainIsUnlocked": true
+  },
+  "browserVerification": {
+    "itemId": 5,
+    "verdict": "MATCH",
+    "steps": 6,
+    "ledgerRows": 4,
+    "sourceCards": 2,
+    "sameOriginApiRequests": 0,
+    "arcRpcRequests": 2,
+    "walrusRequests": 1,
+    "rawJsonToggles": 2,
+    "screenshots": [
+      "ui/receipt5-verified.png",
+      "ui/receipt5-verifier-panel.png",
+      "ui/receipt5-sources.png"
+    ]
+  },
+  "cliVerification": {
+    "passed": true,
+    "script": "scripts/verify-item.mjs",
+    "runs": [
+      {
+        "itemId": "1",
+        "verdict": "MATCH",
+        "exitCode": 0,
+        "output": "Evidence Vault — independent verification\nitem:    1\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Arc testnet enforces a 20 Gwei fee floor at the mempool\nprice6:  250000\nblob:    zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ\nevidenceHash (Arc): 0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1\n\nwalrus HTTP 200, 2788 bytes\nkeccak256 (local):   0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1\n\nMATCH"
+      },
+      {
+        "itemId": "4",
+        "verdict": "MATCH",
+        "exitCode": 0,
+        "output": "Evidence Vault — independent verification\nitem:    4\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Arc emits two USDC transfer logs for one payment\nprice6:  200000\nblob:    mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA\nevidenceHash (Arc): 0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1\n\nwalrus HTTP 200, 2858 bytes\nkeccak256 (local):   0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1\n\nMATCH"
+      },
+      {
+        "itemId": "5",
+        "verdict": "MATCH",
+        "exitCode": 0,
+        "output": "Evidence Vault — independent verification\nitem:    5\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei\nprice6:  150000\nblob:    -X2Btm4Tg1IKJYnoBD69voAtQi3urw1vyLVtoA_fRDg\nevidenceHash (Arc): 0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee\n\nwalrus HTTP 200, 5228 bytes\nkeccak256 (local):   0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee\n\nMATCH"
+      },
+      {
+        "itemId": "6",
+        "verdict": "MATCH",
+        "exitCode": 0,
+        "output": "Evidence Vault — independent verification\nitem:    6\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment\nprice6:  150000\nblob:    os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE\nevidenceHash (Arc): 0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b\n\nwalrus HTTP 200, 10942 bytes\nkeccak256 (local):   0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b\n\nMATCH"
+      },
+      {
+        "itemId": "2",
+        "verdict": "HASH_MISMATCH",
+        "exitCode": 1,
+        "output": "Evidence Vault — independent verification\nitem:    2\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   TAMPER TEST — wrong evidenceHash for a real blob\nprice6:  100000\nblob:    zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ\nevidenceHash (Arc): 0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd\n\nwalrus HTTP 200, 2788 bytes\nkeccak256 (local):   0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1\n\narc:     0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd\ncomputed:0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1\nHASH_MISMATCH"
+      },
+      {
+        "itemId": "999999",
+        "verdict": "ITEM_NOT_FOUND",
+        "exitCode": 1,
+        "output": "Evidence Vault — independent verification\nitem:    999999\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\ncode:    ITEM_NOT_FOUND\ndetail:  item 999999 does not exist on Arc\nITEM_NOT_FOUND"
+      }
+    ]
+  },
+  "demo": {
+    "file": "ops/demo/evidence-vault-demo.mp4",
+    "bytes": 2880022,
+    "sha256": "07daf854750b6062e2decc9b4f12808776d6f676824077e4a52ef3d7a409f1d7",
+    "durationSeconds": 99.6,
+    "width": 1280,
+    "height": 720,
+    "codec": "h264",
+    "frameRate": "25/1",
+    "recordedAt": "2026-12-10T06:12:02.993Z"
   },
   "acceptance": {
     "allPassed": true,
@@ -121,41 +281,35 @@
         "name": "Contract deployed and verified on Arc Testnet",
         "passed": true,
         "evidence": [
-          "01-deploy-tx.json",
-          "01-vault-address.json",
-          "01-deployment-record.json"
+          "01-contract.json"
         ],
-        "detail": "contract 0xb3C39e0507c1F73dFC96fc3711724a246d82403B, deploy tx 0xecf5cd9efd63b17e23df91534a08c03c875130d473c3444f0a4ec760754b03b4, block 76400624, code 4120 bytes, verified true"
+        "detail": "chain 5042002; contract 0xb3C39e0507c1F73dFC96fc3711724a246d82403B; 4120 bytes of runtime code; verified true; deploy tx 0xecf5cd9efd63b17e23df91534a08c03c875130d473c3444f0a4ec760754b03b4"
       },
       {
         "id": 2,
-        "name": "Real end-to-end item published through the app API and UI",
+        "name": "Real end-to-end item published through the deployed Live Collector UI",
         "passed": true,
         "evidence": [
-          "02-item-1-publish-steps.json",
-          "02-publish-records.json",
-          "02-item-3-tx.json",
-          "02-item-4-publish-steps.json",
-          "02-item-4-tx.json",
-          "ui-publish-success.png"
+          "02-item-6-ui-publish.json",
+          "ui/publish-live-filled.png",
+          "ui/publish-live-success.png",
+          "ui/receipt-new-verified.png"
         ],
-        "detail": "item 1 via API (tx 0x4750d2187ae3102fd3a76a2a397da19c31c460f4bb8ba75154a46f07d8c659b2); item 3 via Publish Studio (tx 0xf43ab695074f047e123af06a6bd66a4f6d81177540aa6083724aeec70d91af37, block 76486492); item 4 via API (tx 0x4528cd349138db30a03e0054cfc18f73b97c2dceceb715c90746b1273863f7a5, block 76490403)"
+        "detail": "item 6 published through the Live Collector form: draft fe5fa8c8-96d3-443f-b576-e953c581d6b7, Walrus blob os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE, Morse entry 7, Arc tx 0x8820eca4d23d5139fb49644c3900b5b25b132e207e51fac71dc41da3721be400 at block 76518040, 2 captured sources, receipt MATCH"
       },
       {
         "id": 3,
-        "name": "Exact original preimage persisted and recoverable",
+        "name": "Exact original preimage persisted and recoverable from Walrus",
         "passed": true,
         "evidence": [
-          "03-preimage-1.json",
-          "03-preimage-1.bin",
-          "03-preimage-3.json",
-          "03-preimage-3.bin",
-          "03-preimage-4.json",
-          "03-preimage-4.bin",
-          "03-item-1-independent.json",
-          "03-item-3-independent.json"
+          "03-preimages.json",
+          "receipt-1.json",
+          "receipt-3.json",
+          "receipt-4.json",
+          "receipt-5.json",
+          "receipt-6.json"
         ],
-        "detail": "item 1 2788 bytes 0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1; item 3 1506 bytes 0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c; item 4 2858 bytes 0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1"
+        "detail": "item 1: 2788 bytes, HTTP 200, keccak 0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1; item 3: 1506 bytes, HTTP 200, keccak 0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c; item 4: 2858 bytes, HTTP 200, keccak 0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1; item 5: 5228 bytes, HTTP 200, keccak 0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee; item 6: 10942 bytes, HTTP 200, keccak 0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b"
       },
       {
         "id": 4,
@@ -163,57 +317,56 @@
         "passed": true,
         "evidence": [
           "04-linkage.json",
-          "05-receipt-1.json",
-          "05-receipt-3.json",
-          "05-receipt-4.json"
+          "receipt-1.json",
+          "receipt-3.json",
+          "receipt-4.json",
+          "receipt-5.json",
+          "receipt-6.json"
         ],
-        "detail": "item 1 entry 3 · blob zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ · Sui AY7xKDoeJ9PKS42dZGVrwVrzoUEUKZaiDK8L8NZZLJom; item 3 entry 4 · blob NKsgbS09bBPZZVbNdevW1_KAe5xTBzGAK_AmvGTB4B4 · Sui Dty1BnAY7JgRfmyWd9ocCt6DEu12j2xFy7MwvMdDKKqg; item 4 entry 5 · blob mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA · Sui 6hJ8LL87CC1m8Qjhbsa838HHc1pSaCEVURPnQczdc9JG"
+        "detail": "item 1: entry 3, revision 0, blob zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ, Sui AY7xKDoeJ9PKS42dZGVrwVrzoUEUKZaiDK8L8NZZLJom; item 3: entry 4, revision 0, blob NKsgbS09bBPZZVbNdevW1_KAe5xTBzGAK_AmvGTB4B4, Sui Dty1BnAY7JgRfmyWd9ocCt6DEu12j2xFy7MwvMdDKKqg; item 4: entry 5, revision 0, blob mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA, Sui 6hJ8LL87CC1m8Qjhbsa838HHc1pSaCEVURPnQczdc9JG; item 5: entry 6, revision 0, blob -X2Btm4Tg1IKJYnoBD69voAtQi3urw1vyLVtoA_fRDg, Sui 7Tdz9FwnafCNWqFg6h9FsGe2EDpaW39v6yyDLp1BC9RJ; item 6: entry 7, revision 0, blob os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE, Sui 9iVQoL14Yf8r3Jg8EpnV2AJze5khwkAY4p2ekP1x7yYL"
       },
       {
         "id": 5,
-        "name": "Live GET /api/receipts/[id] returns MATCH",
+        "name": "Live GET /api/receipts/[id] returns MATCH for every app item",
         "passed": true,
         "evidence": [
-          "05-receipt-1.json",
-          "05-receipt-3.json",
-          "05-receipt-4.json"
+          "05-receipts.json",
+          "receipt-1.json",
+          "receipt-3.json",
+          "receipt-4.json",
+          "receipt-5.json",
+          "receipt-6.json"
         ],
-        "detail": "item 1 MATCH (2788 bytes, HTTP 200); item 3 MATCH (1506 bytes, HTTP 200); item 4 MATCH (2858 bytes, HTTP 200)"
+        "detail": "item 1: MATCH, 3 source cards, 6 creator publications; item 3: MATCH, 1 source cards, 6 creator publications; item 4: MATCH, 3 source cards, 6 creator publications; item 5: MATCH, 2 source cards, 6 creator publications; item 6: MATCH, 2 source cards, 6 creator publications"
       },
       {
         "id": 6,
         "name": "Real Arc USDC unlock confirmed on chain",
         "passed": true,
         "evidence": [
-          "06-unlock-item-1.json",
-          "06-unlock-tx.json",
-          "06-unlock-item-4.json",
-          "06-unlock-item-4-tx.json",
-          "06-unlock-item-4-receipt.json",
-          "06-onchain-unlock-check.txt",
-          "05-receipt-1.json",
-          "05-receipt-4.json"
+          "06-unlock.json",
+          "receipt-4.json"
         ],
-        "detail": "item 1 buyer 0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e, price 250000 (6dp), tx 0xbebfb788523078ed9e6718ff34a71c98246c3d132b6c7828299d3564af52c201, block 76485406; item 4 buyer 0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e, price 200000 (6dp), tx 0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56, block 76491815"
+        "detail": "item 4: buyer 0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e paid 200000 (6dp) in tx 0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56 at block 76491815; isUnlocked true; unlockCount 1"
       },
       {
         "id": 7,
         "name": "Unauthorized wallet blocked from the gated thesis",
         "passed": true,
         "evidence": [
-          "07-stranger-403.json"
+          "07-stranger.json"
         ],
-        "detail": "fresh wallet 0xfD97e7d2316616a78e3E11a04f64848eceb5a82d received 403 NOT_UNLOCKED"
+        "detail": "fresh wallet 0x7b98ba5A5987B409ea950a521F718dD1532fF9E4 received 403 NOT_UNLOCKED"
       },
       {
         "id": 8,
         "name": "Tampered commitment produces HASH_MISMATCH",
         "passed": true,
         "evidence": [
-          "08-tamper-publish.json",
-          "08-hash-mismatch-independent.json"
+          "08-tamper.json",
+          "08-tamper-receipt.json"
         ],
-        "detail": "tamper item 2 tx 0x5f49f0af7286c4bf06149e7f63a14c47d637edf4bfc81ee735a07992f587de55; committed 0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd while the real blob hashes to 0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1"
+        "detail": "item 2 commits 0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd while the Walrus preimage hashes to 0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1; receipt verdict HASH_MISMATCH"
       },
       {
         "id": 9,
@@ -222,14 +375,14 @@
         "evidence": [
           "09-morse-failure.json"
         ],
-        "detail": "itemCount 1 → 1; status upload_failed; arc step idle; no arc tx, no item id, no blob"
+        "detail": "itemCount 6 → 6; status upload_failed; arc step idle; no Arc tx, no item id, no Morse blob"
       },
       {
         "id": 10,
-        "name": "Receipt verification re-run after a Next.js restart",
+        "name": "Receipt verification re-run against the public deployment after restart",
         "passed": true,
         "evidence": [
-          "10-restart-reverify.json"
+          "10-restart.json"
         ],
         "detail": "after restart: item 1 MATCH, item 3 MATCH, item 4 MATCH, tamper item 2 HASH_MISMATCH"
       }

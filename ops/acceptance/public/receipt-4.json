@@ -1,0 +1,154 @@
+{
+  "itemId": "4",
+  "title": "Arc emits two USDC transfer logs for one payment",
+  "creator": "0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+  "publishedAt": 1796852855,
+  "unlockPrice6": "200000",
+  "active": true,
+  "unlockCount": 1,
+  "arc": {
+    "live": true,
+    "chainId": 5042002,
+    "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+    "txHash": "0x4528cd349138db30a03e0054cfc18f73b97c2dceceb715c90746b1273863f7a5",
+    "blockNumber": 76490403,
+    "evidenceHash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+    "thesisHash": "0x57e8012515d01f688362bdb55b0d26c6c4b0307427cf2a55f676fc140b567a3d",
+    "morseEntryId": "5",
+    "walrusBlobId": "mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA"
+  },
+  "morse": {
+    "publicationId": "0x0a74c7526ec3e2c6a40e7fc45953c11852b4d4a79cfe5f478f3e5088dfaf3122",
+    "entryId": "5",
+    "revisionId": 0,
+    "suiDigest": "6hJ8LL87CC1m8Qjhbsa838HHc1pSaCEVURPnQczdc9JG",
+    "blobObjectId": "0xba3125ad984ed6996094ab887061d5b97f0f76292710fef7b69cacc4a3e81617"
+  },
+  "walrus": {
+    "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA",
+    "httpStatus": 200,
+    "bytes": 2858,
+    "fetchedAt": "2026-12-10T01:53:09.668Z",
+    "registeredEpoch": 606,
+    "endEpoch": 659,
+    "error": null
+  },
+  "localPreimage": {
+    "available": true,
+    "bytes": 2858,
+    "hash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+    "matchesArc": true
+  },
+  "recompute": {
+    "algorithm": "keccak256",
+    "hash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+    "matchesArc": true,
+    "checkedAt": "2026-12-10T01:53:09.668Z"
+  },
+  "packet": {
+    "author": {
+      "address": "0x4b30b6d321eb6f4446e51d6cb025c30741c9f33d",
+      "displayName": "Evidence Vault research desk"
+    },
+    "createdAt": "2026-12-09T21:46:52.186Z",
+    "draftId": "b880cb3e-1e2a-400e-9beb-77215f3ac1af",
+    "evidence": [
+      {
+        "finding": "The receipt contains two Transfer logs for the same 0.25 USDC payment: one from the 6-decimal ERC-20 contract and one from the 18-decimal system emitter.",
+        "id": "ev-1",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-09T21:25:00.000Z",
+        "payload": {
+          "erc20Emitter": "0x3600000000000000000000000000000000000000",
+          "erc20Value": "250000",
+          "scaleRatio": "1000000000000",
+          "systemEmitter": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "systemValue": "250000000000000000",
+          "txHash": "0xbebfb788523078ed9e6718ff34a71c98246c3d132b6c7828299d3564af52c201"
+        },
+        "source": "Arc Testnet RPC — USDC unlock transaction receipt",
+        "url": "https://explorer.testnet.arc.io/tx/0xbebfb788523078ed9e6718ff34a71c98246c3d132b6c7828299d3564af52c201"
+      },
+      {
+        "finding": "The EvidenceVault ThesisUnlocked event records price6 = 250000, matching the 6-decimal ERC-20 log rather than the 18-decimal system log.",
+        "id": "ev-2",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-09T21:25:00.000Z",
+        "payload": {
+          "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+          "erc20Decimals": 6,
+          "event": "ThesisUnlocked",
+          "itemId": "1",
+          "nativeDecimals": 18,
+          "price6": "250000"
+        },
+        "source": "Arc Testnet RPC — EvidenceVault unlock receipt",
+        "url": "https://explorer.testnet.arc.io/address/0xb3C39e0507c1F73dFC96fc3711724a246d82403B"
+      },
+      {
+        "finding": "The contract measures the creator's balance before and after transferFrom on the 6-decimal ERC-20 interface and requires the delta to equal the price exactly. It never reads the system emitter.",
+        "id": "ev-3",
+        "kind": "document",
+        "observedAt": "2026-12-09T21:25:00.000Z",
+        "payload": {
+          "check": "afterBalance - beforeBalance == price6",
+          "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+          "usdc": "0x3600000000000000000000000000000000000000"
+        },
+        "source": "EvidenceVault.sol — unlockThesis accounting path"
+      }
+    ],
+    "limitations": [
+      "This is Arc Testnet behavior, not a guarantee about Arc mainnet or future releases.",
+      "The system emitter address may change; indexers should pin it per network.",
+      "The note does not claim that every Arc token emits a duplicate system log."
+    ],
+    "methodology": [
+      "Read the unlock receipt through Arc RPC and listed every log with topic0 = Transfer.",
+      "Compared the emitter address, from/to topics, and data amount for each log.",
+      "Checked the contract's balance-delta rule against the 6-decimal ERC-20 amount."
+    ],
+    "schema": "evidence-vault/v1",
+    "thesis": {
+      "claim": "A USDC transfer on Arc Testnet produces both a 6-decimal ERC-20 Transfer log and an 18-decimal system-emitter Transfer log. An indexer that sums every Transfer log counts the same payment twice.",
+      "confidenceBps": 9500,
+      "horizon": "2026-12-31T00:00:00.000Z",
+      "title": "Arc emits two USDC transfer logs for one payment"
+    }
+  },
+  "trackRecord": {
+    "published": 6,
+    "unlocks": 3,
+    "earned6": "750000",
+    "latest": [
+      {
+        "itemId": 6,
+        "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+        "publishedAt": 1796866675
+      },
+      {
+        "itemId": 5,
+        "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
+        "publishedAt": 1796865774
+      },
+      {
+        "itemId": 4,
+        "title": "Arc emits two USDC transfer logs for one payment",
+        "publishedAt": 1796852855
+      },
+      {
+        "itemId": 3,
+        "title": "Walrus blob IDs encode a little-endian object ID",
+        "publishedAt": 1796850900
+      },
+      {
+        "itemId": 2,
+        "title": "TAMPER TEST — wrong evidenceHash for a real blob",
+        "publishedAt": 1796850570
+      }
+    ],
+    "error": null
+  },
+  "verdict": "MATCH",
+  "error": null
+}

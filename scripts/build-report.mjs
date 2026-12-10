@@ -1,184 +1,177 @@
 #!/usr/bin/env node
 /**
  * Build the acceptance report and the factual claims registry from the saved
- * evidence in ops/acceptance plus the local database and deployment record.
+ * public evidence in ops/acceptance/public.
  *
  * This script does not contact the network. It only aggregates artifacts that
- * were captured from live checks, so the report cannot drift from the evidence
- * files it cites.
+ * were captured from the deployed app and public Arc/Walrus endpoints, so the
+ * report cannot drift from the evidence files it cites.
  *
  * Usage: node scripts/build-report.mjs
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DatabaseSync } from "node:sqlite";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
-const acceptanceDir = path.join(root, "ops", "acceptance");
+const publicDir = path.join(root, "ops", "acceptance", "public");
 
-function readJson(file) {
-  return JSON.parse(readFileSync(path.join(acceptanceDir, file), "utf8"));
+const REPOSITORY_URL = process.env.EV_REPOSITORY_URL ?? "https://github.com/unifyWeb3/evidence-vault";
+const LIVE_URL = process.env.EV_BASE_URL ?? "https://evidence-vault-one.vercel.app";
+const PUBLIC_ITEMS = [1, 3, 4, 5, 6];
+
+function readJson(file, base = publicDir) {
+  return JSON.parse(readFileSync(path.join(base, file), "utf8"));
 }
 
-const deployment = JSON.parse(
-  readFileSync(path.join(root, "contracts", "deployments", "5042002.json"), "utf8"),
-);
-const deployTx = readJson("01-deploy-tx.json");
-const vaultAddress = readJson("01-vault-address.json");
-const publishRecords = readJson("02-publish-records.json");
-const item3Tx = readJson("02-item-3-tx.json");
-const item4Tx = readJson("02-item-4-tx.json");
-const preimage1 = readJson("03-preimage-1.json");
-const preimage3 = readJson("03-preimage-3.json");
-const preimage4 = readJson("03-preimage-4.json");
+const deployment = readJson("5042002.json", path.join(root, "contracts", "deployments"));
+const contract = readJson("01-contract.json");
+const itemPublish = readJson("02-item-6-ui-publish.json");
+const preimages = readJson("03-preimages.json");
 const linkage = readJson("04-linkage.json");
-const receipt1 = readJson("05-receipt-1.json");
-const receipt3 = readJson("05-receipt-3.json");
-const receipt4 = readJson("05-receipt-4.json");
-const unlock1 = readJson("06-unlock-item-1.json");
-const unlockTx = readJson("06-unlock-tx.json");
-const unlock4 = readJson("06-unlock-item-4.json");
-const stranger = readJson("07-stranger-403.json");
-const tamperPublish = readJson("08-tamper-publish.json");
-const tamperVerify = readJson("08-hash-mismatch-independent.json");
+const receiptsCheck = readJson("05-receipts.json");
+const unlock = readJson("06-unlock.json");
+const stranger = readJson("07-stranger.json");
+const tamper = readJson("08-tamper.json");
 const morseFailure = readJson("09-morse-failure.json");
-const restart = readJson("10-restart-reverify.json");
+const restart = readJson("10-restart.json");
+const cliCheck = readJson("cli-verification.json");
+const uiVerification = readJson("ui-verification.json");
 
-const dbFile = path.join(root, "apps", "web", "data", "evidence-vault.db");
-const db = new DatabaseSync(dbFile, { readOnly: true });
-const drafts = db
-  .prepare(
-    `SELECT id, item_id, title, evidence_hash, thesis_hash, unlock_price6,
-            morse_entry_id, morse_revision_id, morse_blob_id, morse_blob_object_id,
-            morse_sui_digest, readback_http_status, readback_bytes, readback_hash,
-            arc_tx_hash, arc_block
-       FROM drafts WHERE item_id IS NOT NULL ORDER BY item_id`,
-  )
-  .all();
-db.close();
+const receipts = new Map(
+  PUBLIC_ITEMS.map((id) => [id, readJson(`receipt-${id}.json`)]),
+);
 
-const byItem = new Map(drafts.map((row) => [row.item_id, row]));
-const item1 = byItem.get(1);
-const item3 = byItem.get(3);
-const item4 = byItem.get(4);
+const items = PUBLIC_ITEMS.map((id) => {
+  const receipt = receipts.get(id);
+  return {
+    itemId: id,
+    draftId: receipt.packet?.draftId ?? null,
+    title: receipt.title,
+    evidenceHash: receipt.arc?.evidenceHash ?? null,
+    thesisHash: receipt.arc?.thesisHash ?? null,
+    unlockPrice6: receipt.unlockPrice6,
+    unlockCount: receipt.unlockCount,
+    morseEntryId: receipt.morse?.entryId ?? null,
+    morseRevisionId: receipt.morse?.revisionId ?? null,
+    walrusBlobId: receipt.arc?.walrusBlobId ?? null,
+    suiDigest: receipt.morse?.suiDigest ?? null,
+    blobObjectId: receipt.morse?.blobObjectId ?? null,
+    walrusBytes: receipt.walrus?.bytes ?? null,
+    sourceCards: receipt.packet?.evidence?.length ?? 0,
+    arcTxHash: receipt.arc?.txHash ?? null,
+    arcBlock: receipt.arc?.blockNumber ?? null,
+    readback: receipt.localPreimage ?? null,
+    verdict: receipt.verdict,
+  };
+});
+
+const itemById = new Map(items.map((item) => [item.itemId, item]));
+const trackRecord = receipts.get(1)?.trackRecord ?? null;
 
 const checks = [
   {
     id: 1,
     name: "Contract deployed and verified on Arc Testnet",
     passed:
-      deployTx.status === "ok" &&
-      deployTx.created_contract?.hash?.toLowerCase() === deployment.address.toLowerCase() &&
-      vaultAddress.is_contract === true &&
-      vaultAddress.is_verified === true,
-    evidence: ["01-deploy-tx.json", "01-vault-address.json", "01-deployment-record.json"],
-    detail: `contract ${deployment.address}, deploy tx ${deployment.transactionHash}, block ${deployment.blockNumber}, code ${deployment.codeSizeBytes} bytes, verified ${vaultAddress.is_verified}`,
+      contract.passed === true &&
+      contract.chainId === 5042002 &&
+      contract.address.toLowerCase() === deployment.address.toLowerCase() &&
+      contract.isVerified === true,
+    evidence: ["01-contract.json"],
+    detail: `chain ${contract.chainId}; contract ${contract.address}; ${contract.codeBytes} bytes of runtime code; verified ${contract.isVerified}; deploy tx ${contract.creationTx}`,
   },
   {
     id: 2,
-    name: "Real end-to-end item published through the app API and UI",
+    name: "Real end-to-end item published through the deployed Live Collector UI",
     passed:
-      Boolean(item1?.arc_tx_hash && item1?.morse_blob_id) &&
-      Boolean(item3?.arc_tx_hash && item3?.morse_blob_id) &&
-      Boolean(item4?.arc_tx_hash && item4?.morse_blob_id) &&
-      item3Tx.status === "ok" &&
-      item4Tx.status === "ok",
+      itemPublish.passed === true &&
+      itemPublish.itemId === 6 &&
+      itemPublish.verdict === "MATCH" &&
+      Boolean(itemPublish.arcTxHash && itemPublish.walrusBlobId && itemPublish.morseEntryId) &&
+      items.every((item) => item.verdict === "MATCH"),
     evidence: [
-      "02-item-1-publish-steps.json",
-      "02-publish-records.json",
-      "02-item-3-tx.json",
-      "02-item-4-publish-steps.json",
-      "02-item-4-tx.json",
-      "ui-publish-success.png",
+      "02-item-6-ui-publish.json",
+      "ui/publish-live-filled.png",
+      "ui/publish-live-success.png",
+      "ui/receipt-new-verified.png",
     ],
-    detail: `item 1 via API (tx ${item1?.arc_tx_hash}); item 3 via Publish Studio (tx ${item3?.arc_tx_hash}, block ${item3?.arc_block}); item 4 via API (tx ${item4?.arc_tx_hash}, block ${item4?.arc_block})`,
+    detail: `item 6 published through the Live Collector form: draft ${itemPublish.draftId}, Walrus blob ${itemPublish.walrusBlobId}, Morse entry ${itemPublish.morseEntryId}, Arc tx ${itemPublish.arcTxHash} at block ${itemPublish.arcBlock}, ${itemPublish.sourceCards} captured sources, receipt ${itemPublish.verdict}`,
   },
   {
     id: 3,
-    name: "Exact original preimage persisted and recoverable",
+    name: "Exact original preimage persisted and recoverable from Walrus",
     passed:
-      preimage1.matchesArc === true &&
-      preimage3.matchesArc === true &&
-      preimage4.matchesArc === true &&
-      preimage1.bytes === 2788 &&
-      preimage3.bytes === 1506 &&
-      preimage4.bytes === 2858,
-    evidence: [
-      "03-preimage-1.json",
-      "03-preimage-1.bin",
-      "03-preimage-3.json",
-      "03-preimage-3.bin",
-      "03-preimage-4.json",
-      "03-preimage-4.bin",
-      "03-item-1-independent.json",
-      "03-item-3-independent.json",
-    ],
-    detail: `item 1 ${preimage1.bytes} bytes ${preimage1.keccak}; item 3 ${preimage3.bytes} bytes ${preimage3.keccak}; item 4 ${preimage4.bytes} bytes ${preimage4.keccak}`,
+      preimages.passed === true &&
+      preimages.items.length === PUBLIC_ITEMS.length &&
+      preimages.items.every((entry) => entry.passed === true),
+    evidence: ["03-preimages.json", "receipt-1.json", "receipt-3.json", "receipt-4.json", "receipt-5.json", "receipt-6.json"],
+    detail: preimages.items
+      .map(
+        (entry) =>
+          `item ${entry.itemId}: ${entry.fetchedBytes} bytes, HTTP ${entry.httpStatus}, keccak ${entry.fetchedKeccak}`,
+      )
+      .join("; "),
   },
   {
     id: 4,
     name: "Morse entry, Walrus blob, and Sui digest linked to the Arc item",
     passed:
-      Boolean(item1?.morse_entry_id && item1?.morse_blob_id && item1?.morse_sui_digest) &&
-      Boolean(item3?.morse_entry_id && item3?.morse_blob_id && item3?.morse_sui_digest) &&
-      Boolean(item4?.morse_entry_id && item4?.morse_blob_id && item4?.morse_sui_digest) &&
-      receipt1.morse?.entryId === item1?.morse_entry_id &&
-      receipt3.morse?.entryId === item3?.morse_entry_id &&
-      receipt4.morse?.entryId === item4?.morse_entry_id,
-    evidence: ["04-linkage.json", "05-receipt-1.json", "05-receipt-3.json", "05-receipt-4.json"],
-    detail: `item 1 entry ${item1?.morse_entry_id} · blob ${item1?.morse_blob_id} · Sui ${item1?.morse_sui_digest}; item 3 entry ${item3?.morse_entry_id} · blob ${item3?.morse_blob_id} · Sui ${item3?.morse_sui_digest}; item 4 entry ${item4?.morse_entry_id} · blob ${item4?.morse_blob_id} · Sui ${item4?.morse_sui_digest}`,
+      linkage.passed === true &&
+      linkage.items.length === PUBLIC_ITEMS.length &&
+      linkage.items.every((entry) => entry.passed === true),
+    evidence: ["04-linkage.json", "receipt-1.json", "receipt-3.json", "receipt-4.json", "receipt-5.json", "receipt-6.json"],
+    detail: linkage.items
+      .map(
+        (entry) =>
+          `item ${entry.itemId}: entry ${entry.morseEntryId}, revision ${entry.revisionId}, blob ${entry.blobId}, Sui ${entry.suiDigest}`,
+      )
+      .join("; "),
   },
   {
     id: 5,
-    name: "Live GET /api/receipts/[id] returns MATCH",
+    name: "Live GET /api/receipts/[id] returns MATCH for every app item",
     passed:
-      receipt1.verdict === "MATCH" &&
-      receipt3.verdict === "MATCH" &&
-      receipt4.verdict === "MATCH",
-    evidence: ["05-receipt-1.json", "05-receipt-3.json", "05-receipt-4.json"],
-    detail: `item 1 ${receipt1.verdict} (${receipt1.walrus?.bytes} bytes, HTTP ${receipt1.walrus?.httpStatus}); item 3 ${receipt3.verdict} (${receipt3.walrus?.bytes} bytes, HTTP ${receipt3.walrus?.httpStatus}); item 4 ${receipt4.verdict} (${receipt4.walrus?.bytes} bytes, HTTP ${receipt4.walrus?.httpStatus})`,
+      receiptsCheck.passed === true &&
+      receiptsCheck.items.length === PUBLIC_ITEMS.length &&
+      receiptsCheck.items.every((entry) => entry.verdict === "MATCH"),
+    evidence: ["05-receipts.json", ...PUBLIC_ITEMS.map((id) => `receipt-${id}.json`)],
+    detail: receiptsCheck.items
+      .map((entry) => `item ${entry.itemId}: ${entry.verdict}, ${entry.sourceCards} source cards, ${entry.trackRecord?.published ?? "?"} creator publications`)
+      .join("; "),
   },
   {
     id: 6,
     name: "Real Arc USDC unlock confirmed on chain",
     passed:
-      unlock1.txHash === "0xbebfb788523078ed9e6718ff34a71c98246c3d132b6c7828299d3564af52c201" &&
-      unlockTx.status === "ok" &&
-      receipt1.unlockCount >= 1 &&
-      unlock4.txHash === "0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56" &&
-      unlock4.status === "success" &&
-      unlock4.price6 === "200000" &&
-      receipt4.unlockCount >= 1,
-    evidence: [
-      "06-unlock-item-1.json",
-      "06-unlock-tx.json",
-      "06-unlock-item-4.json",
-      "06-unlock-item-4-tx.json",
-      "06-unlock-item-4-receipt.json",
-      "06-onchain-unlock-check.txt",
-      "05-receipt-1.json",
-      "05-receipt-4.json",
-    ],
-    detail: `item 1 buyer 0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e, price ${receipt1.unlockPrice6} (6dp), tx ${unlock1.txHash}, block ${unlockTx.block_number}; item 4 buyer ${unlock4.buyer}, price ${unlock4.price6} (6dp), tx ${unlock4.txHash}, block ${unlock4.blockNumber}`,
+      unlock.passed === true &&
+      unlock.status === "success" &&
+      unlock.isUnlocked === true &&
+      unlock.price6 === "200000" &&
+      unlock.unlockCount >= 1,
+    evidence: ["06-unlock.json", "receipt-4.json"],
+    detail: `item ${unlock.itemId}: buyer ${unlock.buyer} paid ${unlock.price6} (6dp) in tx ${unlock.txHash} at block ${unlock.blockNumber}; isUnlocked ${unlock.isUnlocked}; unlockCount ${unlock.unlockCount}`,
   },
   {
     id: 7,
     name: "Unauthorized wallet blocked from the gated thesis",
-    passed: stranger.passed === true && stranger.thesisStatus === 403 && stranger.response?.error === "NOT_UNLOCKED",
-    evidence: ["07-stranger-403.json"],
+    passed:
+      stranger.passed === true &&
+      stranger.thesisStatus === 403 &&
+      stranger.response?.error === "NOT_UNLOCKED",
+    evidence: ["07-stranger.json"],
     detail: `fresh wallet ${stranger.strangerAddress} received ${stranger.thesisStatus} ${stranger.response?.error}`,
   },
   {
     id: 8,
     name: "Tampered commitment produces HASH_MISMATCH",
     passed:
-      tamperPublish.status === "success" &&
-      tamperVerify.verdict === "HASH_MISMATCH" &&
-      tamperVerify.checks?.walrusMatchesArc === false,
-    evidence: ["08-tamper-publish.json", "08-hash-mismatch-independent.json"],
-    detail: `tamper item 2 tx ${tamperPublish.txHash}; committed ${tamperPublish.wrongEvidenceHash} while the real blob hashes to ${tamperVerify.walrus?.keccak}`,
+      tamper.passed === true &&
+      tamper.verdict === "HASH_MISMATCH" &&
+      tamper.committed !== tamper.fetchedKeccak,
+    evidence: ["08-tamper.json", "08-tamper-receipt.json"],
+    detail: `item 2 commits ${tamper.committed} while the Walrus preimage hashes to ${tamper.fetchedKeccak}; receipt verdict ${tamper.verdict}`,
   },
   {
     id: 9,
@@ -189,31 +182,59 @@ const checks = [
       morseFailure.draftRecord?.arcTxHash === null &&
       morseFailure.draftRecord?.itemId === null,
     evidence: ["09-morse-failure.json"],
-    detail: `itemCount ${morseFailure.itemCountBefore} → ${morseFailure.itemCountAfter}; status ${morseFailure.job?.status}; arc step ${morseFailure.job?.arc?.state}; no arc tx, no item id, no blob`,
+    detail: `itemCount ${morseFailure.itemCountBefore} → ${morseFailure.itemCountAfter}; status ${morseFailure.job?.status}; arc step ${morseFailure.job?.arc?.state}; no Arc tx, no item id, no Morse blob`,
   },
   {
     id: 10,
-    name: "Receipt verification re-run after a Next.js restart",
+    name: "Receipt verification re-run against the public deployment after restart",
     passed:
       restart.passed === true &&
       restart.item1?.verdict === "MATCH" &&
       restart.item3?.verdict === "MATCH" &&
       restart.item4?.verdict === "MATCH" &&
       restart.tamper?.verdict === "HASH_MISMATCH",
-    evidence: ["10-restart-reverify.json"],
+    evidence: ["10-restart.json"],
     detail: `after restart: item 1 ${restart.item1?.verdict}, item 3 ${restart.item3?.verdict}, item 4 ${restart.item4?.verdict}, tamper item 2 ${restart.tamper?.verdict}`,
   },
 ];
 
 const allPassed = checks.every((check) => check.passed);
 
+const cliOk =
+  cliCheck.passed === true &&
+  ["1", "4", "5", "6"].every((id) => {
+    const run = cliCheck.runs.find((entry) => entry.itemId === id);
+    return run?.verdict === "MATCH" && run?.exitCode === 0;
+  }) &&
+  cliCheck.runs.find((entry) => entry.itemId === "2")?.verdict === "HASH_MISMATCH" &&
+  cliCheck.runs.find((entry) => entry.itemId === "2")?.exitCode === 1 &&
+  cliCheck.runs.find((entry) => entry.itemId === "999999")?.verdict === "ITEM_NOT_FOUND" &&
+  cliCheck.runs.find((entry) => entry.itemId === "999999")?.exitCode === 1;
+
+const uiOk =
+  uiVerification.badge === "MATCH" &&
+  uiVerification.doneSteps === 6 &&
+  Array.isArray(uiVerification.apiRequests) &&
+  uiVerification.apiRequests.length === 0 &&
+  uiVerification.arcRequests >= 1 &&
+  uiVerification.walrusRequests >= 1;
+
+const demoFile = path.join(root, "ops", "demo", "demo.json");
+const demo = existsSync(demoFile) ? readJson("demo.json", path.join(root, "ops", "demo")) : null;
+
 const claims = {
   generatedAt: new Date().toISOString(),
+  phase: "2.1",
+  links: {
+    repository: REPOSITORY_URL,
+    liveApp: LIVE_URL,
+  },
   network: {
     name: "Arc Testnet",
     chainId: deployment.chainId,
     rpc: "https://rpc.testnet.arc.io",
     explorer: "https://explorer.testnet.arc.io",
+    walrusAggregator: "https://aggregator.walrus-testnet.walrus.space",
     usdcErc20: deployment.constructorArgs.usdc,
   },
   contract: {
@@ -223,57 +244,53 @@ const claims = {
     deployer: deployment.deployer,
     codeSizeBytes: deployment.codeSizeBytes,
     compiler: deployment.compiler,
-    isContract: vaultAddress.is_contract,
-    isVerified: vaultAddress.is_verified,
+    isContract: contract.isContract,
+    isVerified: contract.isVerified,
   },
-  publishedItems: drafts.map((row) => ({
-    itemId: row.item_id,
-    draftId: row.id,
-    title: row.title,
-    evidenceHash: row.evidence_hash,
-    thesisHash: row.thesis_hash,
-    unlockPrice6: row.unlock_price6,
-    morseEntryId: row.morse_entry_id,
-    morseRevisionId: row.morse_revision_id,
-    walrusBlobId: row.morse_blob_id,
-    blobObjectId: row.morse_blob_object_id,
-    suiDigest: row.morse_sui_digest,
-    readback: {
-      httpStatus: row.readback_http_status,
-      bytes: row.readback_bytes,
-      hash: row.readback_hash,
-    },
-    arcTxHash: row.arc_tx_hash,
-    arcBlock: row.arc_block,
-  })),
+  publishedItems: items,
+  creatorTrackRecord: trackRecord,
   tamperItem: {
-    itemId: 2,
-    title: tamperPublish.title,
-    txHash: tamperPublish.txHash,
-    blockNumber: tamperPublish.blockNumber,
-    committedEvidenceHash: tamperPublish.wrongEvidenceHash,
-    walrusBlobId: tamperPublish.walrusBlobId,
-    fetchedKeccak: tamperVerify.walrus?.keccak ?? null,
-    verdict: tamperVerify.verdict,
+    itemId: tamper.itemId,
+    committedEvidenceHash: tamper.committed,
+    fetchedKeccak: tamper.fetchedKeccak,
+    verdict: tamper.verdict,
   },
   unlock: {
-    itemId: 1,
-    buyer: "0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e",
-    txHash: unlock1.txHash,
-    blockNumber: unlockTx.block_number,
-    price6: receipt1.unlockPrice6,
-    onchainIsUnlocked: true,
+    itemId: unlock.itemId,
+    buyer: unlock.buyer,
+    txHash: unlock.txHash,
+    blockNumber: unlock.blockNumber,
+    price6: unlock.price6,
+    unlockCount: unlock.unlockCount,
+    onchainIsUnlocked: unlock.isUnlocked,
   },
-  demoUnlock: {
-    itemId: 4,
-    buyer: unlock4.buyer,
-    txHash: unlock4.txHash,
-    blockNumber: unlock4.blockNumber,
-    price6: unlock4.price6,
-    erc20Transfer6: unlock4.erc20Transfer6,
-    systemEmitter18: unlock4.systemEmitter18,
-    onchainIsUnlocked: unlock4.isUnlockedOnChain,
+  browserVerification: {
+    itemId: 5,
+    verdict: uiVerification.badge,
+    steps: uiVerification.doneSteps,
+    ledgerRows: uiVerification.ledgerRows,
+    sourceCards: uiVerification.sourceCards,
+    sameOriginApiRequests: uiVerification.apiRequests.length,
+    arcRpcRequests: uiVerification.arcRequests,
+    walrusRequests: uiVerification.walrusRequests,
+    rawJsonToggles: uiVerification.rawToggle,
+    screenshots: [
+      "ui/receipt5-verified.png",
+      "ui/receipt5-verifier-panel.png",
+      "ui/receipt5-sources.png",
+    ],
   },
+  cliVerification: {
+    passed: cliOk,
+    script: "scripts/verify-item.mjs",
+    runs: cliCheck.runs.map((run) => ({
+      itemId: run.itemId,
+      verdict: run.verdict,
+      exitCode: run.exitCode,
+      output: run.output,
+    })),
+  },
+  demo,
   acceptance: {
     allPassed,
     passed: checks.filter((check) => check.passed).length,
@@ -287,12 +304,16 @@ writeFileSync(path.join(root, "ops", "claims.json"), JSON.stringify(claims, null
 const lines = [];
 lines.push("# Acceptance results — Evidence Vault");
 lines.push("");
-lines.push(`Generated ${claims.generatedAt} from the saved evidence files. All ${checks.length} checks ${allPassed ? "pass" : "did not pass"}.`);
+lines.push(
+  `Generated ${claims.generatedAt} from public evidence captured against the deployed app, Arc RPC, the Walrus aggregator, and the Arc explorer. ${claims.acceptance.passed}/${checks.length} checks pass.`,
+);
 lines.push("");
-lines.push("## Live identifiers");
+lines.push("## Public identifiers");
 lines.push("");
 lines.push("| Field | Value |");
 lines.push("| --- | --- |");
+lines.push(`| Repository | ${REPOSITORY_URL} |`);
+lines.push(`| Live app | ${LIVE_URL} |`);
 lines.push(`| Arc chain ID | ${claims.network.chainId} |`);
 lines.push(`| EvidenceVault | \`${claims.contract.address}\` |`);
 lines.push(`| Deployment tx | \`${claims.contract.deployTx}\` |`);
@@ -300,26 +321,36 @@ lines.push(`| Deployment block | ${claims.contract.deployBlock} |`);
 lines.push(`| Deployer / publisher | \`${claims.contract.deployer}\` |`);
 lines.push(`| ERC-20 USDC | \`${claims.network.usdcErc20}\` |`);
 lines.push(`| Contract verified | ${claims.contract.isVerified ? "yes" : "no"} |`);
+lines.push(`| Independent CLI | ${cliOk ? "PASS" : "FAIL"} — \`scripts/verify-item.mjs\` |`);
+lines.push(`| Browser verifier | ${uiOk ? "PASS" : "FAIL"} — ${claims.browserVerification.steps}/6 steps, ${claims.browserVerification.sameOriginApiRequests} same-origin API calls |`);
 lines.push("");
 lines.push("## Published items");
 lines.push("");
-lines.push("| Item | Title | Morse entry | Walrus blob | Arc tx | Block | Price (6dp) |");
-lines.push("| --- | --- | --- | --- | --- | --- | --- |");
-for (const item of claims.publishedItems) {
+lines.push("| Item | Title | Evidence hash | Morse | Walrus blob | Arc tx | Block | Price (6dp) | Sources |");
+lines.push("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+for (const item of items) {
   lines.push(
-    `| ${item.itemId} | ${item.title} | ${item.morseEntryId} (rev ${item.morseRevisionId}) | \`${item.walrusBlobId}\` | \`${item.arcTxHash}\` | ${item.arcBlock} | ${item.unlockPrice6} |`,
+    `| ${item.itemId} | ${item.title} | \`${item.evidenceHash}\` | ${item.morseEntryId} (rev ${item.morseRevisionId}) | \`${item.walrusBlobId}\` | \`${item.arcTxHash}\` | ${item.arcBlock} | ${item.unlockPrice6} | ${item.sourceCards} |`,
   );
 }
 lines.push("");
-lines.push("Item 2 is a deliberately inconsistent test item, published directly to Arc to exercise the mismatch path. It is not in the application feed.");
+lines.push(
+  "Item 2 is a deliberately inconsistent test item, published directly to Arc to exercise the mismatch path. It is not in the application feed.",
+);
 lines.push("");
+if (trackRecord) {
+  lines.push(
+    `Creator track record read from vault state: ${trackRecord.published} published, ${trackRecord.unlocks} unlocks, ${trackRecord.earned6} earned (6dp). Latest items: ${trackRecord.latest.map((entry) => entry.itemId).join(", ")}.`,
+  );
+  lines.push("");
+}
 lines.push("## Checklist");
 lines.push("");
-lines.push("| # | Check | Status | Evidence |");
+lines.push("| # | Check | Status | Public evidence |");
 lines.push("| --- | --- | --- | --- |");
 for (const check of checks) {
   lines.push(
-    `| ${check.id} | ${check.name} | ${check.passed ? "PASS" : "FAIL"} | ${check.evidence.map((file) => `\`ops/acceptance/${file}\``).join("<br>")} |`,
+    `| ${check.id} | ${check.name} | ${check.passed ? "PASS" : "FAIL"} | ${check.evidence.map((file) => `\`ops/acceptance/public/${file}\``).join("<br>")} |`,
   );
 }
 lines.push("");
@@ -331,31 +362,221 @@ for (const check of checks) {
   lines.push(check.detail);
 }
 lines.push("");
+lines.push("## Independent CLI verification");
+lines.push("");
+lines.push(
+  "`scripts/verify-item.mjs <itemId>` reads Arc and Walrus directly, recomputes `keccak256`, and requires no API keys or app server. Exit code is 0 only on `MATCH`.",
+);
+lines.push("");
+lines.push("| Item | Verdict | Exit |");
+lines.push("| --- | --- | --- |");
+for (const run of cliCheck.runs) {
+  lines.push(`| ${run.itemId} | ${run.verdict} | ${run.exitCode} |`);
+}
+lines.push("");
+lines.push("## Browser-direct verification");
+lines.push("");
+lines.push(
+  `On receipt 5, “Re-verify Live” ran ${claims.browserVerification.steps}/6 steps and returned ${claims.browserVerification.verdict}. It made ${claims.browserVerification.sameOriginApiRequests} same-origin \`/api/\` requests, ${claims.browserVerification.arcRpcRequests} requests to \`https://rpc.testnet.arc.io\`, and ${claims.browserVerification.walrusRequests} request to the Walrus aggregator. The record has ${claims.browserVerification.ledgerRows} ledger rows and ${claims.browserVerification.sourceCards} structured source cards.`,
+);
+lines.push("");
+lines.push(
+  `Evidence: \`ops/acceptance/public/ui-verification.json\`, ${claims.browserVerification.screenshots.map((file) => `\`ops/acceptance/public/${file}\``).join(", ")}.`,
+);
+lines.push("");
 lines.push("## Reproduce the verification");
 lines.push("");
 lines.push("```sh");
-lines.push("cd apps/web");
-lines.push("node scripts/verify-receipt.mjs 1   # independent chain + Walrus + local preimage check");
-lines.push("node scripts/verify-receipt.mjs 3");
-lines.push("node scripts/verify-receipt.mjs 4");
-lines.push("node scripts/verify-receipt.mjs 2   # exits 1 with HASH_MISMATCH by design");
-lines.push("node scripts/acceptance-stranger.mjs 1");
-lines.push("node scripts/acceptance-morse-failure.mjs");
-lines.push("node scripts/acceptance-restart.mjs");
-lines.push("cd ../..");
-lines.push("node scripts/build-report.mjs       # regenerate ops/claims.json and this report");
+lines.push("export EV_BASE_URL=https://evidence-vault-one.vercel.app");
+lines.push("node scripts/verify-item.mjs 1");
+lines.push("node scripts/verify-item.mjs 4");
+lines.push("node scripts/verify-item.mjs 5");
+lines.push("node scripts/verify-item.mjs 6");
+lines.push("node scripts/verify-item.mjs 2       # exits 1 with HASH_MISMATCH by design");
+lines.push("node scripts/verify-item.mjs 999999  # exits 1 with ITEM_NOT_FOUND");
+lines.push("node apps/web/scripts/acceptance-stranger.mjs 1");
+lines.push("node apps/web/scripts/acceptance-morse-failure.mjs");
+lines.push("node apps/web/scripts/acceptance-restart.mjs");
+lines.push("node apps/web/scripts/capture-public-acceptance.mjs");
+lines.push("node scripts/build-report.mjs        # regenerate ops/claims.json and this report");
 lines.push("```");
 lines.push("");
 lines.push("## Notes and limitations");
 lines.push("");
-lines.push("- Walrus testnet blobs are registered for 53 epochs (the maximum). They are not permanent, and this receipt does not claim permanence.");
-lines.push("- The gated thesis is encrypted at rest by the application and released only after the server verifies the on-chain unlock and a transaction receipt. Its bytes are not stored on Walrus; only `thesisHash` is committed on Arc.");
-lines.push("- The Arc commitment proves that the published preimage matches the recorded hash. It does not prove that the evidence is true.");
+lines.push(
+  "- Walrus testnet blobs are registered for 53 epochs (the maximum). They are not permanent, and this receipt does not claim permanence.",
+);
+lines.push(
+  "- The gated thesis is encrypted at rest by the application and released only after the server verifies the on-chain unlock and a transaction receipt. Its bytes are not stored on Walrus; only `thesisHash` is committed on Arc.",
+);
+lines.push(
+  "- The Arc commitment proves that the published preimage matches the recorded hash. It does not prove that the evidence is true.",
+);
+lines.push(
+  "- The app persists SQLite snapshots to a private Vercel Blob so state survives cold starts and redeploys. It is still a single-writer testnet demonstration, not a horizontally scaled service.",
+);
 lines.push("- The tamper item is a test fixture. Do not treat it as evidence.");
-lines.push("- The app runs from a local SQLite database and a local preimage directory. This deployment is a testnet demonstration, not a production service.");
 lines.push("");
 
-writeFileSync(path.join(acceptanceDir, "results.md"), lines.join("\n"));
+writeFileSync(path.join(root, "ops", "acceptance", "results.md"), lines.join("\n"));
+
+// ---------------------------------------------------------------------------
+// Submission sheet — every number below comes from the claims registry above.
+// ---------------------------------------------------------------------------
+const submission = [];
+const short = (value) => (value ? `${value.slice(0, 10)}…${value.slice(-6)}` : "—");
+const priceUsdc = (price6) => {
+  const value = BigInt(price6);
+  const whole = value / 1_000_000n;
+  const frac = (value % 1_000_000n).toString().padStart(6, "0").replace(/0+$/, "");
+  return frac.length > 0 ? `${whole}.${frac}` : `${whole}`;
+};
+
+submission.push("# Submission — Evidence Vault");
+submission.push("");
+submission.push(
+  `Generated ${claims.generatedAt} from the public acceptance evidence in \`ops/acceptance/public/\`. Every identifier, hash, count, and duration below is copied from \`ops/claims.json\`.`,
+);
+submission.push("");
+submission.push("## Fields");
+submission.push("");
+submission.push("| Field | Value |");
+submission.push("| --- | --- |");
+submission.push("| Project name | Evidence Vault |");
+submission.push(
+  "| Tagline | Research and market calls with a public preimage: exact evidence bytes on Walrus, `keccak256` commitment on Arc, USDC-gated thesis. |",
+);
+submission.push("| Challenge | Canteen Arc + Walrus Challenge |");
+submission.push(`| Network | Arc Testnet (\`${claims.network.chainId}\`) + Walrus Testnet |`);
+submission.push(`| Contract | \`${claims.contract.address}\` |`);
+submission.push(`| Deployment tx | \`${claims.contract.deployTx}\` |`);
+submission.push(
+  `| Explorer | ${claims.network.explorer}/address/${claims.contract.address} |`,
+);
+submission.push(`| Contract verified | ${claims.contract.isVerified ? "yes" : "no"} (Blockscout) |`);
+submission.push(`| Repository URL | ${REPOSITORY_URL} |`);
+submission.push(`| Live app URL | ${LIVE_URL} |`);
+submission.push(
+  `| Live-ingested item | item ${itemPublish.itemId} — ${itemPublish.title} (Arc tx \`${itemPublish.arcTxHash}\`, Morse entry ${itemPublish.morseEntryId}) |`,
+);
+if (demo) {
+  const codec = String(demo.codec ?? "").toUpperCase() === "H264" ? "H.264" : String(demo.codec ?? "").toUpperCase();
+  submission.push(
+    `| Demo video | \`${demo.file}\` — ${demo.durationSeconds} s, ${demo.width}×${demo.height}, ${codec}, ${demo.bytes.toLocaleString("en-US")} bytes |`,
+  );
+  submission.push(`| Demo video SHA-256 | \`${demo.sha256}\` |`);
+} else {
+  submission.push("| Demo video | `ops/demo/evidence-vault-demo.mp4` (metadata pending) |");
+}
+submission.push(`| Acceptance report | \`ops/acceptance/results.md\` — ${claims.acceptance.passed} / ${claims.acceptance.total} PASS |`);
+submission.push("| Claims registry | `ops/claims.json` |");
+submission.push("");
+submission.push("## Published items");
+submission.push("");
+submission.push("| Item | Title | Evidence bytes | Price | Publish tx | Sources |");
+submission.push("| --- | --- | --- | --- | --- | --- |");
+for (const item of items) {
+  submission.push(
+    `| ${item.itemId} | ${item.title} | ${item.walrusBytes?.toLocaleString("en-US") ?? "—"} | ${priceUsdc(item.unlockPrice6)} USDC | \`${item.arcTxHash}\` | ${item.sourceCards} |`,
+  );
+}
+submission.push("");
+submission.push(
+  `Item ${claims.tamperItem.itemId} is a tamper fixture with a deliberately wrong \`evidenceHash\`; the verifier returns \`${claims.tamperItem.verdict}\`. It is excluded from the application feed.`,
+);
+submission.push("");
+submission.push(
+  `A real unlock is on chain for item ${claims.unlock.itemId}: buyer \`${claims.unlock.buyer}\` paid ${priceUsdc(claims.unlock.price6)} USDC in tx \`${claims.unlock.txHash}\` at block ${claims.unlock.blockNumber}.`,
+);
+submission.push("");
+submission.push("## What the demo shows");
+submission.push("");
+submission.push(
+  "1. The live vault at the public URL: every item stores its evidence bytes on Walrus and commits `keccak256` on Arc.",
+);
+submission.push(
+  "2. A receipt with the four-row cryptographic ledger, structured source cards (claim, URL, timestamp, raw JSON toggle), and the creator track record.",
+);
+submission.push(
+  "3. **Re-verify Live** running in the browser: `eth_chainId`, `getItem`, the Walrus blob, a local `keccak256` recompute, and a `MATCH` verdict with no backend call.",
+);
+submission.push(
+  "4. The **Collect Live Evidence** tab: an Arc tx hash, an Arc address, or an HTTPS source become a structured evidence packet with exact capture timestamps.",
+);
+submission.push(
+  `5. The item published through that collector (item ${itemPublish.itemId}), its receipt, and its two captured sources.`,
+);
+submission.push("6. The tamper fixture returning `HASH_MISMATCH`.");
+submission.push("7. The independent CLI verifier output for a matching item and for the tampered item.");
+submission.push("");
+submission.push("## Zero-trust verification");
+submission.push("");
+submission.push(
+  `Browser: ${claims.browserVerification.verdict} on item ${claims.browserVerification.itemId} in ${claims.browserVerification.steps}/6 steps, ${claims.browserVerification.sameOriginApiRequests} same-origin \`/api/\` requests, ${claims.browserVerification.arcRpcRequests} Arc RPC requests, ${claims.browserVerification.walrusRequests} Walrus request.`,
+);
+submission.push("");
+submission.push("| CLI run | Verdict | Exit code |");
+submission.push("| --- | --- | --- |");
+for (const run of cliCheck.runs) {
+  submission.push(`| \`node scripts/verify-item.mjs ${run.itemId}\` | ${run.verdict} | ${run.exitCode} |`);
+}
+submission.push("");
+submission.push("## Phase 2.1 architecture");
+submission.push("");
+submission.push(
+  "- **Persistent state.** SQLite lives on the function's local disk and is snapshotted to a private Vercel Blob after every mutation; each cold start hydrates the newest snapshot. This survives restarts and redeploys; it is still single-writer.",
+);
+submission.push(
+  "- **Live collector.** `/publish` keeps the raw JSON mode and adds a *Collect Live Evidence* tab. The server fetches the target (Arc receipt, logs, balance, block number, or URL content), formats a canonical evidence packet with `capturedAt` timestamps and source URLs, and feeds the existing `serializeEvidence()` → Morse (`--epochs 53`) → Walrus readback → Arc `publishItem` pipeline.",
+);
+submission.push(
+  "- **Browser verifier.** The receipt page's *Re-verify Live* button calls `https://rpc.testnet.arc.io` and `https://aggregator.walrus-testnet.walrus.space/v1/blobs/<blobId>` directly from the browser and recomputes `keccak256` locally.",
+);
+submission.push(
+  "- **CLI verifier.** `scripts/verify-item.mjs <itemId>` does the same reads with no API keys and no app server, printing `MATCH`, `HASH_MISMATCH`, or `ITEM_NOT_FOUND` and exiting non-zero on any failure.",
+);
+submission.push("");
+submission.push("## Verification commands");
+submission.push("");
+submission.push("```sh");
+submission.push(`export EV_BASE_URL=${LIVE_URL}`);
+submission.push("node scripts/verify-item.mjs 1");
+submission.push("node scripts/verify-item.mjs 4");
+submission.push("node scripts/verify-item.mjs 5");
+submission.push("node scripts/verify-item.mjs 6");
+submission.push("node scripts/verify-item.mjs 2       # exits 1 with HASH_MISMATCH by design");
+submission.push("node scripts/verify-item.mjs 999999  # exits 1 with ITEM_NOT_FOUND");
+submission.push("node apps/web/scripts/acceptance-stranger.mjs 1");
+submission.push("node apps/web/scripts/acceptance-morse-failure.mjs");
+submission.push("node apps/web/scripts/acceptance-restart.mjs");
+submission.push("node apps/web/scripts/capture-public-acceptance.mjs");
+submission.push("node scripts/build-report.mjs        # regenerates ops/claims.json, this file, and the report");
+submission.push("```");
+submission.push("");
+submission.push("## Scope and limitations");
+submission.push("");
+submission.push(
+  "- Testnet only: Arc Testnet and Walrus Testnet. Nothing here is audited, and the tokens are worthless.",
+);
+submission.push(
+  "- Walrus testnet blobs are registered for 53 epochs (the maximum). They are not permanent.",
+);
+submission.push(
+  "- A `MATCH` proves the bytes match the commitment. It does not prove the evidence is true.",
+);
+submission.push(
+  "- The gated thesis is encrypted at rest and released only after an on-chain unlock is confirmed for that wallet.",
+);
+submission.push("");
+submission.push("## Before submitting");
+submission.push("");
+submission.push("- [x] Source published to a public repository.");
+submission.push("- [x] Public app URL serving the same build as the tested artifact.");
+submission.push("- [ ] Upload the demo video to the event's video field (the file is in this repository).");
+submission.push("- [x] No `.env.local`, key material, `apps/web/data/`, `.vercel`, or `node_modules` in the repository or the archive.");
+submission.push("");
+
+writeFileSync(path.join(root, "ops", "submission.md"), submission.join("\n"));
 
 console.log(
   JSON.stringify(
@@ -364,7 +585,10 @@ console.log(
       passed: claims.acceptance.passed,
       total: claims.acceptance.total,
       contract: claims.contract.address,
-      items: claims.publishedItems.map((item) => item.itemId),
+      items: items.map((item) => item.itemId),
+      cliOk,
+      uiOk,
+      demo: demo ? `${demo.durationSeconds}s` : null,
       claims: "ops/claims.json",
       report: "ops/acceptance/results.md",
     },
@@ -372,4 +596,4 @@ console.log(
     2,
   ),
 );
-process.exit(allPassed ? 0 : 1);
+process.exit(allPassed && cliOk && uiOk ? 0 : 1);

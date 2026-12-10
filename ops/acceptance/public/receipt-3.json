@@ -1,0 +1,122 @@
+{
+  "itemId": "3",
+  "title": "Walrus blob IDs encode a little-endian object ID",
+  "creator": "0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+  "publishedAt": 1796850900,
+  "unlockPrice6": "300000",
+  "active": true,
+  "unlockCount": 1,
+  "arc": {
+    "live": true,
+    "chainId": 5042002,
+    "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+    "txHash": "0xf43ab695074f047e123af06a6bd66a4f6d81177540aa6083724aeec70d91af37",
+    "blockNumber": 76486492,
+    "evidenceHash": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
+    "thesisHash": "0x51cbb42a6b2ae2d5720e78364a8c64deb6a57a19fcdfdce03c0e282035fdf8d5",
+    "morseEntryId": "4",
+    "walrusBlobId": "NKsgbS09bBPZZVbNdevW1_KAe5xTBzGAK_AmvGTB4B4"
+  },
+  "morse": {
+    "publicationId": "0x0a74c7526ec3e2c6a40e7fc45953c11852b4d4a79cfe5f478f3e5088dfaf3122",
+    "entryId": "4",
+    "revisionId": 0,
+    "suiDigest": "Dty1BnAY7JgRfmyWd9ocCt6DEu12j2xFy7MwvMdDKKqg",
+    "blobObjectId": "0x7c6db1eff2da2bbb34ffdcd78a84f745dde13d67308ce3ed2d647eced3e5fb0b"
+  },
+  "walrus": {
+    "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/NKsgbS09bBPZZVbNdevW1_KAe5xTBzGAK_AmvGTB4B4",
+    "httpStatus": 200,
+    "bytes": 1506,
+    "fetchedAt": "2026-12-10T01:53:09.136Z",
+    "registeredEpoch": 606,
+    "endEpoch": 659,
+    "error": null
+  },
+  "localPreimage": {
+    "available": true,
+    "bytes": 1506,
+    "hash": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
+    "matchesArc": true
+  },
+  "recompute": {
+    "algorithm": "keccak256",
+    "hash": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
+    "matchesArc": true,
+    "checkedAt": "2026-12-10T01:53:09.136Z"
+  },
+  "packet": {
+    "author": {
+      "address": "0x4b30b6d321eb6f4446e51d6cb025c30741c9f33d",
+      "displayName": "Evidence Vault research desk"
+    },
+    "createdAt": "2026-12-09T21:14:21.369Z",
+    "draftId": "933827da-5b90-4a96-b120-f8b2eda13efa",
+    "evidence": [
+      {
+        "finding": "The aggregator returned 4,229 bytes for the blob ID, and the recomputed keccak256 matched the Phase 1 preimage hash.",
+        "id": "ev-1",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-09T21:14:14.767Z",
+        "payload": {
+          "blobId": "9PDdpCAOEqXYQER9ixsnsGR9Rz3K4iVP1TlZDAf0tec",
+          "bytes": 4229,
+          "keccak256": "e4f9a8066eec669d4baaa4bf1874455661c726cc709548eadb31b516c1fba3a4"
+        },
+        "source": "Walrus testnet aggregator readback and Sui gRPC blob object",
+        "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/9PDdpCAOEqXYQER9ixsnsGR9Rz3K4iVP1TlZDAf0tec"
+      }
+    ],
+    "limitations": [
+      "Walrus testnet storage is temporary and the encoding may change.",
+      "The identifier is not a proof of content integrity by itself."
+    ],
+    "methodology": [
+      "Read the blob ID from the Morse upload response.",
+      "Decoded it as base64url and compared the byte length with the Sui blob object metadata.",
+      "Fetched the blob from the aggregator and recomputed keccak256 over the exact bytes."
+    ],
+    "schema": "evidence-vault/v1",
+    "thesis": {
+      "claim": "A Walrus blob ID is the base64url encoding of the blob's 32-byte little-endian ID, not a hash of the bytes. Two uploads of identical bytes share a blob ID but produce distinct blob objects.",
+      "confidenceBps": 9000,
+      "horizon": "2026-12-31T00:00:00.000Z",
+      "title": "Walrus blob IDs encode a little-endian object ID"
+    }
+  },
+  "trackRecord": {
+    "published": 6,
+    "unlocks": 3,
+    "earned6": "750000",
+    "latest": [
+      {
+        "itemId": 6,
+        "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+        "publishedAt": 1796866675
+      },
+      {
+        "itemId": 5,
+        "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
+        "publishedAt": 1796865774
+      },
+      {
+        "itemId": 4,
+        "title": "Arc emits two USDC transfer logs for one payment",
+        "publishedAt": 1796852855
+      },
+      {
+        "itemId": 3,
+        "title": "Walrus blob IDs encode a little-endian object ID",
+        "publishedAt": 1796850900
+      },
+      {
+        "itemId": 2,
+        "title": "TAMPER TEST — wrong evidenceHash for a real blob",
+        "publishedAt": 1796850570
+      }
+    ],
+    "error": null
+  },
+  "verdict": "MATCH",
+  "error": null
+}

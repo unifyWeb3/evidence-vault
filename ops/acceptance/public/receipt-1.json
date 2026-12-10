@@ -1,0 +1,149 @@
+{
+  "itemId": "1",
+  "title": "Arc testnet enforces a 20 Gwei fee floor at the mempool",
+  "creator": "0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+  "publishedAt": 1796850250,
+  "unlockPrice6": "250000",
+  "active": true,
+  "unlockCount": 1,
+  "arc": {
+    "live": true,
+    "chainId": 5042002,
+    "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+    "txHash": "0x4750d2187ae3102fd3a76a2a397da19c31c460f4bb8ba75154a46f07d8c659b2",
+    "blockNumber": 76485193,
+    "evidenceHash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+    "thesisHash": "0x9b720803cddacd83a58545e4ed4c332eede3f69a5f64d0d0227c4b8baaa9f118",
+    "morseEntryId": "3",
+    "walrusBlobId": "zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ"
+  },
+  "morse": {
+    "publicationId": "0x0a74c7526ec3e2c6a40e7fc45953c11852b4d4a79cfe5f478f3e5088dfaf3122",
+    "entryId": "3",
+    "revisionId": 0,
+    "suiDigest": "AY7xKDoeJ9PKS42dZGVrwVrzoUEUKZaiDK8L8NZZLJom",
+    "blobObjectId": "0xd7955f42978ce0cc982de0f4d2f5587bc5053ec3e1457dd9ecd6d31fee531d78"
+  },
+  "walrus": {
+    "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ",
+    "httpStatus": 200,
+    "bytes": 2788,
+    "fetchedAt": "2026-12-10T01:53:08.082Z",
+    "registeredEpoch": 606,
+    "endEpoch": 659,
+    "error": null
+  },
+  "localPreimage": {
+    "available": true,
+    "bytes": 2788,
+    "hash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+    "matchesArc": true
+  },
+  "recompute": {
+    "algorithm": "keccak256",
+    "hash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+    "matchesArc": true,
+    "checkedAt": "2026-12-10T01:53:08.082Z"
+  },
+  "packet": {
+    "author": {
+      "address": "0x4b30b6d321eb6f4446e51d6cb025c30741c9f33d",
+      "displayName": "Evidence Vault research desk"
+    },
+    "createdAt": "2026-12-09T20:56:42.539Z",
+    "draftId": "c417537b-502b-4aa8-8b81-f278b27bdac1",
+    "evidence": [
+      {
+        "finding": "Deployment transaction was included in block 76400624 with gasUsed 945611 after gasPrice was pinned to 20000000000 wei.",
+        "id": "ev-1",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-09T11:04:00.000Z",
+        "payload": {
+          "blockNumber": 76400624,
+          "gasPriceWei": "20000000000",
+          "gasUsed": "945611",
+          "txHash": "0xecf5cd9efd63b17e23df91534a08c03c875130d473c3444f0a4ec760754b03b4"
+        },
+        "source": "Arc Testnet RPC — EvidenceVault deployment receipt",
+        "url": "https://explorer.testnet.arc.io/tx/0xecf5cd9efd63b17e23df91534a08c03c875130d473c3444f0a4ec760754b03b4"
+      },
+      {
+        "finding": "ERC-20 USDC transfer and native gas transfer both cleared at 20 Gwei, confirming the floor applies to value transfers as well as contract calls.",
+        "id": "ev-2",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-09T12:08:00.000Z",
+        "payload": {
+          "erc20TxHash": "0xbde43be49abe51a3b26a9b4105b689c258255abec715e55bcef766c22dfa28e6",
+          "gasPriceWei": "20000000000",
+          "nativeTxHash": "0x8771f01c9854c1a4cc2d23e334ba72b107c365bbbd87ea08824be0130b0e1eba"
+        },
+        "source": "Arc Testnet RPC — demo buyer funding transactions",
+        "url": "https://explorer.testnet.arc.io/tx/0xbde43be49abe51a3b26a9b4105b689c258255abec715e55bcef766c22dfa28e6"
+      },
+      {
+        "finding": "The same fee-pinning discipline was required for the Morse upload path; the publication landed on Sui and the Walrus aggregator returned bytes whose keccak matched the preimage.",
+        "id": "ev-3",
+        "kind": "document",
+        "observedAt": "2026-12-09T09:40:00.000Z",
+        "payload": {
+          "bytes": 4229,
+          "keccak256": "e4f9a8066eec669d4baaa4bf1874455661c726cc709548eadb31b516c1fba3a4",
+          "walrusBlobId": "9PDdpCAOEqXYQER9ixsnsGR9Rz3K4iVP1TlZDAf0tec"
+        },
+        "source": "Evidence Vault Phase 1 Walrus readback report"
+      }
+    ],
+    "limitations": [
+      "This is an operational testnet observation, not a protocol specification.",
+      "The floor may change; re-check the current mempool policy before relying on it.",
+      "The gated thesis is released by this application after an on-chain unlock and is not itself stored on Walrus."
+    ],
+    "methodology": [
+      "Pinned gasPrice to 20 Gwei for all Arc Testnet writes and recorded each resulting transaction hash.",
+      "Read the receipts through Arc RPC and compared block inclusion, gasUsed, and effective gas price.",
+      "Kept the raw RPC payloads in the evidence packet so a reader can replay the checks."
+    ],
+    "schema": "evidence-vault/v1",
+    "thesis": {
+      "claim": "Arc Testnet will not include a contract call priced below 20 Gwei. A maxFeePerGas of exactly 20 Gwei clears, and viem's fee estimator alone underestimates the floor.",
+      "confidenceBps": 8500,
+      "horizon": "2026-12-31T00:00:00.000Z",
+      "title": "Arc testnet enforces a 20 Gwei fee floor at the mempool"
+    }
+  },
+  "trackRecord": {
+    "published": 6,
+    "unlocks": 3,
+    "earned6": "750000",
+    "latest": [
+      {
+        "itemId": 6,
+        "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+        "publishedAt": 1796866675
+      },
+      {
+        "itemId": 5,
+        "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
+        "publishedAt": 1796865774
+      },
+      {
+        "itemId": 4,
+        "title": "Arc emits two USDC transfer logs for one payment",
+        "publishedAt": 1796852855
+      },
+      {
+        "itemId": 3,
+        "title": "Walrus blob IDs encode a little-endian object ID",
+        "publishedAt": 1796850900
+      },
+      {
+        "itemId": 2,
+        "title": "TAMPER TEST — wrong evidenceHash for a real blob",
+        "publishedAt": 1796850570
+      }
+    ],
+    "error": null
+  },
+  "verdict": "MATCH",
+  "error": null
+}

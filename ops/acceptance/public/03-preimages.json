@@ -1,0 +1,88 @@
+{
+  "check": "3 - exact preimage persisted and recoverable",
+  "at": "2026-12-10T01:53:08.741Z",
+  "base": "https://evidence-vault-one.vercel.app",
+  "items": [
+    {
+      "itemId": 1,
+      "httpStatus": 200,
+      "receiptBytes": 2788,
+      "fetchedBytes": 2788,
+      "localPreimage": {
+        "available": true,
+        "bytes": 2788,
+        "hash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+        "matchesArc": true
+      },
+      "recompute": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+      "committed": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+      "fetchedKeccak": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
+      "passed": true
+    },
+    {
+      "itemId": 3,
+      "httpStatus": 200,
+      "receiptBytes": 1506,
+      "fetchedBytes": 1506,
+      "localPreimage": {
+        "available": true,
+        "bytes": 1506,
+        "hash": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
+        "matchesArc": true
+      },
+      "recompute": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
+      "committed": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
+      "fetchedKeccak": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
+      "passed": true
+    },
+    {
+      "itemId": 4,
+      "httpStatus": 200,
+      "receiptBytes": 2858,
+      "fetchedBytes": 2858,
+      "localPreimage": {
+        "available": true,
+        "bytes": 2858,
+        "hash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+        "matchesArc": true
+      },
+      "recompute": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+      "committed": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+      "fetchedKeccak": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+      "passed": true
+    },
+    {
+      "itemId": 5,
+      "httpStatus": 200,
+      "receiptBytes": 5228,
+      "fetchedBytes": 5228,
+      "localPreimage": {
+        "available": true,
+        "bytes": 5228,
+        "hash": "0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee",
+        "matchesArc": true
+      },
+      "recompute": "0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee",
+      "committed": "0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee",
+      "fetchedKeccak": "0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee",
+      "passed": true
+    },
+    {
+      "itemId": 6,
+      "httpStatus": 200,
+      "receiptBytes": 10942,
+      "fetchedBytes": 10942,
+      "localPreimage": {
+        "available": true,
+        "bytes": 10942,
+        "hash": "0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b",
+        "matchesArc": true
+      },
+      "recompute": "0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b",
+      "committed": "0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b",
+      "fetchedKeccak": "0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
