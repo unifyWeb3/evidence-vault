@@ -23,11 +23,11 @@ export function TrackRecord({ creator, record }: { creator: string; record: Trac
     <section className="track-record">
       <div className="section-head">
         <h2>Creator track record</h2>
-        <span className="micro">read from Arc events</span>
+        <span className="micro">read from Arc contract state</span>
       </div>
       {record.error ? (
         <p className="hint">
-          Arc event history is unavailable right now ({record.error}). The creator address is still{" "}
+          Arc contract state is unavailable right now ({record.error}). The creator address is still{" "}
           <span className="mono">{creator}</span>.
         </p>
       ) : (

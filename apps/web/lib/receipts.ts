@@ -1,12 +1,10 @@
-import { parseAbiItem } from "viem";
 import { getDraftByItemId, getItem as getItemRow } from "./db";
-import { arcPublicClient, getItem as getItemOnChain, type ChainItem } from "./arc";
+import { getItem as getItemOnChain, getItemCount, type ChainItem } from "./arc";
 import { fetchBlobWithRetry } from "./walrus";
 import { keccak256 } from "./hash";
 import { getBlobMetadata } from "./sui";
 import {
   ARC_CHAIN_ID,
-  ARC_DEPLOY_BLOCK,
   ARC_VAULT_ADDRESS,
   MORSE_PUBLICATION_ID,
 } from "./constants";
@@ -72,15 +70,6 @@ export type ReceiptData = {
   error: { code: string; message: string } | null;
 };
 
-const ITEM_PUBLISHED = parseAbiItem(
-  "event ItemPublished(uint256 indexed itemId, address indexed creator, bytes32 evidenceHash, bytes32 thesisHash, string morseEntryId, string walrusBlobId, uint64 unlockPrice6, string title)",
-);
-const THESIS_UNLOCKED = parseAbiItem(
-  "event ThesisUnlocked(uint256 indexed itemId, address indexed buyer, address indexed creator, uint64 price6)",
-);
-
-// Arc's RPC rejects eth_getLogs ranges larger than 10,000 blocks.
-const LOG_RANGE = 9_000n;
 const TRACK_CACHE_MS = 60_000;
 const trackRecordCache = new Map<string, { at: number; value: ReceiptData["trackRecord"] }>();
 
@@ -90,70 +79,46 @@ async function buildTrackRecord(creator: `0x${string}`): Promise<ReceiptData["tr
   if (cached && Date.now() - cached.at < TRACK_CACHE_MS) return cached.value;
 
   try {
-    const client = arcPublicClient();
-    const latestBlock = await client.getBlockNumber();
-    const first = BigInt(ARC_DEPLOY_BLOCK);
-    const ranges: Array<{ from: bigint; to: bigint }> = [];
-    for (let from = first; from <= latestBlock; from += LOG_RANGE) {
-      const to = from + LOG_RANGE - 1n;
-      ranges.push({ from, to: to > latestBlock ? latestBlock : to });
-    }
-
-    const published: Array<{ args: { itemId?: bigint; title?: string }; blockNumber: bigint | null }> = [];
-    const unlocks: Array<{ args: { price6?: bigint } }> = [];
-    // Query in bounded batches so the public RPC is not overwhelmed.
-    for (let i = 0; i < ranges.length; i += 6) {
-      const batch = ranges.slice(i, i + 6);
-      const [publishBatch, unlockBatch] = await Promise.all([
-        Promise.all(
-          batch.map((range) =>
-            client.getLogs({
-              address: ARC_VAULT_ADDRESS,
-              event: ITEM_PUBLISHED,
-              args: { creator },
-              fromBlock: range.from,
-              toBlock: range.to,
-            }),
-          ),
-        ),
-        Promise.all(
-          batch.map((range) =>
-            client.getLogs({
-              address: ARC_VAULT_ADDRESS,
-              event: THESIS_UNLOCKED,
-              args: { creator },
-              fromBlock: range.from,
-              toBlock: range.to,
-            }),
-          ),
-        ),
-      ]);
-      for (const logs of publishBatch) published.push(...logs);
-      for (const logs of unlockBatch) unlocks.push(...logs);
-    }
-
-    const earned = unlocks.reduce((sum, log) => sum + (log.args.price6 ?? 0n), 0n);
-    const latestLogs = published.slice(-5).reverse();
-    const latest = await Promise.all(
-      latestLogs.map(async (log) => {
-        let publishedAt = 0;
-        if (log.blockNumber !== null) {
+    // Read the vault's public state instead of scanning event history: the
+    // Arc RPC caps eth_getLogs at 10,000 blocks and rate-limits a full scan.
+    // getItem carries the creator, price, timestamp, and unlock count.
+    const count = await getItemCount();
+    const ids = Array.from({ length: count }, (_, index) => index + 1);
+    const wanted = creator.toLowerCase();
+    const mine: Array<{ id: number; item: ChainItem }> = [];
+    for (let i = 0; i < ids.length; i += 10) {
+      const batch = await Promise.all(
+        ids.slice(i, i + 10).map(async (id) => {
           try {
-            const block = await client.getBlock({ blockNumber: log.blockNumber });
-            publishedAt = Number(block.timestamp);
+            return { id, item: await getItemOnChain(id) };
           } catch {
-            // Keep zero; the title and item link are still correct.
+            return { id, item: null };
           }
+        }),
+      );
+      for (const entry of batch) {
+        if (entry.item && entry.item.creator.toLowerCase() === wanted) {
+          mine.push({ id: entry.id, item: entry.item });
         }
-        return {
-          itemId: Number(log.args.itemId ?? 0n),
-          title: log.args.title ?? "",
-          publishedAt,
-        };
-      }),
-    );
+      }
+    }
 
-    const value = { published: published.length, unlocks: unlocks.length, earned6: earned.toString(), latest, error: null };
+    const unlocks = mine.reduce((sum, entry) => sum + entry.item.unlockCount, 0);
+    const earned = mine.reduce(
+      (sum, entry) => sum + entry.item.unlockPrice6 * BigInt(entry.item.unlockCount),
+      0n,
+    );
+    const latest = mine
+      .slice()
+      .sort((a, b) => b.item.publishedAt - a.item.publishedAt)
+      .slice(0, 5)
+      .map((entry) => ({
+        itemId: entry.id,
+        title: entry.item.title,
+        publishedAt: entry.item.publishedAt,
+      }));
+
+    const value = { published: mine.length, unlocks, earned6: earned.toString(), latest, error: null };
     trackRecordCache.set(cacheKey, { at: Date.now(), value });
     return value;
   } catch (error) {
@@ -162,7 +127,7 @@ async function buildTrackRecord(creator: `0x${string}`): Promise<ReceiptData["tr
       unlocks: 0,
       earned6: "0",
       latest: [],
-      error: error instanceof Error ? error.message : "Arc event history unavailable",
+      error: error instanceof Error ? error.message : "Arc contract state unavailable",
     };
   }
 }
