@@ -1,0 +1,46 @@
+import { notFound } from "next/navigation";
+import { getItem } from "@/lib/arc";
+import { ReceiptPageClient } from "@/components/ledger/ReceiptPageClient";
+
+export const dynamic = "force-dynamic";
+
+function formatUsdc(price6: string): string {
+  if (!/^[0-9]+$/.test(price6)) return price6;
+  const value = BigInt(price6);
+  const whole = value / 1_000_000n;
+  const frac = (value % 1_000_000n).toString().padStart(6, "0").replace(/0+$/, "");
+  return frac.length > 0 ? `${whole}.${frac}` : `${whole}`;
+}
+
+export default async function ReceiptPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const itemId = Number(id);
+  if (!Number.isInteger(itemId) || itemId < 1) notFound();
+
+  const item = await getItem(itemId).catch(() => null);
+  if (!item) notFound();
+
+  const price6 = item.unlockPrice6.toString();
+
+  return (
+    <>
+      <div className="page-head">
+        <div className="receipt-header">
+          <div>
+            <span className="item-id">Item #{itemId}</span>
+            <h1 className="receipt-title">{item.title}</h1>
+            <div className="receipt-meta">
+              <span>creator {item.creator}</span>
+              <span>published {new Date(item.publishedAt * 1000).toISOString().replace(".000Z", "Z")}</span>
+              <span>price {formatUsdc(price6)} USDC</span>
+              <span>{item.active ? "active" : "paused"}</span>
+            </div>
+          </div>
+          <span className="asof">Arc Testnet · 5042002</span>
+        </div>
+      </div>
+
+      <ReceiptPageClient itemId={String(itemId)} price6={price6} />
+    </>
+  );
+}

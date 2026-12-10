@@ -1,0 +1,14 @@
+{
+  "name": "evidence-vault",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "pnpm --filter @evidence-vault/web dev",
+    "build": "pnpm --filter @evidence-vault/web build",
+    "start": "pnpm --filter @evidence-vault/web start",
+    "typecheck": "pnpm --filter @evidence-vault/web typecheck",
+    "test:contracts": "cd contracts && forge test",
+    "verify:receipt": "node apps/web/scripts/verify-receipt.mjs",
+    "report": "node scripts/build-report.mjs"
+  }
+}

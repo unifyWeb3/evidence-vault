@@ -1,0 +1,16 @@
+{
+  "itemId": 4,
+  "draftId": "b880cb3e-1e2a-400e-9beb-77215f3ac1af",
+  "output": "/home/unify/sui/evidence-vault/ops/acceptance/03-preimage-4.bin",
+  "bytes": 2858,
+  "keccak": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+  "retainedKeccak": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+  "readbackHash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+  "arcEvidenceHash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
+  "arcTxHash": "0x4528cd349138db30a03e0054cfc18f73b97c2dceceb715c90746b1273863f7a5",
+  "arcBlock": 76490403,
+  "morseEntryId": "5",
+  "walrusBlobId": "mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA",
+  "suiDigest": "6hJ8LL87CC1m8Qjhbsa838HHc1pSaCEVURPnQczdc9JG",
+  "matchesArc": true
+}

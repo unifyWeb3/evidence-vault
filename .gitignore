@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+contracts/lib/
+
+# Build output
+.next/
+out/
+cache/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Local secrets and runtime state
+apps/web/.env.local
+apps/web/.env*.local
+apps/web/data/
+
+# Logs and OS files
+*.log
+.DS_Store

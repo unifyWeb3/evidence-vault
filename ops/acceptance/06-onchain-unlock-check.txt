@@ -1,0 +1,10 @@
+checkedAt: 2026-12-09T21:25:12Z
+contract: 0xb3C39e0507c1F73dFC96fc3711724a246d82403B
+buyer: 0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e
+isUnlocked(1,buyer): true
+unlockCount(item1): 1
+checkedAt: 2026-12-09T22:18:15Z
+buyer: 0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e
+isUnlocked(4,buyer): true
+unlockCount(item4): 1
+item4 unlock tx: 0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56 (block 76491815)

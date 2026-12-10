@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-09T22:18:15.193Z",
+  "itemId": 4,
+  "buyer": "0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e",
+  "txHash": "0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56",
+  "blockNumber": 76491815,
+  "status": "success",
+  "method": "unlockThesis(uint256 itemId)",
+  "price6": "200000",
+  "erc20Transfer6": "200000",
+  "systemEmitter18": "200000000000000000",
+  "thesisUnlockedEvent": true,
+  "isUnlockedOnChain": true,
+  "explorer": "https://explorer.testnet.arc.io/tx/0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56"
+}

@@ -1,0 +1,14 @@
+{
+  "check": "8 - tampered commitment produces HASH_MISMATCH",
+  "at": "2026-12-09T21:09:29.418Z",
+  "txHash": "0x5f49f0af7286c4bf06149e7f63a14c47d637edf4bfc81ee735a07992f587de55",
+  "status": "success",
+  "blockNumber": 76485832,
+  "gasUsed": "282189",
+  "itemId": 2,
+  "wrongEvidenceHash": "0x11491f2b3f0348445ada7f224867fc7e3a8c9dd20c32121b49bcc87fe0c119cd",
+  "thesisHash": "0x6723c072ea15ed21e62cc346fbee9a112970986de287d3c99415e0a3e38df2e4",
+  "walrusBlobId": "zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ",
+  "title": "TAMPER TEST — wrong evidenceHash for a real blob",
+  "note": "This item is intentionally inconsistent. Do not treat it as evidence."
+}
