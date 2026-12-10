@@ -13,6 +13,7 @@
  */
 
 import { createRequire } from "node:module";
+import https from "node:https";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -93,6 +94,58 @@ async function rpc(method, params) {
   throw lastError;
 }
 
+/**
+ * Fetch the blob over IPv4 with retries. The aggregator is occasionally
+ * unreachable over IPv6 from some hosts, and a single dropped connection must
+ * not be reported as a missing preimage.
+ */
+function fetchBlobBytes(url, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const request = https.get(
+      url,
+      {
+        family: 4,
+        timeout: timeoutMs,
+        headers: {
+          accept: "application/octet-stream, application/json",
+          "user-agent": "evidence-vault-verify/1.0",
+        },
+      },
+      (response) => {
+        const status = response.statusCode ?? 0;
+        if (status < 200 || status >= 300) {
+          response.resume();
+          reject(Object.assign(new Error(`aggregator returned HTTP ${status}`), { httpStatus: status }));
+          return;
+        }
+        const chunks = [];
+        response.on("data", (chunk) => chunks.push(chunk));
+        response.on("end", () => resolve({ status, bytes: new Uint8Array(Buffer.concat(chunks)) }));
+        response.on("error", reject);
+      },
+    );
+    request.on("timeout", () => request.destroy(new Error(`fetch timed out after ${timeoutMs}ms`)));
+    request.on("error", reject);
+  });
+}
+
+async function fetchBlobWithRetry(blobId, attempts = 5) {
+  const url = `${AGGREGATOR}/v1/blobs/${encodeURIComponent(blobId)}`;
+  const delays = [1_000, 2_000, 4_000, 8_000, 8_000];
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await fetchBlobBytes(url, 25_000);
+    } catch (error) {
+      lastError = error;
+      if (attempt < attempts) {
+        await new Promise((resolve) => setTimeout(resolve, delays[attempt - 1]));
+      }
+    }
+  }
+  throw lastError;
+}
+
 const rawId = process.argv[2];
 if (rawId === undefined) {
   console.error("usage: node scripts/verify-item.mjs <itemId>");
@@ -147,18 +200,13 @@ console.log("");
 let bytes;
 let httpStatus;
 try {
-  const response = await fetch(`${AGGREGATOR}/v1/blobs/${encodeURIComponent(item.walrusBlobId)}`, {
-    signal: AbortSignal.timeout(25_000),
-  });
-  httpStatus = response.status;
-  if (!response.ok) {
-    fail("PREIMAGE_UNAVAILABLE", `aggregator returned HTTP ${response.status}`, 1);
-  }
-  bytes = new Uint8Array(await response.arrayBuffer());
+  const result = await fetchBlobWithRetry(item.walrusBlobId);
+  httpStatus = result.status;
+  bytes = result.bytes;
 } catch (error) {
   fail(
     "PREIMAGE_UNAVAILABLE",
-    `could not fetch the blob: ${error instanceof Error ? error.message : String(error)}`,
+    `could not fetch the blob after 5 attempts: ${error instanceof Error ? error.message : String(error)}`,
     1,
   );
 }

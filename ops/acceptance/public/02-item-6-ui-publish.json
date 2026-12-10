@@ -1,6 +1,6 @@
 {
   "check": "2 - real end-to-end item published through the app API and UI",
-  "at": "2026-12-10T01:53:08.743Z",
+  "at": "2026-12-10T06:59:08.314Z",
   "base": "https://evidence-vault-one.vercel.app",
   "itemId": 6,
   "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",

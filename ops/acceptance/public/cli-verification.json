@@ -1,6 +1,6 @@
 {
   "check": "independent CLI verification (no keys)",
-  "at": "2026-12-10T01:53:25.880Z",
+  "at": "2026-12-10T06:59:28.573Z",
   "base": "https://evidence-vault-one.vercel.app",
   "runs": [
     {
