@@ -27,7 +27,7 @@ const vault = "0xb3C39e0507c1F73dFC96fc3711724a246d82403B";
 const buyer = "0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e";
 const unlockTx = "0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56";
 const aggregator = "https://aggregator.walrus-testnet.walrus.space";
-const items = [1, 3, 4, 5, 6];
+const items = [1, 3, 4, 5, 6, 7, 8, 9, 10];
 
 const chain = defineChain({
   id: 5042002,
@@ -184,26 +184,47 @@ save("05-receipts.json", {
   passed: items.every((id) => receipts[id].verdict === "MATCH"),
 });
 
-// 2. The item published through the deployed Live Collector UI.
-const item6 = receipts[6];
-save("02-item-6-ui-publish.json", {
-  check: "2 - real end-to-end item published through the app API and UI",
+// 2. The four research items published through the deployed Live Collector.
+const collectorItemIds = [7, 8, 9, 10];
+const collectorItems = collectorItemIds.map((id) => {
+  const item = receipts[id];
+  return {
+    itemId: id,
+    title: item.title,
+    draftId: item.packet?.draftId ?? null,
+    category: item.packet?.thesis?.category ?? null,
+    evidenceHash: item.arc?.evidenceHash ?? null,
+    thesisHash: item.arc?.thesisHash ?? null,
+    morseEntryId: item.morse?.entryId ?? null,
+    walrusBlobId: item.arc?.walrusBlobId ?? null,
+    arcTxHash: item.arc?.txHash ?? null,
+    arcBlock: item.arc?.blockNumber ?? null,
+    sourceCards: item.packet?.evidence?.length ?? 0,
+    verdict: item.verdict,
+  };
+});
+const published = receipts[10];
+save("02-item-10-collector-publish.json", {
+  check: "2 - four research items published through the deployed Live Collector",
   at: new Date().toISOString(),
   base,
-  itemId: 6,
-  title: item6.title,
-  draftId: item6.packet?.draftId ?? null,
-  evidenceHash: item6.arc?.evidenceHash ?? null,
-  thesisHash: item6.arc?.thesisHash ?? null,
-  morseEntryId: item6.morse?.entryId ?? null,
-  walrusBlobId: item6.arc?.walrusBlobId ?? null,
-  arcTxHash: item6.arc?.txHash ?? null,
-  arcBlock: item6.arc?.blockNumber ?? null,
-  sourceCards: item6.packet?.evidence?.length ?? 0,
-  verdict: item6.verdict,
-  passed:
-    item6.verdict === "MATCH" &&
-    Boolean(item6.arc?.txHash && item6.arc?.walrusBlobId && item6.morse?.entryId),
+  itemId: 10,
+  title: published.title,
+  draftId: published.packet?.draftId ?? null,
+  evidenceHash: published.arc?.evidenceHash ?? null,
+  thesisHash: published.arc?.thesisHash ?? null,
+  morseEntryId: published.morse?.entryId ?? null,
+  walrusBlobId: published.arc?.walrusBlobId ?? null,
+  arcTxHash: published.arc?.txHash ?? null,
+  arcBlock: published.arc?.blockNumber ?? null,
+  sourceCards: published.packet?.evidence?.length ?? 0,
+  verdict: published.verdict,
+  publishedItems: collectorItems,
+  passed: collectorItems.every(
+    (item) =>
+      item.verdict === "MATCH" &&
+      Boolean(item.arcTxHash && item.walrusBlobId && item.morseEntryId),
+  ),
 });
 
 // 6. Real USDC unlock on Arc.
@@ -258,7 +279,7 @@ save("08-tamper.json", {
 
 // CLI verifier, no keys: valid, tampered, and missing item.
 const cli = [];
-for (const id of ["1", "4", "5", "6", "2", "999999"]) {
+for (const id of ["1", "4", "5", "6", "7", "8", "9", "10", "2", "999999"]) {
   let stdout = "";
   let status = 0;
   try {
@@ -290,6 +311,10 @@ save("cli-verification.json", {
     cli.find((run) => run.itemId === "4")?.verdict === "MATCH" &&
     cli.find((run) => run.itemId === "5")?.verdict === "MATCH" &&
     cli.find((run) => run.itemId === "6")?.verdict === "MATCH" &&
+    cli.find((run) => run.itemId === "7")?.verdict === "MATCH" &&
+    cli.find((run) => run.itemId === "8")?.verdict === "MATCH" &&
+    cli.find((run) => run.itemId === "9")?.verdict === "MATCH" &&
+    cli.find((run) => run.itemId === "10")?.verdict === "MATCH" &&
     cli.find((run) => run.itemId === "2")?.verdict === "HASH_MISMATCH" &&
     cli.find((run) => run.itemId === "2")?.exitCode === 1 &&
     cli.find((run) => run.itemId === "999999")?.verdict === "ITEM_NOT_FOUND" &&

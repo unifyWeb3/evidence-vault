@@ -27,12 +27,20 @@ async function receipt(itemId) {
 const item1 = await receipt(1);
 const item3 = await receipt(3);
 const item4 = await receipt(4);
+const item7 = await receipt(7);
+const item8 = await receipt(8);
+const item9 = await receipt(9);
+const item10 = await receipt(10);
 const tamper = await receipt(2);
 
 const passed =
   item1.verdict === "MATCH" &&
   item3.verdict === "MATCH" &&
   item4.verdict === "MATCH" &&
+  item7.verdict === "MATCH" &&
+  item8.verdict === "MATCH" &&
+  item9.verdict === "MATCH" &&
+  item10.verdict === "MATCH" &&
   tamper.verdict === "HASH_MISMATCH";
 
 console.log(
@@ -45,6 +53,10 @@ console.log(
       item1,
       item3,
       item4,
+      item7,
+      item8,
+      item9,
+      item10,
       tamper,
     },
     null,

@@ -37,6 +37,10 @@ Live items:
 - **Item 4** — *Arc emits two USDC transfer logs for one payment* — published through the API, unlocked with 0.20 USDC on chain ([publish tx](https://explorer.testnet.arc.io/tx/0x4528cd349138db30a03e0054cfc18f73b97c2dceceb715c90746b1273863f7a5), [unlock tx](https://explorer.testnet.arc.io/tx/0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56)).
 - **Item 5** — *Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei* — published through the deployed API after capturing a live block. [Receipt](https://evidence-vault-one.vercel.app/receipts/5)
 - **Item 6** — *Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment* — **published through the deployed "Collect Live Evidence" tab** on `/publish`. [Receipt](https://evidence-vault-one.vercel.app/receipts/6) · [Arc tx](https://explorer.testnet.arc.io/tx/0x8820eca4d23d5139fb49644c3900b5b25b132e207e51fac71dc41da3721be400)
+- **Item 7** — *Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract* — three live Arc addresses, published through the Phase 3 collector. [Receipt](https://evidence-vault-one.vercel.app/receipts/7)
+- **Item 8** — *Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%* — a live Polymarket snapshot, 49 days before resolution. [Receipt](https://evidence-vault-one.vercel.app/receipts/8)
+- **Item 9** — *Arc USDC Dual-Emitter Accounting Anomaly* — a live unlock receipt with two Transfer logs for one payment. [Receipt](https://evidence-vault-one.vercel.app/receipts/9)
+- **Item 10** — *Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice* — a live `publishItem` receipt paired with the Arc fee docs. [Receipt](https://evidence-vault-one.vercel.app/receipts/10)
 - **Item 2** — deliberately inconsistent tamper fixture, published directly to Arc. It is **not** in the application feed and is used to exercise `HASH_MISMATCH`.
 
 ---
@@ -74,7 +78,19 @@ The job is asynchronous: `POST /api/publish` returns `202` with a poll URL. Each
 | Arc address or contract | balance, code size, and `eth_getCode`/`eth_getBalance` output |
 | HTTPS URL | status, headers, content type, content length, body excerpt, and a SHA-256 of the fetched bytes |
 
-The server formats those observations into the same canonical evidence packet shape used by the raw mode — exact `capturedAt` timestamps, source URLs, and a per-source finding — and feeds it through the unchanged `serializeEvidence()` → Morse (`--epochs 53`) → Walrus readback → Arc `publishItem` pipeline. Item 6 was published this way on the live deployment.
+The server formats those observations into the same canonical evidence packet shape used by the raw mode — exact `capturedAt` timestamps, source URLs, and a per-source finding — and feeds it through the unchanged `serializeEvidence()` → Morse (`--epochs 53`) → Walrus readback → Arc `publishItem` pipeline. Items 6–10 were published this way on the live deployment.
+
+### Publish paths and Judge Demo Mode
+
+There are three ways into the same pipeline, and all three end at the same canonical preimage and Arc commitment:
+
+- **Publisher passphrase.** The server-held publisher key signs `publishItem`. This is the original path.
+- **EVM wallet.** The server runs `prepareEvidence()` (serialize, Morse upload, Walrus readback) and returns the exact commit arguments. The browser wallet signs `publishItem` on Arc Testnet with a legacy transaction at the 20 Gwei floor. `POST /api/publish { draftId, txHash }` then confirms the receipt, checks the signer and both hashes, and links the item.
+- **Judge Demo Mode.** With `JUDGE_DEMO_MODE=1`, `POST /api/auth/judge` creates a custodial `judge` session on the publisher key. A reviewer can exercise collector → Morse/Walrus → Arc with no wallet and no testnet USDC. Anything published becomes a real, public vault item.
+
+### Interface
+
+The Phase 3 UI is a light Swiss-grid editorial layout: off-white surfaces, hairline rules, bold sans display type, tabular mono for hashes and byte counts, emerald `VERIFIED MATCH`, and crimson `HASH_MISMATCH`. The landing page reads its counters and vault rows from Arc contract state rather than the local database. Receipt pages put the evidence sources above the four-row ledger and add a **Tamper Lab** that fetches the blob from the Walrus aggregator, lets the reader edit one byte in the browser, recomputes `keccak256`, and flips the verdict to `HASH_MISMATCH` without calling the app backend. `/docs` states the architecture and the trust boundaries: what the proof guarantees and what it does not.
 
 ### Persistent state on the public deployment
 
@@ -113,7 +129,7 @@ node scripts/verify-item.mjs 2        # HASH_MISMATCH, exit 1
 node scripts/verify-item.mjs 999999   # ITEM_NOT_FOUND, exit 1
 ```
 
-The receipt page also renders the evidence as structured source cards — claim, source URL, observation timestamp, and a raw-JSON toggle — next to the four-row cryptographic ledger (Arc commitment, Morse entry, Walrus blob, live recompute) and the creator track record read from vault state.
+The receipt page also renders the evidence as structured source cards — claim, source URL, observation timestamp, and a raw-JSON toggle — next to the four-row cryptographic ledger (Arc commitment, Morse entry, Walrus blob, live recompute), a storage runway that reads the current Walrus epoch against the blob's end epoch, and the creator track record read from vault state.
 
 The page displays this scope statement verbatim:
 
@@ -192,6 +208,7 @@ Required environment variables are listed in [`apps/web/.env.example`](apps/web/
 | `THESIS_ENC_KEY` | 32-byte base64 key for thesis encryption |
 | `SESSION_SECRET` | HMAC key for sessions and nonces |
 | `PUBLISHER_PASSPHRASE` | gate for the publish studio |
+| `JUDGE_DEMO_MODE` | set to `1` to expose one-click Judge Demo Mode on `/publish` |
 | `DEMO_MODE`, `DEMO_PASSPHRASE`, `DEMO_BUYER_*` | optional server-custodied demo buyer |
 | `ALLOW_TEST_HOOKS` | enables the simulated-Morse-failure test hook |
 | `DATA_DIR` | SQLite database and preimage directory |
@@ -223,6 +240,9 @@ pnpm typecheck
 # Keyless independent verifier: Arc + Walrus, keccak256 recomputed locally
 node scripts/verify-item.mjs 1
 node scripts/verify-item.mjs 4
+node scripts/verify-item.mjs 7
+node scripts/verify-item.mjs 9
+node scripts/verify-item.mjs 10
 node scripts/verify-item.mjs 2       # exits 1 with HASH_MISMATCH by design
 node scripts/verify-item.mjs 999999  # exits 1 with ITEM_NOT_FOUND
 
@@ -300,7 +320,7 @@ Summary:
 | # | Check | Result |
 | --- | --- | --- |
 | 1 | Contract deployed and verified on Arc | PASS |
-| 2 | Real item published through the deployed Live Collector UI | PASS |
+| 2 | Four research items published through the deployed Live Collector | PASS |
 | 3 | Exact preimage persisted and recoverable | PASS |
 | 4 | Morse entry, Walrus blob, Sui digest linked to Arc item | PASS |
 | 5 | Live `GET /api/receipts/[id]` returns `MATCH` | PASS |
@@ -322,12 +342,13 @@ The recorded walkthrough is at [`ops/demo/evidence-vault-demo.mp4`](ops/demo/evi
 
 ## Limitations and deliberate non-goals
 
-- **Walrus testnet is not permanent.** Blobs are registered for 53 epochs (the testnet maximum). The receipt states this rather than claiming permanence.
+- **Walrus testnet is not permanent.** Blobs are registered for up to 53 epochs (the testnet maximum). Each receipt reads the current Walrus epoch from the system object and shows the remaining runway against the blob's end epoch, so expiry is visible rather than implied. Renewal is manual.
 - **The gated thesis is server-released.** It is encrypted at rest and only released after the on-chain unlock check, but the contract cannot enforce that a server returns the promised text. `thesisHash` lets a buyer detect substitution after release; it does not guarantee availability.
 - **The commitment proves integrity, not truth.** A `MATCH` means the bytes served by Walrus hash to the Arc commitment. It does not mean the evidence is accurate or complete.
 - **Single-writer runtime.** SQLite, local preimages, and an in-process publish job target a testnet demonstration. There is no external queue or horizontal scaling. The public deployment keeps its state in a private Blob snapshot so cold starts and redeploys do not lose data, but concurrent writers would still race. A lost Morse response is reconciled by entry name before any Arc call; an ambiguous Arc broadcast is surfaced as `arc_unknown` for manual reconciliation.
 - **Demo buyer is custodial.** `DEMO_MODE=1` uses a server-held funded testnet key behind a passphrase. It exists only to make the demo reproducible and must remain disabled outside the demo.
 - **Publisher auth is a shared passphrase**, bound to the configured publisher address. It is not a multi-user role system.
+- **Judge Demo Mode spends the publisher key.** When `JUDGE_DEMO_MODE=1`, anyone who can reach `/publish` can create a real item with the server-held key. It is a testnet demo affordance, not an authorization model for production.
 - **The receipt verifier trusts its configured endpoints.** Arc RPC and the Walrus aggregator are single endpoints. The byte-level hash comparison is independent, but endpoint-level availability and censorship are not solved.
 - **Item 2 is a test fixture.** It exists on Arc with a deliberately wrong `evidenceHash` and is excluded from the app feed. Do not treat it as evidence.
 

@@ -1,0 +1,175 @@
+{
+  "itemId": "7",
+  "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+  "creator": "0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+  "publishedAt": 1796927168,
+  "unlockPrice6": "150000",
+  "active": true,
+  "unlockCount": 0,
+  "arc": {
+    "live": true,
+    "chainId": 5042002,
+    "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+    "txHash": "0xceb93fd42457de87dd0201f97959065607ae3d0c260eb4697ed8237c852ed790",
+    "blockNumber": 76638787,
+    "evidenceHash": "0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e",
+    "thesisHash": "0x2fdeda942e407e468497f41cc5fdc9972310d6f302708677f31fc35999eb910c",
+    "morseEntryId": "8",
+    "walrusBlobId": "yPghqj3U6bvcXvoj4eV4Lq4CnmHnzNCAFJMxps0xUn4"
+  },
+  "morse": {
+    "publicationId": "0x0a74c7526ec3e2c6a40e7fc45953c11852b4d4a79cfe5f478f3e5088dfaf3122",
+    "entryId": "8",
+    "revisionId": 0,
+    "suiDigest": "9bHPjyQ6u3dF4wtHo6KBXYKcEq6SDe19dnRBxfKZf4J4",
+    "blobObjectId": "0x5b8c8035597e7d1ebce090692eda7024fcc818e917b33b6e63d56d006817876d"
+  },
+  "walrus": {
+    "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/yPghqj3U6bvcXvoj4eV4Lq4CnmHnzNCAFJMxps0xUn4",
+    "httpStatus": 200,
+    "bytes": 4053,
+    "fetchedAt": "2026-12-10T18:44:13.405Z",
+    "registeredEpoch": 607,
+    "endEpoch": 660,
+    "error": null
+  },
+  "localPreimage": {
+    "available": true,
+    "bytes": 4053,
+    "hash": "0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e",
+    "matchesArc": true
+  },
+  "recompute": {
+    "algorithm": "keccak256",
+    "hash": "0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e",
+    "matchesArc": true,
+    "checkedAt": "2026-12-10T18:44:13.405Z"
+  },
+  "packet": {
+    "author": {
+      "address": "0x4b30b6d321eb6f4446e51d6cb025c30741c9f33d",
+      "displayName": "Evidence Vault research desk"
+    },
+    "createdAt": "2026-12-10T18:25:54.377Z",
+    "draftId": "0616bde4-c658-43f1-a797-40852e6a2349",
+    "evidence": [
+      {
+        "finding": "Arc address 0x3600000000… holds 189.028 USDC (native 18-decimal balance), has sent 1 transaction(s), and is a contract (1798 bytes of code). Captured live at block 76638729.",
+        "id": "ev-1",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-10T18:25:40.111Z",
+        "payload": {
+          "address": "0x3600000000000000000000000000000000000000",
+          "balanceUsdc": "189.028",
+          "balanceWei": "0xa3f4a5c7c9a8a0000",
+          "capturedAt": "2026-12-10T18:25:40.111Z",
+          "chainId": 5042002,
+          "codeBytes": 1798,
+          "codePrefix": "0x60806040526004361061005a5760003560e01c80635c60da1b116100435780635c60da1b146101315780638f2839701461016f578063f851a440146101af5761005a565b…",
+          "isContract": true,
+          "latestBlock": 76638729,
+          "rpc": "https://rpc.testnet.arc.io",
+          "transactionCount": 1
+        },
+        "source": "Arc Testnet address 0x3600000000000000000000000000000000000000",
+        "url": "https://explorer.testnet.arc.io/address/0x3600000000000000000000000000000000000000"
+      },
+      {
+        "finding": "Arc address 0x4B30b6d321… holds 15.69252084 USDC (native 18-decimal balance), has sent 9 transaction(s), and is an externally owned account. Captured live at block 76638729.",
+        "id": "ev-2",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-10T18:25:40.148Z",
+        "payload": {
+          "address": "0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+          "balanceUsdc": "15.69252084",
+          "balanceWei": "0xd9c7088fba9d5000",
+          "capturedAt": "2026-12-10T18:25:40.148Z",
+          "chainId": 5042002,
+          "codeBytes": 0,
+          "codePrefix": "0x",
+          "isContract": false,
+          "latestBlock": 76638729,
+          "rpc": "https://rpc.testnet.arc.io",
+          "transactionCount": 9
+        },
+        "source": "Arc Testnet address 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+        "url": "https://explorer.testnet.arc.io/address/0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D"
+      },
+      {
+        "finding": "Arc address 0x246C408BAe… holds 4.24317586 USDC (native 18-decimal balance), has sent 6 transaction(s), and is an externally owned account. Captured live at block 76638729.",
+        "id": "ev-3",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-10T18:25:40.187Z",
+        "payload": {
+          "address": "0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e",
+          "balanceUsdc": "4.24317586",
+          "balanceWei": "0x3ae2c9f69ed00800",
+          "capturedAt": "2026-12-10T18:25:40.187Z",
+          "chainId": 5042002,
+          "codeBytes": 0,
+          "codePrefix": "0x",
+          "isContract": false,
+          "latestBlock": 76638729,
+          "rpc": "https://rpc.testnet.arc.io",
+          "transactionCount": 6
+        },
+        "source": "Arc Testnet address 0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e",
+        "url": "https://explorer.testnet.arc.io/address/0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e"
+      }
+    ],
+    "limitations": [
+      "A live capture reflects only the state at the recorded block or timestamp; later chain or web state may differ.",
+      "The URL body is not stored in full; its SHA-256 and an excerpt are recorded, so the exact page bytes cannot be re-read from the packet alone.",
+      "Testnet data is not production evidence and Walrus storage expires after the committed epoch count."
+    ],
+    "methodology": [
+      "Live targets were fetched server-side at capture time and encoded once with canon-json-1.",
+      "Arc targets were read directly from https://rpc.testnet.arc.io with eth_getTransactionByHash, eth_getTransactionReceipt, eth_getBlockByNumber, eth_getBalance, eth_getTransactionCount and eth_getCode.",
+      "The packet records the Arc chain id, the block number observed at capture, and the block timestamp for each on-chain target.",
+      "HTTPS targets record the final URL, HTTP status, content type, byte length, capture timestamp and SHA-256 of the bytes read (first 512 KiB)."
+    ],
+    "schema": "evidence-vault/v1",
+    "thesis": {
+      "category": "Market Structure",
+      "claim": "A three-address snapshot of Arc Testnet puts 189.028 native USDC at the canonical USDC contract 0x3600…0000, versus 15.693 at the publisher and 4.243 at the demo buyer. The largest single balance in the sample belongs to the token contract, not to a trading wallet.",
+      "confidenceBps": 8500,
+      "horizon": "2027-03-10T00:00:00.000Z",
+      "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract"
+    }
+  },
+  "trackRecord": {
+    "published": 10,
+    "unlocks": 3,
+    "earned6": "750000",
+    "latest": [
+      {
+        "itemId": 10,
+        "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+        "publishedAt": 1796927299
+      },
+      {
+        "itemId": 9,
+        "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+        "publishedAt": 1796927257
+      },
+      {
+        "itemId": 8,
+        "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+        "publishedAt": 1796927221
+      },
+      {
+        "itemId": 7,
+        "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+        "publishedAt": 1796927168
+      },
+      {
+        "itemId": 6,
+        "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+        "publishedAt": 1796866675
+      }
+    ],
+    "error": null
+  },
+  "verdict": "MATCH",
+  "error": null
+}

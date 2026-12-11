@@ -2,7 +2,7 @@ import { getDraftByItemId, getItem as getItemRow } from "./db";
 import { getItem as getItemOnChain, getItemCount, type ChainItem } from "./arc";
 import { fetchBlobWithRetry } from "./walrus";
 import { keccak256 } from "./hash";
-import { getBlobMetadata } from "./sui";
+import { getBlobMetadata, getWalrusEpoch } from "./sui";
 import {
   ARC_CHAIN_ID,
   ARC_VAULT_ADDRESS,
@@ -44,6 +44,7 @@ export type ReceiptData = {
     fetchedAt: string;
     registeredEpoch: number | null;
     endEpoch: number | null;
+    currentEpoch: number | null;
     error: string | null;
   };
   localPreimage: {
@@ -198,6 +199,7 @@ export async function buildReceipt(itemId: number): Promise<ReceiptData | null> 
           fetchedAt: new Date().toISOString(),
           registeredEpoch: null,
           endEpoch: null,
+          currentEpoch: null,
           error: "Arc is unreachable and no local record exists",
         },
         localPreimage: { available: false, bytes: null, hash: null, matchesArc: null },
@@ -246,6 +248,7 @@ export async function buildReceipt(itemId: number): Promise<ReceiptData | null> 
   }
 
   const blobMeta = draft?.morse_blob_object_id ? await getBlobMetadata(draft.morse_blob_object_id, 4_000) : null;
+  const currentEpoch = blobMeta ? await getWalrusEpoch(4_000) : null;
 
   let blockNumber: number | null = draft?.arc_block ?? null;
 
@@ -296,6 +299,7 @@ export async function buildReceipt(itemId: number): Promise<ReceiptData | null> 
       fetchedAt: blob?.fetchedAt ?? checkedAt,
       registeredEpoch: blobMeta?.registeredEpoch ?? null,
       endEpoch: blobMeta?.endEpoch ?? null,
+      currentEpoch,
       error: blob?.error ?? null,
     },
     localPreimage: {

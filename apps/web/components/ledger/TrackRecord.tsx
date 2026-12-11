@@ -20,7 +20,7 @@ function formatUsdc(price6: string): string {
 
 export function TrackRecord({ creator, record }: { creator: string; record: TrackRecordData }) {
   return (
-    <section className="track-record">
+    <section className="track-record" id="author">
       <div className="section-head">
         <h2>Creator track record</h2>
         <span className="micro">read from Arc contract state</span>

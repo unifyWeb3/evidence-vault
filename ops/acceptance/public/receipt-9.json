@@ -1,0 +1,222 @@
+{
+  "itemId": "9",
+  "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+  "creator": "0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+  "publishedAt": 1796927257,
+  "unlockPrice6": "250000",
+  "active": true,
+  "unlockCount": 0,
+  "arc": {
+    "live": true,
+    "chainId": 5042002,
+    "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+    "txHash": "0x6702f870e2901c04123f1c41d8e99b4f23c8cf55e2945d3396d785e4b513abe7",
+    "blockNumber": 76638964,
+    "evidenceHash": "0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085",
+    "thesisHash": "0xab5da81679c27189a83b689a5daed6e430c586a7eead7711b012551ceddb1111",
+    "morseEntryId": "10",
+    "walrusBlobId": "KmnkAWVjrstEMp9fkfIwfy4mTbWaffcgjpzT1HFB0g0"
+  },
+  "morse": {
+    "publicationId": "0x0a74c7526ec3e2c6a40e7fc45953c11852b4d4a79cfe5f478f3e5088dfaf3122",
+    "entryId": "10",
+    "revisionId": 0,
+    "suiDigest": "5pbRXuCqaWwJttznau5JrxrVDr661UoNgs8JHPRQky5i",
+    "blobObjectId": "0x6ebb2ba4a8f0bff3bfdcf2dfaa9288856c2fa2125abf7fcc8cde747bdbb2a5f3"
+  },
+  "walrus": {
+    "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/KmnkAWVjrstEMp9fkfIwfy4mTbWaffcgjpzT1HFB0g0",
+    "httpStatus": 200,
+    "bytes": 6617,
+    "fetchedAt": "2026-12-10T18:44:15.685Z",
+    "registeredEpoch": 607,
+    "endEpoch": 660,
+    "error": null
+  },
+  "localPreimage": {
+    "available": true,
+    "bytes": 6617,
+    "hash": "0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085",
+    "matchesArc": true
+  },
+  "recompute": {
+    "algorithm": "keccak256",
+    "hash": "0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085",
+    "matchesArc": true,
+    "checkedAt": "2026-12-10T18:44:15.685Z"
+  },
+  "packet": {
+    "author": {
+      "address": "0x4b30b6d321eb6f4446e51d6cb025c30741c9f33d",
+      "displayName": "Evidence Vault research desk"
+    },
+    "createdAt": "2026-12-10T18:27:24.558Z",
+    "draftId": "cb4b0737-e1a8-4546-8a25-6086420007d7",
+    "evidence": [
+      {
+        "finding": "Arc transaction 0xbebfb788523078ed… was mined in block 76485406 with status success, 3 log(s), and an effective gas price of 20 Gwei. Captured live at block 76638916.",
+        "id": "ev-1",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-09T21:05:57.000Z",
+        "payload": {
+          "capturedAt": "2026-12-10T18:27:13.367Z",
+          "chainId": 5042002,
+          "latestBlock": 76638916,
+          "receipt": {
+            "blockNumber": 76485406,
+            "blockTimestamp": "2026-12-09T21:05:57.000Z",
+            "contractAddress": null,
+            "cumulativeGasUsed": "0x4fa1a",
+            "effectiveGasPriceWei": "20000000000",
+            "gasUsed": "0x165ef",
+            "logCount": 3,
+            "logs": [
+              {
+                "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+                "data": "0x00000000000000000000000000000000000000000000000003782dace9d90000",
+                "topics": [
+                  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                  "0x000000000000000000000000246c408bae6103151981d1a329d4aa39de7cdb6e",
+                  "0x0000000000000000000000004b30b6d321eb6f4446e51d6cb025c30741c9f33d"
+                ]
+              },
+              {
+                "address": "0x3600000000000000000000000000000000000000",
+                "data": "0x000000000000000000000000000000000000000000000000000000000003d090",
+                "topics": [
+                  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                  "0x000000000000000000000000246c408bae6103151981d1a329d4aa39de7cdb6e",
+                  "0x0000000000000000000000004b30b6d321eb6f4446e51d6cb025c30741c9f33d"
+                ]
+              },
+              {
+                "address": "0xb3c39e0507c1f73dfc96fc3711724a246d82403b",
+                "data": "0x000000000000000000000000000000000000000000000000000000000003d090",
+                "topics": [
+                  "0xf6b57ce2e3b65579a7d9b2ce8d65633568725ec68d05d98c1ac057cf2cd027bd",
+                  "0x0000000000000000000000000000000000000000000000000000000000000001",
+                  "0x000000000000000000000000246c408bae6103151981d1a329d4aa39de7cdb6e",
+                  "0x0000000000000000000000004b30b6d321eb6f4446e51d6cb025c30741c9f33d"
+                ]
+              }
+            ],
+            "status": 1
+          },
+          "rpc": "https://rpc.testnet.arc.io",
+          "transaction": {
+            "from": "0x246c408bae6103151981d1a329d4aa39de7cdb6e",
+            "gas": "0x17b17",
+            "gasPriceWei": "0x4a817c800",
+            "hash": "0xbebfb788523078ed9e6718ff34a71c98246c3d132b6c7828299d3564af52c201",
+            "inputBytes": 36,
+            "maxFeePerGasWei": null,
+            "maxPriorityFeePerGasWei": null,
+            "nonce": 1,
+            "to": "0xb3c39e0507c1f73dfc96fc3711724a246d82403b",
+            "valueWei": "0x0"
+          }
+        },
+        "source": "Arc Testnet transaction 0xbebfb788523078ed9e6718ff34a71c98246c3d132b6c7828299d3564af52c201",
+        "url": "https://explorer.testnet.arc.io/tx/0xbebfb788523078ed9e6718ff34a71c98246c3d132b6c7828299d3564af52c201"
+      },
+      {
+        "finding": "https://raw.githubusercontent.com/unifyWeb3/evidence-vault/main/contracts/src/EvidenceVault.sol returned HTTP 200 (text/plain; charset=utf-8, 5,033 bytes) at 2026-12-10T18:27:13.577Z. SHA-256 of the captured bytes: 053eb5eb903c958b3ae19ceac59e37e49e24a65945cf9eb29fab59508bea5498.",
+        "id": "ev-2",
+        "kind": "url",
+        "observedAt": "2026-12-10T18:27:13.577Z",
+        "payload": {
+          "bytes": 5033,
+          "capturedAt": "2026-12-10T18:27:13.577Z",
+          "contentLength": "1497",
+          "contentType": "text/plain; charset=utf-8",
+          "etag": "W/\"a81096ea42c11d4549bb84161d9747925af12e2406c5f4d7d49f71245b66a1a5\"",
+          "excerpt": "// SPDX-License-Identifier: MIT pragma solidity ^0.8.24; /// @title EvidenceVault /// @notice Public commitments for evidence-backed research items. Each item /// commits to the keccak256 hash of the exact bytes stored on Walrus, /// the hash of the gated thesis, and the storage pointers. /// @dev Immutable, no owner, no proxy. USDC is handled through the /// 6-decimal ERC-20 interface on Arc. contract EvidenceVault { struct Item { address creator; bytes32 evidenceHash; bytes32 thesisHash; uint64 unlockPrice6; uint64 publishedAt; uint32 unlockCount; bool active; string morseEntryId; string walrusBlobId; string title; } IERC20 public immutable usdc; uint256 public itemCount; mapping(uint256 =…",
+          "finalUrl": "https://raw.githubusercontent.com/unifyWeb3/evidence-vault/main/contracts/src/EvidenceVault.sol",
+          "lastModified": null,
+          "ok": true,
+          "requestedUrl": "https://raw.githubusercontent.com/unifyWeb3/evidence-vault/main/contracts/src/EvidenceVault.sol",
+          "sha256": "053eb5eb903c958b3ae19ceac59e37e49e24a65945cf9eb29fab59508bea5498",
+          "status": 200,
+          "truncated": false
+        },
+        "source": "HTTPS source raw.githubusercontent.com",
+        "url": "https://raw.githubusercontent.com/unifyWeb3/evidence-vault/main/contracts/src/EvidenceVault.sol"
+      },
+      {
+        "finding": "Arc address 0x3600000000… holds 189.028 USDC (native 18-decimal balance), has sent 1 transaction(s), and is a contract (1798 bytes of code). Captured live at block 76638916.",
+        "id": "ev-3",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-10T18:27:13.648Z",
+        "payload": {
+          "address": "0x3600000000000000000000000000000000000000",
+          "balanceUsdc": "189.028",
+          "balanceWei": "0xa3f4a5c7c9a8a0000",
+          "capturedAt": "2026-12-10T18:27:13.648Z",
+          "chainId": 5042002,
+          "codeBytes": 1798,
+          "codePrefix": "0x60806040526004361061005a5760003560e01c80635c60da1b116100435780635c60da1b146101315780638f2839701461016f578063f851a440146101af5761005a565b…",
+          "isContract": true,
+          "latestBlock": 76638916,
+          "rpc": "https://rpc.testnet.arc.io",
+          "transactionCount": 1
+        },
+        "source": "Arc Testnet address 0x3600000000000000000000000000000000000000",
+        "url": "https://explorer.testnet.arc.io/address/0x3600000000000000000000000000000000000000"
+      }
+    ],
+    "limitations": [
+      "A live capture reflects only the state at the recorded block or timestamp; later chain or web state may differ.",
+      "The URL body is not stored in full; its SHA-256 and an excerpt are recorded, so the exact page bytes cannot be re-read from the packet alone.",
+      "Testnet data is not production evidence and Walrus storage expires after the committed epoch count."
+    ],
+    "methodology": [
+      "Live targets were fetched server-side at capture time and encoded once with canon-json-1.",
+      "Arc targets were read directly from https://rpc.testnet.arc.io with eth_getTransactionByHash, eth_getTransactionReceipt, eth_getBlockByNumber, eth_getBalance, eth_getTransactionCount and eth_getCode.",
+      "The packet records the Arc chain id, the block number observed at capture, and the block timestamp for each on-chain target.",
+      "HTTPS targets record the final URL, HTTP status, content type, byte length, capture timestamp and SHA-256 of the bytes read (first 512 KiB)."
+    ],
+    "schema": "evidence-vault/v1",
+    "thesis": {
+      "category": "On-Chain Accounting",
+      "claim": "Arc Testnet emits two ERC-20 Transfer logs for a single USDC unlock: one from the 18-decimal system emitter 0xffff…fffe and one from the canonical 6-decimal USDC contract 0x3600…0000. Both describe the same 0.25 USDC payment, so an indexer that sums every Transfer log double-counts it.",
+      "confidenceBps": 9800,
+      "horizon": "2027-03-10T00:00:00.000Z",
+      "title": "Arc USDC Dual-Emitter Accounting Anomaly"
+    }
+  },
+  "trackRecord": {
+    "published": 10,
+    "unlocks": 3,
+    "earned6": "750000",
+    "latest": [
+      {
+        "itemId": 10,
+        "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+        "publishedAt": 1796927299
+      },
+      {
+        "itemId": 9,
+        "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+        "publishedAt": 1796927257
+      },
+      {
+        "itemId": 8,
+        "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+        "publishedAt": 1796927221
+      },
+      {
+        "itemId": 7,
+        "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+        "publishedAt": 1796927168
+      },
+      {
+        "itemId": 6,
+        "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+        "publishedAt": 1796866675
+      }
+    ],
+    "error": null
+  },
+  "verdict": "MATCH",
+  "error": null
+}

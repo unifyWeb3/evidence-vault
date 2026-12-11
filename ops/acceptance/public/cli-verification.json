@@ -1,6 +1,6 @@
 {
   "check": "independent CLI verification (no keys)",
-  "at": "2026-12-10T06:59:28.573Z",
+  "at": "2026-12-10T18:45:12.338Z",
   "base": "https://evidence-vault-one.vercel.app",
   "runs": [
     {
@@ -26,6 +26,30 @@
       "exitCode": 0,
       "verdict": "MATCH",
       "output": "Evidence Vault — independent verification\nitem:    6\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment\nprice6:  150000\nblob:    os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE\nevidenceHash (Arc): 0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b\n\nwalrus HTTP 200, 10942 bytes\nkeccak256 (local):   0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b\n\nMATCH"
+    },
+    {
+      "itemId": "7",
+      "exitCode": 0,
+      "verdict": "MATCH",
+      "output": "Evidence Vault — independent verification\nitem:    7\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract\nprice6:  150000\nblob:    yPghqj3U6bvcXvoj4eV4Lq4CnmHnzNCAFJMxps0xUn4\nevidenceHash (Arc): 0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e\n\nwalrus HTTP 200, 4053 bytes\nkeccak256 (local):   0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e\n\nMATCH"
+    },
+    {
+      "itemId": "8",
+      "exitCode": 0,
+      "verdict": "MATCH",
+      "output": "Evidence Vault — independent verification\nitem:    8\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%\nprice6:  200000\nblob:    03_UUCYUzEpp9qng9IcZoSSO2Ue7pFJ6-4uxHjhbjX4\nevidenceHash (Arc): 0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a\n\nwalrus HTTP 200, 12550 bytes\nkeccak256 (local):   0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a\n\nMATCH"
+    },
+    {
+      "itemId": "9",
+      "exitCode": 0,
+      "verdict": "MATCH",
+      "output": "Evidence Vault — independent verification\nitem:    9\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Arc USDC Dual-Emitter Accounting Anomaly\nprice6:  250000\nblob:    KmnkAWVjrstEMp9fkfIwfy4mTbWaffcgjpzT1HFB0g0\nevidenceHash (Arc): 0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085\n\nwalrus HTTP 200, 6617 bytes\nkeccak256 (local):   0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085\n\nMATCH"
+    },
+    {
+      "itemId": "10",
+      "exitCode": 0,
+      "verdict": "MATCH",
+      "output": "Evidence Vault — independent verification\nitem:    10\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice\nprice6:  100000\nblob:    XyEBklpMfXitPBphMc7prQWbML154zhUH8X7w97i8yU\nevidenceHash (Arc): 0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769\n\nwalrus HTTP 200, 7119 bytes\nkeccak256 (local):   0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769\n\nMATCH"
     },
     {
       "itemId": "2",

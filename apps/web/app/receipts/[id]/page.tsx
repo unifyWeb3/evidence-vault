@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getItem } from "@/lib/arc";
 import { ReceiptPageClient } from "@/components/ledger/ReceiptPageClient";
@@ -12,6 +13,11 @@ function formatUsdc(price6: string): string {
   return frac.length > 0 ? `${whole}.${frac}` : `${whole}`;
 }
 
+function shortAddress(value: string): string {
+  if (value.length <= 14) return value;
+  return `${value.slice(0, 6)}…${value.slice(-4)}`;
+}
+
 export default async function ReceiptPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const itemId = Number(id);
@@ -24,19 +30,36 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <div className="page-head">
+      <div className="receipt-head">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/">Vault</Link>
+          <span aria-hidden="true">/</span>
+          <span>Receipt #{itemId}</span>
+        </nav>
+
         <div className="receipt-header">
           <div>
-            <span className="item-id">Item #{itemId}</span>
+            <span className="item-id">Evidence receipt · Item #{itemId}</span>
             <h1 className="receipt-title">{item.title}</h1>
             <div className="receipt-meta">
-              <span>creator {item.creator}</span>
+              <span>creator {shortAddress(item.creator)}</span>
               <span>published {new Date(item.publishedAt * 1000).toISOString().replace(".000Z", "Z")}</span>
-              <span>price {formatUsdc(price6)} USDC</span>
+              <span>unlock {formatUsdc(price6)} USDC</span>
               <span>{item.active ? "active" : "paused"}</span>
             </div>
           </div>
-          <span className="asof">Arc Testnet · 5042002</span>
+          <div className="receipt-head-meta">
+            <span className="micro">Arc Testnet</span>
+            <span className="receipt-chain">5042002</span>
+            <a
+              className="text-link"
+              href={`https://explorer.testnet.arc.io/address/${item.creator}`}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              View creator on Arc
+            </a>
+          </div>
         </div>
       </div>
 

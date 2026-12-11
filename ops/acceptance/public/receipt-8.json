@@ -1,0 +1,136 @@
+{
+  "itemId": "8",
+  "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+  "creator": "0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+  "publishedAt": 1796927221,
+  "unlockPrice6": "200000",
+  "active": true,
+  "unlockCount": 0,
+  "arc": {
+    "live": true,
+    "chainId": 5042002,
+    "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+    "txHash": "0x1a3e499dfcb2d41fa6df4307bfb797a1d12649e48cb35f4fe60711451fc5129b",
+    "blockNumber": 76638892,
+    "evidenceHash": "0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a",
+    "thesisHash": "0x2ecf2afa811b71be37bbff9175cc17eaf5602c35e8d9267449b3ebe2a47ca880",
+    "morseEntryId": "9",
+    "walrusBlobId": "03_UUCYUzEpp9qng9IcZoSSO2Ue7pFJ6-4uxHjhbjX4"
+  },
+  "morse": {
+    "publicationId": "0x0a74c7526ec3e2c6a40e7fc45953c11852b4d4a79cfe5f478f3e5088dfaf3122",
+    "entryId": "9",
+    "revisionId": 0,
+    "suiDigest": "Dd3vgRWEZXPfsfw72iYDto4Xyh2jQhgKxfj33FvbNpiS",
+    "blobObjectId": "0x69f824604cfd78cfd0991e34258a13fc5d66fe788affddad2acc7edadec2e541"
+  },
+  "walrus": {
+    "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/03_UUCYUzEpp9qng9IcZoSSO2Ue7pFJ6-4uxHjhbjX4",
+    "httpStatus": 200,
+    "bytes": 12550,
+    "fetchedAt": "2026-12-10T18:44:14.127Z",
+    "registeredEpoch": 607,
+    "endEpoch": 660,
+    "error": null
+  },
+  "localPreimage": {
+    "available": true,
+    "bytes": 12550,
+    "hash": "0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a",
+    "matchesArc": true
+  },
+  "recompute": {
+    "algorithm": "keccak256",
+    "hash": "0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a",
+    "matchesArc": true,
+    "checkedAt": "2026-12-10T18:44:14.127Z"
+  },
+  "packet": {
+    "author": {
+      "address": "0x4b30b6d321eb6f4446e51d6cb025c30741c9f33d",
+      "displayName": "Evidence Vault research desk"
+    },
+    "createdAt": "2026-12-10T18:26:47.269Z",
+    "draftId": "e51bfc60-4a85-48b7-8b14-697de91bbde6",
+    "evidence": [
+      {
+        "finding": "https://gamma-api.polymarket.com/markets?slug=will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505 returned HTTP 200 (application/json, 8,363 bytes) at 2026-12-10T18:26:34.981Z. SHA-256 of the captured bytes: 5809f0c92ec2dd01786650dbbf3614be8d3f14babb921de0bcb4f360893e5788.",
+        "id": "ev-1",
+        "kind": "url",
+        "observedAt": "2026-12-10T18:26:34.981Z",
+        "payload": {
+          "body": "[{\"id\":\"3215012\",\"question\":\"Will there be no change in Fed interest rates after the January 2027 meeting?\",\"conditionId\":\"0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c\",\"slug\":\"will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505\",\"resolutionSource\":\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\",\"endDate\":\"2027-01-28T04:59:00Z\",\"liquidity\":\"287849.4319\",\"startDate\":\"2026-07-30T00:51:46.069038Z\",\"image\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg\",\"icon\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg\",\"description\":\"The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\\n\\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's January 2027 meeting.\\n\\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\\n\\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for January 26-27, 2027 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\\n\\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\\n\\nThis market may resolve as soon as the FOMC’s statement for their January meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \\\"No change\\\" bracket.\",\"outcomes\":\"[\\\"Yes\\\", \\\"No\\\"]\",\"outcomePrices\":\"[\\\"0.275\\\", \\\"0.725\\\"]\",\"volume\":\"2464304.02908\",\"active\":true,\"closed\":false,\"createdAt\":\"2026-07-30T00:37:27.93058Z\",\"updatedAt\":\"2026-12-10T18:21:50.045991Z\",\"new\":false,\"featured\":false,\"submitted_by\":\"0xF43d55F3A8B7484Ed4B6931f93CB6F9eF5Dd369D\",\"archived\":false,\"resolvedBy\":\"0x69c47De9D4D3Dad79590d61b9e05918E03775f24\",\"restricted\":true,\"groupItemTitle\":\"No change\",\"groupItemThreshold\":\"2\",\"questionID\":\"0x2f5b09591c9aca3a466286d56eb29c2ef4e43e86fcb8b7d298b87adb81517602\",\"enableOrderBook\":true,\"orderPriceMinTickSize\":0.01,\"orderMinSize\":5,\"volumeNum\":2464304.02908,\"liquidityNum\":287849.4319,\"endDateIso\":\"2027-01-28\",\"startDateIso\":\"2026-07-30\",\"hasReviewedDates\":true,\"volume24hr\":937637.359085,\"volume1wk\":1262853.099287,\"volume1mo\":1966548.5481440001,\"volume1yr\":2464304.02908,\"clobTokenIds\":\"[\\\"63563009510989471204377539732457086916124654411092982704760023438039220215330\\\", \\\"36342864926284644003283595741257595655709757799681943153551982143131732331338\\\"]\",\"comboStatus\":\"disabled\",\"umaBond\":\"500\",\"umaReward\":\"5\",\"volume24hrClob\":937637.359085,\"volume1wkClob\":1262853.099287,\"volume1moClob\":1966548.5481440001,\"volume1yrClob\":2464304.02908,\"volumeClob\":2464304.02908,\"liquidityClob\":287849.4319,\"makerBaseFee\":1000,\"takerBaseFee\":1000,\"customLiveness\":0,\"acceptingOrders\":true,\"negRisk\":true,\"negRiskMarketID\":\"0x2f5b09591c9aca3a466286d56eb29c2ef4e43e86fcb8b7d298b87adb81517600\",\"negRiskRequestID\":\"0x0b6ed6c4b03c5078d747a09ef2461923dfabc80c1d2481ad0f32a31b050c4147\",\"events\":[{\"id\":\"770451\",\"ticker\":\"fed-decision-in-january-20260729233815502\",\"slug\":\"fed-decision-in-january-20260729233815502\",\"title\":\"Fed Decision in January?\",\"description\":\"The FED interest rates are defined in this market by the upper bound of the target federal funds range. The decisions on the target federal funds range are made by the Federal Open Market Committee (FOMC) meetings.\\n\\nThis market will resolve to the amount of basis points the upper bound of the target federal funds rate is changed by versus the level it was prior to the Federal Reserve's January 2027 meeting.\\n\\nIf the target federal funds rate is changed to a level not expressed in the displayed options, the change will be rounded up to the nearest 25 and will resolve to the relevant bracket. (e.g. if there's a cut/increase of 12.5 bps it will be considered to be 25 bps)\\n\\nThe resolution source for this market is the FOMC’s statement after its meeting scheduled for January 26-27, 2027 according to the official calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm.\\n\\nThe level and change of the target federal funds rate is also published at the official website of the Federal Reserve at https://www.federalreserve.gov/monetarypolicy/openmarket.htm.\\n\\nThis market may resolve as soon as the FOMC’s statement for their January meeting with relevant data is issued. If no statement is released by the end date of the next scheduled meeting, this market will resolve to the \\\"No change\\\" bracket.\",\"resolutionSource\":\"\",\"startDate\":\"2026-07-30T00:48:09.895382Z\",\"creationDate\":\"2026-07-30T01:01:14.704907Z\",\"endDate\":\"2027-01-28T04:59:00Z\",\"image\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg\",\"icon\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg\",\"active\":true,\"closed\":false,\"archived\":false,\"new\":false,\"featured\":true,\"restricted\":true,\"liquidity\":1388402.42561,\"volume\":10482793.882070001,\"openInterest\":1657227.4889329998,\"sortBy\":\"ascending\",\"createdAt\":\"2026-07-30T00:37:27.049177Z\",\"updatedAt\":\"2026-12-10T18:22:02.931219Z\",\"competitive\":0.9596698735634942,\"volume24hr\":3030080.839045,\"volume1wk\":4343129.305009,\"volume1mo\":8682723.179878,\"volume1yr\":10493973.47207,\"enableOrderBook\":true,\"liquidityClob\":1388402.42561,\"negRisk\":true,\"negRiskMarketID\":\"0x2f5b09591c9aca3a466286d56eb29c2ef4e43e86fcb8b7d298b87adb81517600\",\"commentCount\":3,\"series\":[{\"id\":\"35\",\"ticker\":\"fomc\",\"slug\":\"fomc\",\"title\":\"FOMC\",\"seriesType\":\"single\",\"recurrence\":\"monthly\",\"image\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/jerome+powel+stern.png\",\"icon\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/jerome+powel+stern.png\",\"layout\":\"default\",\"active\":true,\"closed\":false,\"archived\":false,\"new\":false,\"featured\":false,\"restricted\":true,\"publishedAt\":\"2023-03-22 19:17:35.835+00\",\"createdBy\":\"15\",\"updatedBy\":\"15\",\"createdAt\":\"2023-02-03T22:02:38.864Z\",\"updatedAt\":\"2026-12-10T18:22:17.189243Z\",\"commentsEnabled\":false,\"competitive\":\"0\",\"volume24hr\":10940765.956094,\"volume\":11874911.600564001,\"liquidity\":2547446.86562,\"startDate\":\"2021-01-01T17:00:00Z\",\"commentCount\":9962}],\"cyom\":false,\"showAllOutcomes\":true,\"showMarketImages\":false,\"enableNegRisk\":true,\"automaticallyActive\":true,\"seriesSlug\":\"fomc\",\"gmpChartMode\":\"default\",\"negRiskAugmented\":false,\"featuredOrder\":1,\"estimateValue\":false,\"cumulativeMarkets\":false,\"pendingDeployment\":false,\"deploying\":false,\"deployingTimestamp\":\"2026-07-30T00:37:35.154853Z\",\"eventMetadata\":{\"context_requires_regen\":true},\"version\":\"v1\"}],\"ready\":false,\"funded\":false,\"acceptingOrdersTimestamp\":\"2026-07-30T00:50:45Z\",\"cyom\":false,\"competitive\":0.9518143961927424,\"approved\":true,\"clobRewards\":[{\"id\":\"1086488\",\"conditionId\":\"0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c\",\"assetAddress\":\"0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174\",\"rewardsAmount\":0,\"rewardsDailyRate\":979,\"startDate\":\"2026-12-10\",\"endDate\":\"2500-12-31\"}],\"rewardsMinSize\":200,\"rewardsMaxSpread\":3.5,\"spread\":0.01,\"oneDayPriceChange\":-0.14,\"oneHourPriceChange\":-0.005,\"oneWeekPriceChange\":-0.09,\"oneMonthPriceChange\":-0.23,\"lastTradePrice\":0.27,\"bestBid\":0.27,\"bestAsk\":0.28,\"automaticallyActive\":true,\"clearBookOnStart\":true,\"showGmpSeries\":false,\"showGmpOutcome\":false,\"manualActivation\":false,\"negRiskOther\":false,\"umaResolutionStatuses\":\"[]\",\"pendingDeployment\":false,\"deploying\":false,\"deployingTimestamp\":\"2026-07-30T00:39:12.621324Z\",\"rfqEnabled\":false,\"holdingRewardsEnabled\":false,\"feesEnabled\":true,\"feeType\":\"economics_fees\",\"feeSchedule\":{\"exponent\":1,\"rate\":0.01,\"takerOnly\":true,\"rebateRate\":0.25},\"fallbackResolutionType\":\"none\",\"resolutionMechanism\":\"oracle\",\"tradingEligible\":true,\"version\":\"v1\"}]\n",
+          "bytes": 8363,
+          "capturedAt": "2026-12-10T18:26:34.981Z",
+          "contentLength": null,
+          "contentType": "application/json",
+          "etag": null,
+          "excerpt": "[{\"id\":\"3215012\",\"question\":\"Will there be no change in Fed interest rates after the January 2027 meeting?\",\"conditionId\":\"0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c\",\"slug\":\"will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505\",\"resolutionSource\":\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\",\"endDate\":\"2027-01-28T04:59:00Z\",\"liquidity\":\"287849.4319\",\"startDate\":\"2026-07-30T00:51:46.069038Z\",\"image\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg\",\"icon\":\"https://polymarket-upload.s3.us-east-2.amazonaws.com/fed-decision-in-september-762-c4RyWuxRPo1L.jpg\",…",
+          "finalUrl": "https://gamma-api.polymarket.com/markets?slug=will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
+          "lastModified": null,
+          "ok": true,
+          "requestedUrl": "https://gamma-api.polymarket.com/markets?slug=will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
+          "sha256": "5809f0c92ec2dd01786650dbbf3614be8d3f14babb921de0bcb4f360893e5788",
+          "status": 200,
+          "truncated": false
+        },
+        "source": "HTTPS source gamma-api.polymarket.com",
+        "url": "https://gamma-api.polymarket.com/markets?slug=will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
+      }
+    ],
+    "limitations": [
+      "A live capture reflects only the state at the recorded block or timestamp; later chain or web state may differ.",
+      "The URL body is not stored in full; its SHA-256 and an excerpt are recorded, so the exact page bytes cannot be re-read from the packet alone.",
+      "Testnet data is not production evidence and Walrus storage expires after the committed epoch count."
+    ],
+    "methodology": [
+      "Live targets were fetched server-side at capture time and encoded once with canon-json-1.",
+      "Arc targets were read directly from https://rpc.testnet.arc.io with eth_getTransactionByHash, eth_getTransactionReceipt, eth_getBlockByNumber, eth_getBalance, eth_getTransactionCount and eth_getCode.",
+      "The packet records the Arc chain id, the block number observed at capture, and the block timestamp for each on-chain target.",
+      "HTTPS targets record the final URL, HTTP status, content type, byte length, capture timestamp and SHA-256 of the bytes read (first 512 KiB)."
+    ],
+    "schema": "evidence-vault/v1",
+    "thesis": {
+      "category": "Flow Research",
+      "claim": "At capture, 49 days before the January 2027 Fed decision, Polymarket's \"no change\" contract traded near 27.5% on more than $900,000 of 24-hour volume with a one-cent bid/ask spread. The packet stores the full API body, so the exact snapshot can be re-read rather than reconstructed from memory.",
+      "confidenceBps": 9000,
+      "horizon": "2027-01-28T04:59:00.000Z",
+      "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%"
+    }
+  },
+  "trackRecord": {
+    "published": 10,
+    "unlocks": 3,
+    "earned6": "750000",
+    "latest": [
+      {
+        "itemId": 10,
+        "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+        "publishedAt": 1796927299
+      },
+      {
+        "itemId": 9,
+        "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+        "publishedAt": 1796927257
+      },
+      {
+        "itemId": 8,
+        "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+        "publishedAt": 1796927221
+      },
+      {
+        "itemId": 7,
+        "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+        "publishedAt": 1796927168
+      },
+      {
+        "itemId": 6,
+        "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+        "publishedAt": 1796866675
+      }
+    ],
+    "error": null
+  },
+  "verdict": "MATCH",
+  "error": null
+}

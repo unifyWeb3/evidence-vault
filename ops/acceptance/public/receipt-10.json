@@ -1,0 +1,230 @@
+{
+  "itemId": "10",
+  "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+  "creator": "0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D",
+  "publishedAt": 1796927299,
+  "unlockPrice6": "100000",
+  "active": true,
+  "unlockCount": 0,
+  "arc": {
+    "live": true,
+    "chainId": 5042002,
+    "contract": "0xb3C39e0507c1F73dFC96fc3711724a246d82403B",
+    "txHash": "0xce410584f0dffe1285e804156461061c5435deaa8b3c217c1dc50b1d12c5dfcc",
+    "blockNumber": 76639048,
+    "evidenceHash": "0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769",
+    "thesisHash": "0xfd9e690f91fe10cc988a82271cddd81e1eae6e57e82ccee9415d399c44b0c361",
+    "morseEntryId": "11",
+    "walrusBlobId": "XyEBklpMfXitPBphMc7prQWbML154zhUH8X7w97i8yU"
+  },
+  "morse": {
+    "publicationId": "0x0a74c7526ec3e2c6a40e7fc45953c11852b4d4a79cfe5f478f3e5088dfaf3122",
+    "entryId": "11",
+    "revisionId": 0,
+    "suiDigest": "4aT4J47h2GAcr4iRCkGPETFQ95KKc1BXbvLrxG7t9CVz",
+    "blobObjectId": "0x65f3554dd45b09df9ae727b6c2498b858acbce6cc1971b41d8eb8dafa1679dcf"
+  },
+  "walrus": {
+    "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/XyEBklpMfXitPBphMc7prQWbML154zhUH8X7w97i8yU",
+    "httpStatus": 200,
+    "bytes": 7119,
+    "fetchedAt": "2026-12-10T18:44:16.275Z",
+    "registeredEpoch": 607,
+    "endEpoch": 660,
+    "error": null
+  },
+  "localPreimage": {
+    "available": true,
+    "bytes": 7119,
+    "hash": "0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769",
+    "matchesArc": true
+  },
+  "recompute": {
+    "algorithm": "keccak256",
+    "hash": "0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769",
+    "matchesArc": true,
+    "checkedAt": "2026-12-10T18:44:16.275Z"
+  },
+  "packet": {
+    "author": {
+      "address": "0x4b30b6d321eb6f4446e51d6cb025c30741c9f33d",
+      "displayName": "Evidence Vault research desk"
+    },
+    "createdAt": "2026-12-10T18:28:04.837Z",
+    "draftId": "9e5d2130-37c0-441c-9c74-00f6ff71a239",
+    "evidence": [
+      {
+        "finding": "Arc transaction 0x448fea7c30ef4ddf… was mined in block 76515154 with status success, 4 log(s), and an effective gas price of 20 Gwei. Captured live at block 76638995.",
+        "id": "ev-1",
+        "kind": "onchain-receipt",
+        "observedAt": "2026-12-10T01:13:51.000Z",
+        "payload": {
+          "capturedAt": "2026-12-10T18:27:52.803Z",
+          "chainId": 5042002,
+          "latestBlock": 76638995,
+          "receipt": {
+            "blockNumber": 76515154,
+            "blockTimestamp": "2026-12-10T01:13:51.000Z",
+            "contractAddress": null,
+            "cumulativeGasUsed": "0x1a5c6c",
+            "effectiveGasPriceWei": "20000000000",
+            "gasUsed": "0x21132",
+            "logCount": 4,
+            "logs": [
+              {
+                "address": "0x5ae953323d4c31724ed2e3719135f31f1868d880",
+                "data": "0x000000000000000000000000000000000000000000000000000000006b19fccf",
+                "topics": [
+                  "0xa5b2107eed4342c3b516e67bf482e264fafa2dce9390af3cdf94f628f1494c5b",
+                  "0x00000000000000000000000085cb260ca3b1ecd24c1527ade5b987f6c22cbdfe"
+                ]
+              },
+              {
+                "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+                "data": "0x0000000000000000000000000000000000000000000000000000000177e75398ffffffffffffffffffffffffffffffffffffffffffffffff06bb03f55a78519a000000000000000000000000000000000000d07b6ca369b41ff7b51416c7dc870000000000000000000000000000000000000000000000001f23ed3245e06085000000000000000000000000000000000000000000000000000000000003526f0000000000000000000000000000000000000000000000000000000000000000",
+                "topics": [
+                  "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f",
+                  "0xb6b3e501f68fd5d65dffc7f914b6bd9093863e6b52fe436d5b00188d17302480",
+                  "0x0000000000000000000000004fca4a51ab4f23a7447b3284fbd7d73289a89fb1"
+                ]
+              },
+              {
+                "address": "0x3268a54ccabc4704df70e433a95284cb8ef51f76",
+                "data": "0x000000000000000000000000000000000000000000000000f944fc0aa587ae66",
+                "topics": [
+                  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                  "0x00000000000000000000000085cb260ca3b1ecd24c1527ade5b987f6c22cbdfe",
+                  "0x0000000000000000000000008366a39cc670b4001a1121b8f6a443a643e40951"
+                ]
+              },
+              {
+                "address": "0x0b2abe0f45c8b94e160df18ee1b7004ac65495d0",
+                "data": "0x0000000000000000000000000000000000000000000000000000000177e75398",
+                "topics": [
+                  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                  "0x0000000000000000000000008366a39cc670b4001a1121b8f6a443a643e40951",
+                  "0x00000000000000000000000085cb260ca3b1ecd24c1527ade5b987f6c22cbdfe"
+                ]
+              }
+            ],
+            "status": 1
+          },
+          "rpc": "https://rpc.testnet.arc.io",
+          "transaction": {
+            "from": "0x85cb260ca3b1ecd24c1527ade5b987f6c22cbdfe",
+            "gas": "0x3d0900",
+            "gasPriceWei": "0x4a817c800",
+            "hash": "0x448fea7c30ef4ddf70c55aed7eee37874cb2327aae6e018210482d85aa338a19",
+            "inputBytes": 1124,
+            "maxFeePerGasWei": "0xdf8475800",
+            "maxPriorityFeePerGasWei": "0x0",
+            "nonce": 923652,
+            "to": "0x4fca4a51ab4f23a7447b3284fbd7d73289a89fb1",
+            "valueWei": "0x0"
+          }
+        },
+        "source": "Arc Testnet transaction 0x448fea7c30ef4ddf70c55aed7eee37874cb2327aae6e018210482d85aa338a19",
+        "url": "https://explorer.testnet.arc.io/tx/0x448fea7c30ef4ddf70c55aed7eee37874cb2327aae6e018210482d85aa338a19"
+      },
+      {
+        "finding": "https://docs.arc.io/arc/references/gas-and-fees returned HTTP 200 (text/html; charset=utf-8, 229,319 bytes) at 2026-12-10T18:27:52.884Z. SHA-256 of the captured bytes: 09f1f7fc0c9529fef12d2c0b66dc29101331e91e65e58931c5166022d6716eee.",
+        "id": "ev-2",
+        "kind": "url",
+        "observedAt": "2026-12-10T18:27:52.884Z",
+        "payload": {
+          "bytes": 229319,
+          "capturedAt": "2026-12-10T18:27:52.884Z",
+          "contentLength": null,
+          "contentType": "text/html; charset=utf-8",
+          "etag": null,
+          "finalUrl": "https://docs.arc.io/arc/references/gas-and-fees",
+          "lastModified": "Thu, 10 Dec 2026 01:56:10 GMT",
+          "ok": true,
+          "requestedUrl": "https://docs.arc.io/arc/references/gas-and-fees",
+          "sha256": "09f1f7fc0c9529fef12d2c0b66dc29101331e91e65e58931c5166022d6716eee",
+          "status": 200,
+          "truncated": false
+        },
+        "source": "HTTPS source docs.arc.io",
+        "url": "https://docs.arc.io/arc/references/gas-and-fees"
+      },
+      {
+        "finding": "https://raw.githubusercontent.com/unifyWeb3/evidence-vault/main/contracts/src/EvidenceVault.sol returned HTTP 200 (text/plain; charset=utf-8, 5,033 bytes) at 2026-12-10T18:27:52.901Z. SHA-256 of the captured bytes: 053eb5eb903c958b3ae19ceac59e37e49e24a65945cf9eb29fab59508bea5498.",
+        "id": "ev-3",
+        "kind": "url",
+        "observedAt": "2026-12-10T18:27:52.901Z",
+        "payload": {
+          "bytes": 5033,
+          "capturedAt": "2026-12-10T18:27:52.901Z",
+          "contentLength": "1497",
+          "contentType": "text/plain; charset=utf-8",
+          "etag": "W/\"a81096ea42c11d4549bb84161d9747925af12e2406c5f4d7d49f71245b66a1a5\"",
+          "excerpt": "// SPDX-License-Identifier: MIT pragma solidity ^0.8.24; /// @title EvidenceVault /// @notice Public commitments for evidence-backed research items. Each item /// commits to the keccak256 hash of the exact bytes stored on Walrus, /// the hash of the gated thesis, and the storage pointers. /// @dev Immutable, no owner, no proxy. USDC is handled through the /// 6-decimal ERC-20 interface on Arc. contract EvidenceVault { struct Item { address creator; bytes32 evidenceHash; bytes32 thesisHash; uint64 unlockPrice6; uint64 publishedAt; uint32 unlockCount; bool active; string morseEntryId; string walrusBlobId; string title; } IERC20 public immutable usdc; uint256 public itemCount; mapping(uint256 =…",
+          "finalUrl": "https://raw.githubusercontent.com/unifyWeb3/evidence-vault/main/contracts/src/EvidenceVault.sol",
+          "lastModified": null,
+          "ok": true,
+          "requestedUrl": "https://raw.githubusercontent.com/unifyWeb3/evidence-vault/main/contracts/src/EvidenceVault.sol",
+          "sha256": "053eb5eb903c958b3ae19ceac59e37e49e24a65945cf9eb29fab59508bea5498",
+          "status": 200,
+          "truncated": false
+        },
+        "source": "HTTPS source raw.githubusercontent.com",
+        "url": "https://raw.githubusercontent.com/unifyWeb3/evidence-vault/main/contracts/src/EvidenceVault.sol"
+      }
+    ],
+    "limitations": [
+      "A live capture reflects only the state at the recorded block or timestamp; later chain or web state may differ.",
+      "The URL body is not stored in full; its SHA-256 and an excerpt are recorded, so the exact page bytes cannot be re-read from the packet alone.",
+      "Testnet data is not production evidence and Walrus storage expires after the committed epoch count."
+    ],
+    "methodology": [
+      "Live targets were fetched server-side at capture time and encoded once with canon-json-1.",
+      "Arc targets were read directly from https://rpc.testnet.arc.io with eth_getTransactionByHash, eth_getTransactionReceipt, eth_getBlockByNumber, eth_getBalance, eth_getTransactionCount and eth_getCode.",
+      "The packet records the Arc chain id, the block number observed at capture, and the block timestamp for each on-chain target.",
+      "HTTPS targets record the final URL, HTTP status, content type, byte length, capture timestamp and SHA-256 of the bytes read (first 512 KiB)."
+    ],
+    "schema": "evidence-vault/v1",
+    "thesis": {
+      "category": "Protocol Security",
+      "claim": "The captured publishItem transaction paid an effective gas price of exactly 20,000,000,000 wei (20 Gwei), the documented Arc minimum. The receipt and the docs page are both in the packet, so the floor can be checked against a real inclusion rather than taken on faith.",
+      "confidenceBps": 9700,
+      "horizon": "2027-03-10T00:00:00.000Z",
+      "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice"
+    }
+  },
+  "trackRecord": {
+    "published": 10,
+    "unlocks": 3,
+    "earned6": "750000",
+    "latest": [
+      {
+        "itemId": 10,
+        "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+        "publishedAt": 1796927299
+      },
+      {
+        "itemId": 9,
+        "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+        "publishedAt": 1796927257
+      },
+      {
+        "itemId": 8,
+        "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+        "publishedAt": 1796927221
+      },
+      {
+        "itemId": 7,
+        "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+        "publishedAt": 1796927168
+      },
+      {
+        "itemId": 6,
+        "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+        "publishedAt": 1796866675
+      }
+    ],
+    "error": null
+  },
+  "verdict": "MATCH",
+  "error": null
+}

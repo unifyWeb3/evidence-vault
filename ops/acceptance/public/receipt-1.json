@@ -28,7 +28,7 @@
     "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ",
     "httpStatus": 200,
     "bytes": 2788,
-    "fetchedAt": "2026-12-10T06:59:06.866Z",
+    "fetchedAt": "2026-12-10T18:44:08.373Z",
     "registeredEpoch": 606,
     "endEpoch": 659,
     "error": null
@@ -43,7 +43,7 @@
     "algorithm": "keccak256",
     "hash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
     "matchesArc": true,
-    "checkedAt": "2026-12-10T06:59:06.866Z"
+    "checkedAt": "2026-12-10T18:44:08.373Z"
   },
   "packet": {
     "author": {
@@ -112,34 +112,34 @@
     }
   },
   "trackRecord": {
-    "published": 6,
+    "published": 10,
     "unlocks": 3,
     "earned6": "750000",
     "latest": [
       {
+        "itemId": 10,
+        "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+        "publishedAt": 1796927299
+      },
+      {
+        "itemId": 9,
+        "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+        "publishedAt": 1796927257
+      },
+      {
+        "itemId": 8,
+        "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+        "publishedAt": 1796927221
+      },
+      {
+        "itemId": 7,
+        "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+        "publishedAt": 1796927168
+      },
+      {
         "itemId": 6,
         "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
         "publishedAt": 1796866675
-      },
-      {
-        "itemId": 5,
-        "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
-        "publishedAt": 1796865774
-      },
-      {
-        "itemId": 4,
-        "title": "Arc emits two USDC transfer logs for one payment",
-        "publishedAt": 1796852855
-      },
-      {
-        "itemId": 3,
-        "title": "Walrus blob IDs encode a little-endian object ID",
-        "publishedAt": 1796850900
-      },
-      {
-        "itemId": 2,
-        "title": "TAMPER TEST — wrong evidenceHash for a real blob",
-        "publishedAt": 1796850570
       }
     ],
     "error": null

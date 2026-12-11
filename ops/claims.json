@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T07:17:12.403Z",
-  "phase": "2.1",
+  "generatedAt": "2026-12-10T18:45:26.064Z",
+  "phase": "3",
   "links": {
     "repository": "https://github.com/unifyWeb3/evidence-vault",
     "liveApp": "https://evidence-vault-one.vercel.app"
@@ -152,37 +152,137 @@
         "matchesArc": true
       },
       "verdict": "MATCH"
+    },
+    {
+      "itemId": 7,
+      "draftId": "0616bde4-c658-43f1-a797-40852e6a2349",
+      "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+      "evidenceHash": "0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e",
+      "thesisHash": "0x2fdeda942e407e468497f41cc5fdc9972310d6f302708677f31fc35999eb910c",
+      "unlockPrice6": "150000",
+      "unlockCount": 0,
+      "morseEntryId": "8",
+      "morseRevisionId": 0,
+      "walrusBlobId": "yPghqj3U6bvcXvoj4eV4Lq4CnmHnzNCAFJMxps0xUn4",
+      "suiDigest": "9bHPjyQ6u3dF4wtHo6KBXYKcEq6SDe19dnRBxfKZf4J4",
+      "blobObjectId": "0x5b8c8035597e7d1ebce090692eda7024fcc818e917b33b6e63d56d006817876d",
+      "walrusBytes": 4053,
+      "sourceCards": 3,
+      "arcTxHash": "0xceb93fd42457de87dd0201f97959065607ae3d0c260eb4697ed8237c852ed790",
+      "arcBlock": 76638787,
+      "readback": {
+        "available": true,
+        "bytes": 4053,
+        "hash": "0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "itemId": 8,
+      "draftId": "e51bfc60-4a85-48b7-8b14-697de91bbde6",
+      "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+      "evidenceHash": "0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a",
+      "thesisHash": "0x2ecf2afa811b71be37bbff9175cc17eaf5602c35e8d9267449b3ebe2a47ca880",
+      "unlockPrice6": "200000",
+      "unlockCount": 0,
+      "morseEntryId": "9",
+      "morseRevisionId": 0,
+      "walrusBlobId": "03_UUCYUzEpp9qng9IcZoSSO2Ue7pFJ6-4uxHjhbjX4",
+      "suiDigest": "Dd3vgRWEZXPfsfw72iYDto4Xyh2jQhgKxfj33FvbNpiS",
+      "blobObjectId": "0x69f824604cfd78cfd0991e34258a13fc5d66fe788affddad2acc7edadec2e541",
+      "walrusBytes": 12550,
+      "sourceCards": 1,
+      "arcTxHash": "0x1a3e499dfcb2d41fa6df4307bfb797a1d12649e48cb35f4fe60711451fc5129b",
+      "arcBlock": 76638892,
+      "readback": {
+        "available": true,
+        "bytes": 12550,
+        "hash": "0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "itemId": 9,
+      "draftId": "cb4b0737-e1a8-4546-8a25-6086420007d7",
+      "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+      "evidenceHash": "0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085",
+      "thesisHash": "0xab5da81679c27189a83b689a5daed6e430c586a7eead7711b012551ceddb1111",
+      "unlockPrice6": "250000",
+      "unlockCount": 0,
+      "morseEntryId": "10",
+      "morseRevisionId": 0,
+      "walrusBlobId": "KmnkAWVjrstEMp9fkfIwfy4mTbWaffcgjpzT1HFB0g0",
+      "suiDigest": "5pbRXuCqaWwJttznau5JrxrVDr661UoNgs8JHPRQky5i",
+      "blobObjectId": "0x6ebb2ba4a8f0bff3bfdcf2dfaa9288856c2fa2125abf7fcc8cde747bdbb2a5f3",
+      "walrusBytes": 6617,
+      "sourceCards": 3,
+      "arcTxHash": "0x6702f870e2901c04123f1c41d8e99b4f23c8cf55e2945d3396d785e4b513abe7",
+      "arcBlock": 76638964,
+      "readback": {
+        "available": true,
+        "bytes": 6617,
+        "hash": "0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "itemId": 10,
+      "draftId": "9e5d2130-37c0-441c-9c74-00f6ff71a239",
+      "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+      "evidenceHash": "0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769",
+      "thesisHash": "0xfd9e690f91fe10cc988a82271cddd81e1eae6e57e82ccee9415d399c44b0c361",
+      "unlockPrice6": "100000",
+      "unlockCount": 0,
+      "morseEntryId": "11",
+      "morseRevisionId": 0,
+      "walrusBlobId": "XyEBklpMfXitPBphMc7prQWbML154zhUH8X7w97i8yU",
+      "suiDigest": "4aT4J47h2GAcr4iRCkGPETFQ95KKc1BXbvLrxG7t9CVz",
+      "blobObjectId": "0x65f3554dd45b09df9ae727b6c2498b858acbce6cc1971b41d8eb8dafa1679dcf",
+      "walrusBytes": 7119,
+      "sourceCards": 3,
+      "arcTxHash": "0xce410584f0dffe1285e804156461061c5435deaa8b3c217c1dc50b1d12c5dfcc",
+      "arcBlock": 76639048,
+      "readback": {
+        "available": true,
+        "bytes": 7119,
+        "hash": "0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769",
+        "matchesArc": true
+      },
+      "verdict": "MATCH"
     }
   ],
   "creatorTrackRecord": {
-    "published": 6,
+    "published": 10,
     "unlocks": 3,
     "earned6": "750000",
     "latest": [
       {
+        "itemId": 10,
+        "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+        "publishedAt": 1796927299
+      },
+      {
+        "itemId": 9,
+        "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+        "publishedAt": 1796927257
+      },
+      {
+        "itemId": 8,
+        "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+        "publishedAt": 1796927221
+      },
+      {
+        "itemId": 7,
+        "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+        "publishedAt": 1796927168
+      },
+      {
         "itemId": 6,
         "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
         "publishedAt": 1796866675
-      },
-      {
-        "itemId": 5,
-        "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
-        "publishedAt": 1796865774
-      },
-      {
-        "itemId": 4,
-        "title": "Arc emits two USDC transfer logs for one payment",
-        "publishedAt": 1796852855
-      },
-      {
-        "itemId": 3,
-        "title": "Walrus blob IDs encode a little-endian object ID",
-        "publishedAt": 1796850900
-      },
-      {
-        "itemId": 2,
-        "title": "TAMPER TEST — wrong evidenceHash for a real blob",
-        "publishedAt": 1796850570
       }
     ],
     "error": null
@@ -203,15 +303,25 @@
     "onchainIsUnlocked": true
   },
   "browserVerification": {
-    "itemId": 5,
+    "itemId": 9,
     "verdict": "MATCH",
     "steps": 6,
     "ledgerRows": 4,
-    "sourceCards": 2,
+    "sourceCards": 3,
     "sameOriginApiRequests": 0,
     "arcRpcRequests": 2,
     "walrusRequests": 1,
-    "rawJsonToggles": 2,
+    "rawJsonToggles": 3,
+    "tamperLab": {
+      "itemId": 9,
+      "beforeVerdict": "VERIFIED MATCH",
+      "tamperedVerdict": "HASH_MISMATCH",
+      "resetVerdict": "VERIFIED MATCH",
+      "sameOriginApiRequestsDuringTamper": 0,
+      "arcRpcRequests": 0,
+      "walrusRequests": 0,
+      "passed": true
+    },
     "results": [
       {
         "itemId": 5,
@@ -234,6 +344,46 @@
         "walrusRequests": 1
       },
       {
+        "itemId": 7,
+        "verdict": "MATCH",
+        "steps": 6,
+        "ledgerRows": 4,
+        "sourceCards": 3,
+        "sameOriginApiRequests": 0,
+        "arcRpcRequests": 2,
+        "walrusRequests": 1
+      },
+      {
+        "itemId": 8,
+        "verdict": "MATCH",
+        "steps": 6,
+        "ledgerRows": 4,
+        "sourceCards": 1,
+        "sameOriginApiRequests": 0,
+        "arcRpcRequests": 2,
+        "walrusRequests": 1
+      },
+      {
+        "itemId": 9,
+        "verdict": "MATCH",
+        "steps": 6,
+        "ledgerRows": 4,
+        "sourceCards": 3,
+        "sameOriginApiRequests": 0,
+        "arcRpcRequests": 2,
+        "walrusRequests": 1
+      },
+      {
+        "itemId": 10,
+        "verdict": "MATCH",
+        "steps": 6,
+        "ledgerRows": 4,
+        "sourceCards": 3,
+        "sameOriginApiRequests": 0,
+        "arcRpcRequests": 2,
+        "walrusRequests": 1
+      },
+      {
         "itemId": 2,
         "verdict": "HASH_MISMATCH",
         "steps": 5,
@@ -249,9 +399,9 @@
       "rawTabVisible": true
     },
     "screenshots": [
-      "ui/receipt5-verified.png",
-      "ui/receipt5-verifier-panel.png",
-      "ui/receipt5-sources.png"
+      "ui/receipt9-verified.png",
+      "ui/receipt9-tamper-mismatch.png",
+      "ui/home-phase3.png"
     ]
   },
   "cliVerification": {
@@ -281,6 +431,30 @@
         "verdict": "MATCH",
         "exitCode": 0,
         "output": "Evidence Vault — independent verification\nitem:    6\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment\nprice6:  150000\nblob:    os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE\nevidenceHash (Arc): 0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b\n\nwalrus HTTP 200, 10942 bytes\nkeccak256 (local):   0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b\n\nMATCH"
+      },
+      {
+        "itemId": "7",
+        "verdict": "MATCH",
+        "exitCode": 0,
+        "output": "Evidence Vault — independent verification\nitem:    7\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract\nprice6:  150000\nblob:    yPghqj3U6bvcXvoj4eV4Lq4CnmHnzNCAFJMxps0xUn4\nevidenceHash (Arc): 0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e\n\nwalrus HTTP 200, 4053 bytes\nkeccak256 (local):   0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e\n\nMATCH"
+      },
+      {
+        "itemId": "8",
+        "verdict": "MATCH",
+        "exitCode": 0,
+        "output": "Evidence Vault — independent verification\nitem:    8\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%\nprice6:  200000\nblob:    03_UUCYUzEpp9qng9IcZoSSO2Ue7pFJ6-4uxHjhbjX4\nevidenceHash (Arc): 0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a\n\nwalrus HTTP 200, 12550 bytes\nkeccak256 (local):   0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a\n\nMATCH"
+      },
+      {
+        "itemId": "9",
+        "verdict": "MATCH",
+        "exitCode": 0,
+        "output": "Evidence Vault — independent verification\nitem:    9\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Arc USDC Dual-Emitter Accounting Anomaly\nprice6:  250000\nblob:    KmnkAWVjrstEMp9fkfIwfy4mTbWaffcgjpzT1HFB0g0\nevidenceHash (Arc): 0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085\n\nwalrus HTTP 200, 6617 bytes\nkeccak256 (local):   0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085\n\nMATCH"
+      },
+      {
+        "itemId": "10",
+        "verdict": "MATCH",
+        "exitCode": 0,
+        "output": "Evidence Vault — independent verification\nitem:    10\narc:     https://rpc.testnet.arc.io\nvault:   0xb3C39e0507c1F73dFC96fc3711724a246d82403B\nwalrus:  https://aggregator.walrus-testnet.walrus.space\nkeys:    none (read-only public endpoints)\n\nchain:   5042002\ncreator: 0x4B30b6d321eB6F4446E51D6cb025c30741c9f33D\ntitle:   Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice\nprice6:  100000\nblob:    XyEBklpMfXitPBphMc7prQWbML154zhUH8X7w97i8yU\nevidenceHash (Arc): 0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769\n\nwalrus HTTP 200, 7119 bytes\nkeccak256 (local):   0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769\n\nMATCH"
       },
       {
         "itemId": "2",
@@ -323,15 +497,15 @@
       },
       {
         "id": 2,
-        "name": "Real end-to-end item published through the deployed Live Collector UI",
+        "name": "Four research items published through the deployed Live Collector",
         "passed": true,
         "evidence": [
-          "02-item-6-ui-publish.json",
+          "02-item-10-collector-publish.json",
           "ui/publish-live-filled.png",
           "ui/publish-live-success.png",
           "ui/receipt-new-verified.png"
         ],
-        "detail": "item 6 published through the Live Collector form: draft fe5fa8c8-96d3-443f-b576-e953c581d6b7, Walrus blob os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE, Morse entry 7, Arc tx 0x8820eca4d23d5139fb49644c3900b5b25b132e207e51fac71dc41da3721be400 at block 76518040, 2 captured sources, receipt MATCH"
+        "detail": "items 7, 8, 9, 10 published through the Live Collector: item 10 draft 9e5d2130-37c0-441c-9c74-00f6ff71a239, Walrus blob XyEBklpMfXitPBphMc7prQWbML154zhUH8X7w97i8yU, Morse entry 11, Arc tx 0xce410584f0dffe1285e804156461061c5435deaa8b3c217c1dc50b1d12c5dfcc at block 76639048, 3 captured sources, receipt MATCH"
       },
       {
         "id": 3,
@@ -343,9 +517,13 @@
           "receipt-3.json",
           "receipt-4.json",
           "receipt-5.json",
-          "receipt-6.json"
+          "receipt-6.json",
+          "receipt-7.json",
+          "receipt-8.json",
+          "receipt-9.json",
+          "receipt-10.json"
         ],
-        "detail": "item 1: 2788 bytes, HTTP 200, keccak 0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1; item 3: 1506 bytes, HTTP 200, keccak 0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c; item 4: 2858 bytes, HTTP 200, keccak 0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1; item 5: 5228 bytes, HTTP 200, keccak 0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee; item 6: 10942 bytes, HTTP 200, keccak 0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b"
+        "detail": "item 1: 2788 bytes, HTTP 200, keccak 0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1; item 3: 1506 bytes, HTTP 200, keccak 0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c; item 4: 2858 bytes, HTTP 200, keccak 0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1; item 5: 5228 bytes, HTTP 200, keccak 0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee; item 6: 10942 bytes, HTTP 200, keccak 0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b; item 7: 4053 bytes, HTTP 200, keccak 0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e; item 8: 12550 bytes, HTTP 200, keccak 0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a; item 9: 6617 bytes, HTTP 200, keccak 0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085; item 10: 7119 bytes, HTTP 200, keccak 0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769"
       },
       {
         "id": 4,
@@ -357,9 +535,13 @@
           "receipt-3.json",
           "receipt-4.json",
           "receipt-5.json",
-          "receipt-6.json"
+          "receipt-6.json",
+          "receipt-7.json",
+          "receipt-8.json",
+          "receipt-9.json",
+          "receipt-10.json"
         ],
-        "detail": "item 1: entry 3, revision 0, blob zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ, Sui AY7xKDoeJ9PKS42dZGVrwVrzoUEUKZaiDK8L8NZZLJom; item 3: entry 4, revision 0, blob NKsgbS09bBPZZVbNdevW1_KAe5xTBzGAK_AmvGTB4B4, Sui Dty1BnAY7JgRfmyWd9ocCt6DEu12j2xFy7MwvMdDKKqg; item 4: entry 5, revision 0, blob mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA, Sui 6hJ8LL87CC1m8Qjhbsa838HHc1pSaCEVURPnQczdc9JG; item 5: entry 6, revision 0, blob -X2Btm4Tg1IKJYnoBD69voAtQi3urw1vyLVtoA_fRDg, Sui 7Tdz9FwnafCNWqFg6h9FsGe2EDpaW39v6yyDLp1BC9RJ; item 6: entry 7, revision 0, blob os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE, Sui 9iVQoL14Yf8r3Jg8EpnV2AJze5khwkAY4p2ekP1x7yYL"
+        "detail": "item 1: entry 3, revision 0, blob zGXNcgf-1tpDq7czfMqV_ArL_FxhmAG948ku8vPGIVQ, Sui AY7xKDoeJ9PKS42dZGVrwVrzoUEUKZaiDK8L8NZZLJom; item 3: entry 4, revision 0, blob NKsgbS09bBPZZVbNdevW1_KAe5xTBzGAK_AmvGTB4B4, Sui Dty1BnAY7JgRfmyWd9ocCt6DEu12j2xFy7MwvMdDKKqg; item 4: entry 5, revision 0, blob mtOInnuXlg1rT9gUkPRuOJAZPNEnU4ydJq9bdf4pNGA, Sui 6hJ8LL87CC1m8Qjhbsa838HHc1pSaCEVURPnQczdc9JG; item 5: entry 6, revision 0, blob -X2Btm4Tg1IKJYnoBD69voAtQi3urw1vyLVtoA_fRDg, Sui 7Tdz9FwnafCNWqFg6h9FsGe2EDpaW39v6yyDLp1BC9RJ; item 6: entry 7, revision 0, blob os24pffRwEYbB4n2CenXg1Br3VqDt3Ta_BmxibRYRPE, Sui 9iVQoL14Yf8r3Jg8EpnV2AJze5khwkAY4p2ekP1x7yYL; item 7: entry 8, revision 0, blob yPghqj3U6bvcXvoj4eV4Lq4CnmHnzNCAFJMxps0xUn4, Sui 9bHPjyQ6u3dF4wtHo6KBXYKcEq6SDe19dnRBxfKZf4J4; item 8: entry 9, revision 0, blob 03_UUCYUzEpp9qng9IcZoSSO2Ue7pFJ6-4uxHjhbjX4, Sui Dd3vgRWEZXPfsfw72iYDto4Xyh2jQhgKxfj33FvbNpiS; item 9: entry 10, revision 0, blob KmnkAWVjrstEMp9fkfIwfy4mTbWaffcgjpzT1HFB0g0, Sui 5pbRXuCqaWwJttznau5JrxrVDr661UoNgs8JHPRQky5i; item 10: entry 11, revision 0, blob XyEBklpMfXitPBphMc7prQWbML154zhUH8X7w97i8yU, Sui 4aT4J47h2GAcr4iRCkGPETFQ95KKc1BXbvLrxG7t9CVz"
       },
       {
         "id": 5,
@@ -371,9 +553,13 @@
           "receipt-3.json",
           "receipt-4.json",
           "receipt-5.json",
-          "receipt-6.json"
+          "receipt-6.json",
+          "receipt-7.json",
+          "receipt-8.json",
+          "receipt-9.json",
+          "receipt-10.json"
         ],
-        "detail": "item 1: MATCH, 3 source cards, 6 creator publications; item 3: MATCH, 1 source cards, 6 creator publications; item 4: MATCH, 3 source cards, 6 creator publications; item 5: MATCH, 2 source cards, 6 creator publications; item 6: MATCH, 2 source cards, 6 creator publications"
+        "detail": "item 1: MATCH, 3 source cards, 10 creator publications; item 3: MATCH, 1 source cards, 10 creator publications; item 4: MATCH, 3 source cards, 10 creator publications; item 5: MATCH, 2 source cards, 10 creator publications; item 6: MATCH, 2 source cards, 10 creator publications; item 7: MATCH, 3 source cards, 10 creator publications; item 8: MATCH, 1 source cards, 10 creator publications; item 9: MATCH, 3 source cards, 10 creator publications; item 10: MATCH, 3 source cards, 10 creator publications"
       },
       {
         "id": 6,
@@ -392,7 +578,7 @@
         "evidence": [
           "07-stranger.json"
         ],
-        "detail": "fresh wallet 0x7b98ba5A5987B409ea950a521F718dD1532fF9E4 received 403 NOT_UNLOCKED"
+        "detail": "fresh wallet 0xf7C79AD40b932B0c88275aD231C98bEe7Bdb8fD9 received 403 NOT_UNLOCKED"
       },
       {
         "id": 8,
@@ -411,7 +597,7 @@
         "evidence": [
           "09-morse-failure.json"
         ],
-        "detail": "itemCount 6 → 6; status upload_failed; arc step idle; no Arc tx, no item id, no Morse blob"
+        "detail": "itemCount 10 → 10; status upload_failed; arc step idle; no Arc tx, no item id, no Morse blob"
       },
       {
         "id": 10,
@@ -420,7 +606,7 @@
         "evidence": [
           "10-restart.json"
         ],
-        "detail": "after restart: item 1 MATCH, item 3 MATCH, item 4 MATCH, tamper item 2 HASH_MISMATCH"
+        "detail": "after restart: items 1, 3, 4, 7, 8, 9, 10 MATCH/MATCH/MATCH/MATCH/MATCH/MATCH/MATCH, tamper item 2 HASH_MISMATCH"
       }
     ]
   }

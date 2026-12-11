@@ -24,14 +24,17 @@ export function JudgeGate({ onAuthorized }: { onAuthorized: (address: string) =>
   }
 
   return (
-    <div className="access-card">
+    <div className="access-card access-card-featured">
+      <div className="access-card-top">
+        <span className="access-index">02</span>
+      </div>
       <h2>Judge Demo Mode</h2>
       <p>
         One click, no wallet and no testnet USDC. The full pipeline runs on the custodial publisher
         key: live collector → Morse → Walrus → Arc commitment. Anything you publish here becomes a
         real vault item, verifiable by anyone.
       </p>
-      <button type="button" className="btn" onClick={() => void start()} disabled={busy}>
+      <button type="button" className="btn btn-primary" onClick={() => void start()} disabled={busy}>
         {busy ? "Starting…" : "Start Judge Demo Mode"}
       </button>
       {error ? <p className="error-text">{error}</p> : null}

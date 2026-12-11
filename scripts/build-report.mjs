@@ -19,7 +19,7 @@ const publicDir = path.join(root, "ops", "acceptance", "public");
 
 const REPOSITORY_URL = process.env.EV_REPOSITORY_URL ?? "https://github.com/unifyWeb3/evidence-vault";
 const LIVE_URL = process.env.EV_BASE_URL ?? "https://evidence-vault-one.vercel.app";
-const PUBLIC_ITEMS = [1, 3, 4, 5, 6];
+const PUBLIC_ITEMS = [1, 3, 4, 5, 6, 7, 8, 9, 10];
 
 function readJson(file, base = publicDir) {
   return JSON.parse(readFileSync(path.join(base, file), "utf8"));
@@ -27,7 +27,7 @@ function readJson(file, base = publicDir) {
 
 const deployment = readJson("5042002.json", path.join(root, "contracts", "deployments"));
 const contract = readJson("01-contract.json");
-const itemPublish = readJson("02-item-6-ui-publish.json");
+const itemPublish = readJson("02-item-10-collector-publish.json");
 const preimages = readJson("03-preimages.json");
 const linkage = readJson("04-linkage.json");
 const receiptsCheck = readJson("05-receipts.json");
@@ -84,20 +84,24 @@ const checks = [
   },
   {
     id: 2,
-    name: "Real end-to-end item published through the deployed Live Collector UI",
+    name: "Four research items published through the deployed Live Collector",
     passed:
       itemPublish.passed === true &&
-      itemPublish.itemId === 6 &&
+      itemPublish.itemId === 10 &&
       itemPublish.verdict === "MATCH" &&
       Boolean(itemPublish.arcTxHash && itemPublish.walrusBlobId && itemPublish.morseEntryId) &&
+      itemPublish.publishedItems?.length === 4 &&
+      itemPublish.publishedItems.every(
+        (item) => item.verdict === "MATCH" && Boolean(item.arcTxHash && item.walrusBlobId && item.morseEntryId),
+      ) &&
       items.every((item) => item.verdict === "MATCH"),
     evidence: [
-      "02-item-6-ui-publish.json",
+      "02-item-10-collector-publish.json",
       "ui/publish-live-filled.png",
       "ui/publish-live-success.png",
       "ui/receipt-new-verified.png",
     ],
-    detail: `item 6 published through the Live Collector form: draft ${itemPublish.draftId}, Walrus blob ${itemPublish.walrusBlobId}, Morse entry ${itemPublish.morseEntryId}, Arc tx ${itemPublish.arcTxHash} at block ${itemPublish.arcBlock}, ${itemPublish.sourceCards} captured sources, receipt ${itemPublish.verdict}`,
+    detail: `items ${itemPublish.publishedItems?.map((item) => item.itemId).join(", ")} published through the Live Collector: item ${itemPublish.itemId} draft ${itemPublish.draftId}, Walrus blob ${itemPublish.walrusBlobId}, Morse entry ${itemPublish.morseEntryId}, Arc tx ${itemPublish.arcTxHash} at block ${itemPublish.arcBlock}, ${itemPublish.sourceCards} captured sources, receipt ${itemPublish.verdict}`,
   },
   {
     id: 3,
@@ -106,7 +110,7 @@ const checks = [
       preimages.passed === true &&
       preimages.items.length === PUBLIC_ITEMS.length &&
       preimages.items.every((entry) => entry.passed === true),
-    evidence: ["03-preimages.json", "receipt-1.json", "receipt-3.json", "receipt-4.json", "receipt-5.json", "receipt-6.json"],
+    evidence: ["03-preimages.json", ...PUBLIC_ITEMS.map((id) => `receipt-${id}.json`)],
     detail: preimages.items
       .map(
         (entry) =>
@@ -121,7 +125,7 @@ const checks = [
       linkage.passed === true &&
       linkage.items.length === PUBLIC_ITEMS.length &&
       linkage.items.every((entry) => entry.passed === true),
-    evidence: ["04-linkage.json", "receipt-1.json", "receipt-3.json", "receipt-4.json", "receipt-5.json", "receipt-6.json"],
+    evidence: ["04-linkage.json", ...PUBLIC_ITEMS.map((id) => `receipt-${id}.json`)],
     detail: linkage.items
       .map(
         (entry) =>
@@ -192,9 +196,13 @@ const checks = [
       restart.item1?.verdict === "MATCH" &&
       restart.item3?.verdict === "MATCH" &&
       restart.item4?.verdict === "MATCH" &&
+      restart.item7?.verdict === "MATCH" &&
+      restart.item8?.verdict === "MATCH" &&
+      restart.item9?.verdict === "MATCH" &&
+      restart.item10?.verdict === "MATCH" &&
       restart.tamper?.verdict === "HASH_MISMATCH",
     evidence: ["10-restart.json"],
-    detail: `after restart: item 1 ${restart.item1?.verdict}, item 3 ${restart.item3?.verdict}, item 4 ${restart.item4?.verdict}, tamper item 2 ${restart.tamper?.verdict}`,
+    detail: `after restart: items 1, 3, 4, 7, 8, 9, 10 ${[restart.item1, restart.item3, restart.item4, restart.item7, restart.item8, restart.item9, restart.item10].map((entry) => entry?.verdict).join("/")}, tamper item 2 ${restart.tamper?.verdict}`,
   },
 ];
 
@@ -202,7 +210,7 @@ const allPassed = checks.every((check) => check.passed);
 
 const cliOk =
   cliCheck.passed === true &&
-  ["1", "4", "5", "6"].every((id) => {
+  ["1", "4", "5", "6", "7", "8", "9", "10"].every((id) => {
     const run = cliCheck.runs.find((entry) => entry.itemId === id);
     return run?.verdict === "MATCH" && run?.exitCode === 0;
   }) &&
@@ -225,7 +233,8 @@ const uiOk =
     );
   }) &&
   uiVerification.collector?.collectorVisible === true &&
-  uiVerification.collector?.rawTabVisible === true;
+  uiVerification.collector?.rawTabVisible === true &&
+  uiVerification.tamperLab?.passed === true;
 const uiItem = (id) => uiResults.find((entry) => entry.itemId === id) ?? null;
 
 const demoFile = path.join(root, "ops", "demo", "demo.json");
@@ -233,7 +242,7 @@ const demo = existsSync(demoFile) ? readJson("demo.json", path.join(root, "ops",
 
 const claims = {
   generatedAt: new Date().toISOString(),
-  phase: "2.1",
+  phase: "3",
   links: {
     repository: REPOSITORY_URL,
     liveApp: LIVE_URL,
@@ -274,15 +283,16 @@ const claims = {
     onchainIsUnlocked: unlock.isUnlocked,
   },
   browserVerification: {
-    itemId: 5,
-    verdict: uiItem(5)?.badge ?? null,
-    steps: uiItem(5)?.steps ?? null,
-    ledgerRows: uiItem(5)?.ledgerRows ?? null,
-    sourceCards: uiItem(5)?.sourceCards ?? null,
-    sameOriginApiRequests: uiItem(5)?.sameOriginApiRequestsDuringVerification ?? null,
-    arcRpcRequests: uiItem(5)?.arcRpcRequests ?? null,
-    walrusRequests: uiItem(5)?.walrusRequests ?? null,
-    rawJsonToggles: uiItem(5)?.rawToggle ?? null,
+    itemId: 9,
+    verdict: uiItem(9)?.badge ?? null,
+    steps: uiItem(9)?.steps ?? null,
+    ledgerRows: uiItem(9)?.ledgerRows ?? null,
+    sourceCards: uiItem(9)?.sourceCards ?? null,
+    sameOriginApiRequests: uiItem(9)?.sameOriginApiRequestsDuringVerification ?? null,
+    arcRpcRequests: uiItem(9)?.arcRpcRequests ?? null,
+    walrusRequests: uiItem(9)?.walrusRequests ?? null,
+    rawJsonToggles: uiItem(9)?.rawToggle ?? null,
+    tamperLab: uiVerification.tamperLab ?? null,
     results: uiResults.map((entry) => ({
       itemId: entry.itemId,
       verdict: entry.badge,
@@ -295,9 +305,9 @@ const claims = {
     })),
     collector: uiVerification.collector ?? null,
     screenshots: [
-      "ui/receipt5-verified.png",
-      "ui/receipt5-verifier-panel.png",
-      "ui/receipt5-sources.png",
+      "ui/receipt9-verified.png",
+      "ui/receipt9-tamper-mismatch.png",
+      "ui/home-phase3.png",
     ],
   },
   cliVerification: {
@@ -420,6 +430,10 @@ lines.push("node scripts/verify-item.mjs 1");
 lines.push("node scripts/verify-item.mjs 4");
 lines.push("node scripts/verify-item.mjs 5");
 lines.push("node scripts/verify-item.mjs 6");
+lines.push("node scripts/verify-item.mjs 7");
+lines.push("node scripts/verify-item.mjs 8");
+lines.push("node scripts/verify-item.mjs 9");
+lines.push("node scripts/verify-item.mjs 10");
 lines.push("node scripts/verify-item.mjs 2       # exits 1 with HASH_MISMATCH by design");
 lines.push("node scripts/verify-item.mjs 999999  # exits 1 with ITEM_NOT_FOUND");
 lines.push("node apps/web/scripts/acceptance-stranger.mjs 1");
@@ -485,7 +499,7 @@ submission.push(`| Contract verified | ${claims.contract.isVerified ? "yes" : "n
 submission.push(`| Repository URL | ${REPOSITORY_URL} |`);
 submission.push(`| Live app URL | ${LIVE_URL} |`);
 submission.push(
-  `| Live-ingested item | item ${itemPublish.itemId} — ${itemPublish.title} (Arc tx \`${itemPublish.arcTxHash}\`, Morse entry ${itemPublish.morseEntryId}) |`,
+  `| Live-ingested items | items ${itemPublish.publishedItems?.map((item) => item.itemId).join(", ")} via the Live Collector; representative item ${itemPublish.itemId} — ${itemPublish.title} (Arc tx \`${itemPublish.arcTxHash}\`, Morse entry ${itemPublish.morseEntryId}) |`,
 );
 if (demo) {
   const codec = String(demo.codec ?? "").toUpperCase() === "H264" ? "H.264" : String(demo.codec ?? "").toUpperCase();
@@ -520,22 +534,24 @@ submission.push("");
 submission.push("## What the demo shows");
 submission.push("");
 submission.push(
-  "1. The live vault at the public URL: every item stores its evidence bytes on Walrus and commits `keccak256` on Arc.",
+  "1. The Phase 3 landing page: contract-backed counters, the live vault table with category, source count, byte size, creator score, and a live `VERIFIED MATCH` badge.",
 );
 submission.push(
-  "2. A receipt with the four-row cryptographic ledger, structured source cards (claim, URL, timestamp, raw JSON toggle), and the creator track record.",
+  "2. A receipt with the evidence source cards above the four-row cryptographic ledger, structured capture values, and the creator track record read from Arc state.",
 );
 submission.push(
   "3. **Re-verify Live** running in the browser: `eth_chainId`, `getItem`, the Walrus blob, a local `keccak256` recompute, and a `MATCH` verdict with no backend call.",
 );
 submission.push(
-  "4. The **Collect Live Evidence** tab: an Arc tx hash, an Arc address, or an HTTPS source become a structured evidence packet with exact capture timestamps.",
+  "4. The **Tamper Lab**: one byte of the fetched blob is edited in place, the browser recomputes `keccak256`, and the verdict flips to `HASH_MISMATCH`; reset restores `VERIFIED MATCH`.",
 );
 submission.push(
-  `5. The item published through that collector (item ${itemPublish.itemId}), its receipt, and its two captured sources.`,
+  "5. **Judge Demo Mode** on `/publish`: one click starts a custodial session, and the Live Collector turns an Arc transaction, an Arc address, or an HTTPS source into a structured packet. The demo shows items 7–10 already published through this path.",
 );
-submission.push("6. The tamper fixture returning `HASH_MISMATCH`.");
-submission.push("7. The independent CLI verifier output for a matching item and for the tampered item.");
+submission.push(
+  `6. Item ${itemPublish.itemId}, its ${itemPublish.sourceCards} captured sources, and the tamper fixture returning \`HASH_MISMATCH\`.`,
+);
+submission.push("7. The independent CLI verifier output for matching items and for the tampered item.");
 submission.push("");
 submission.push("## Zero-trust verification");
 submission.push("");
@@ -549,7 +565,7 @@ for (const run of cliCheck.runs) {
   submission.push(`| \`node scripts/verify-item.mjs ${run.itemId}\` | ${run.verdict} | ${run.exitCode} |`);
 }
 submission.push("");
-submission.push("## Phase 2.1 architecture");
+submission.push("## Phase 3 architecture");
 submission.push("");
 submission.push(
   "- **Persistent state.** SQLite lives on the function's local disk and is snapshotted to a private Vercel Blob after every mutation; each cold start hydrates the newest snapshot. This survives restarts and redeploys; it is still single-writer.",
@@ -558,7 +574,13 @@ submission.push(
   "- **Live collector.** `/publish` keeps the raw JSON mode and adds a *Collect Live Evidence* tab. The server fetches the target (Arc receipt, logs, balance, block number, or URL content), formats a canonical evidence packet with `capturedAt` timestamps and source URLs, and feeds the existing `serializeEvidence()` → Morse (`--epochs 53`) → Walrus readback → Arc `publishItem` pipeline.",
 );
 submission.push(
-  "- **Browser verifier.** The receipt page's *Re-verify Live* button calls `https://rpc.testnet.arc.io` and `https://aggregator.walrus-testnet.walrus.space/v1/blobs/<blobId>` directly from the browser and recomputes `keccak256` locally.",
+  "- **Wallet publish.** The server prepares and pins the evidence, returns the exact `publishItem` arguments, and the publisher's EVM wallet signs the transaction on Arc 5042002. `POST /api/publish { draftId, txHash }` confirms the receipt, checks the signer and hashes, and links the item.",
+);
+submission.push(
+  "- **Judge Demo Mode.** `POST /api/auth/judge` is gated on `JUDGE_DEMO_MODE=1` and creates a custodial session on the publisher key, so a reviewer can run the full collector → Morse/Walrus → Arc pipeline without a wallet or testnet USDC.",
+);
+submission.push(
+  "- **Browser verifier and Tamper Lab.** The receipt page's *Re-verify Live* button calls `https://rpc.testnet.arc.io` and `https://aggregator.walrus-testnet.walrus.space/v1/blobs/<blobId>` directly from the browser and recomputes `keccak256` locally. The Tamper Lab edits the fetched blob in place and recomputes again, with no backend call.",
 );
 submission.push(
   "- **CLI verifier.** `scripts/verify-item.mjs <itemId>` does the same reads with no API keys and no app server, printing `MATCH`, `HASH_MISMATCH`, or `ITEM_NOT_FOUND` and exiting non-zero on any failure.",
@@ -572,6 +594,10 @@ submission.push("node scripts/verify-item.mjs 1");
 submission.push("node scripts/verify-item.mjs 4");
 submission.push("node scripts/verify-item.mjs 5");
 submission.push("node scripts/verify-item.mjs 6");
+submission.push("node scripts/verify-item.mjs 7");
+submission.push("node scripts/verify-item.mjs 8");
+submission.push("node scripts/verify-item.mjs 9");
+submission.push("node scripts/verify-item.mjs 10");
 submission.push("node scripts/verify-item.mjs 2       # exits 1 with HASH_MISMATCH by design");
 submission.push("node scripts/verify-item.mjs 999999  # exits 1 with ITEM_NOT_FOUND");
 submission.push("node apps/web/scripts/acceptance-stranger.mjs 1");

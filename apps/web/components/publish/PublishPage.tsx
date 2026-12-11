@@ -43,20 +43,26 @@ export function PublishPage() {
 
   return (
     <>
-      <div className="page-head">
+      <div className="page-head publish-head">
         <div className="receipt-header">
           <div>
-            <h1>Publish</h1>
-            <p>
-              Compose a research item. The evidence preimage is public and immutable once stored; the
-              thesis body is gated behind an on-chain USDC unlock.
+            <span className="item-id">Publisher desk</span>
+            <h1 className="page-display">Publish with proof</h1>
+            <p className="page-standfirst">
+              Compose a research item. The evidence preimage is public and immutable once stored;
+              the thesis body is gated behind an on-chain USDC unlock.
             </p>
           </div>
           <span className="asof">Arc Testnet · 5042002</span>
         </div>
       </div>
 
-      {!checked ? null : session ? (
+      {!checked ? (
+        <div className="receipt-loading">
+          <span className="live-dot" aria-hidden="true" />
+          Checking publisher access…
+        </div>
+      ) : session ? (
         <>
           <div className={`mode-banner${judgeMode ? " is-judge" : ""}`}>
             <p>
@@ -67,12 +73,12 @@ export function PublishPage() {
                 </>
               ) : judgeMode ? (
                 <>
-                  <strong>Judge Demo Mode</strong> — custodial publisher key. Items published in this
+                  <strong>Judge Demo Mode</strong>. Custodial publisher key. Items published in this
                   session are real Arc commitments, not simulations.
                 </>
               ) : (
                 <>
-                  Publisher session <span className="mono">{session.address}</span> — the custodial
+                  Publisher session <span className="mono">{session.address}</span>. The custodial
                   publisher key signs the Arc commitment.
                 </>
               )}
@@ -100,11 +106,39 @@ export function PublishPage() {
               onAuthorized={(address) => setSession({ kind: "publisher", address })}
             />
           </div>
-          <p className="hint">
-            Every path ends in the same place: the same canonical preimage, the same Walrus blob, and
-            the same <span className="mono">keccak256</span> commitment on Arc. Only the signer
+
+          <p className="access-footnote">
+            Every path ends in the same place: the same canonical preimage, the same Walrus blob,
+            and the same <span className="mono">keccak256</span> commitment on Arc. Only the signer
             changes.
           </p>
+
+          <section className="publish-notes" aria-label="What publication commits">
+            <div>
+              <span className="note-index">01</span>
+              <h2>Public, forever</h2>
+              <p>
+                The evidence packet, including sources, timestamps, findings, and methodology, is
+                readable by anyone. It is the part a reader can verify without paying.
+              </p>
+            </div>
+            <div>
+              <span className="note-index">02</span>
+              <h2>Gated by USDC</h2>
+              <p>
+                The thesis body is encrypted at rest and released only after the contract records a
+                USDC unlock in the buyer&apos;s name.
+              </p>
+            </div>
+            <div>
+              <span className="note-index">03</span>
+              <h2>Committed, not hosted</h2>
+              <p>
+                The hash is immutable on Arc and the bytes are content-addressed on Walrus. This
+                application is a reader, not the source of truth.
+              </p>
+            </div>
+          </section>
         </>
       )}
     </>

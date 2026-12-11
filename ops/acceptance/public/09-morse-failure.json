@@ -1,20 +1,20 @@
 {
   "check": "9 - simulated Morse failure produces no Arc transaction",
   "passed": true,
-  "at": "2026-12-10T06:41:23.431Z",
+  "at": "2026-12-10T18:43:31.254Z",
   "base": "https://evidence-vault-one.vercel.app",
-  "draftId": "8f6c3153-5b3b-4f5d-ad5c-6e0519292032",
-  "itemCountBefore": 6,
-  "itemCountAfter": 6,
+  "draftId": "1b89ee25-e5d7-4216-928b-29b3ae06273e",
+  "itemCountBefore": 10,
+  "itemCountAfter": 10,
   "job": {
     "status": "upload_failed",
     "jobStatus": "upload_failed",
-    "step": "morse",
+    "step": "prepare",
     "serialize": {
       "id": "serialize",
       "state": "done",
-      "bytes": 741,
-      "keccak": "0xaf57260b6e23fa9ab25b10eb3597a194f94d3b0847bc764f364c27e95af35a88",
+      "bytes": 762,
+      "keccak": "0x611279bb4ff3b13577ff03df0dc37a3d0172951cc447506a4af419e3d1520e0a",
       "serializationVersion": "canon-json-1"
     },
     "morse": {
@@ -43,6 +43,6 @@
     "arcTxHash": null,
     "itemId": null,
     "morseBlobId": null,
-    "evidenceHash": "0xaf57260b6e23fa9ab25b10eb3597a194f94d3b0847bc764f364c27e95af35a88"
+    "evidenceHash": "0x611279bb4ff3b13577ff03df0dc37a3d0172951cc447506a4af419e3d1520e0a"
   }
 }

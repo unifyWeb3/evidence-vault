@@ -4,7 +4,7 @@ import { ARC_CHAIN_ID, ARC_VAULT_ADDRESS, MORSE_PUBLICATION_ID } from "@/lib/con
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Architecture — Evidence Vault",
+  title: "Architecture | Evidence Vault",
   description:
     "How Evidence Vault pins evidence on Walrus through Morse, commits keccak256 on Arc, and what that proof does and does not guarantee.",
 };
@@ -57,7 +57,7 @@ const NOT_GUARANTEES = [
   },
   {
     claim: "That the evidence will still be retrievable.",
-    why: "Walrus testnet blobs are registered for 53 epochs. After that the aggregator may not serve them.",
+    why: "Walrus testnet blobs are registered for up to 53 epochs, and the receipt shows the remaining runway. After the end epoch the aggregator may not serve them, and renewal is manual.",
   },
   {
     claim: "That the thesis is good.",
@@ -76,12 +76,12 @@ const NOT_GUARANTEES = [
 export default function DocsPage() {
   return (
     <>
-      <div className="page-head">
+      <div className="page-head docs-head">
         <div className="receipt-header">
           <div>
             <span className="item-id">Documentation</span>
-            <h1 className="receipt-title">How Evidence Vault proves what it claims</h1>
-            <p style={{ margin: 0, color: "var(--muted)", maxWidth: "70ch" }}>
+            <h1 className="page-display">How Evidence Vault proves what it claims</h1>
+            <p className="page-standfirst">
               The exact Arc, Morse, and Walrus architecture, the bytes that move between them, and an
               explicit list of what the cryptography guarantees and what it does not.
             </p>
@@ -90,8 +90,33 @@ export default function DocsPage() {
         </div>
       </div>
 
+      <div className="docs-summary">
+        <div>
+          <span className="micro">The short version</span>
+          <p>
+            Evidence bytes are pinned on Walrus and their <span className="mono">keccak256</span> is
+            committed on Arc. Anyone can recompute the hash without this application.
+          </p>
+        </div>
+        <div>
+          <span className="micro">What you can check</span>
+          <p>
+            The bytes, the hash, the capture time inside the preimage, the publisher, and the USDC
+            unlock. All of it is public chain or blob data.
+          </p>
+        </div>
+        <div>
+          <span className="micro">What it cannot prove</span>
+          <p>
+            That the evidence is true, that the author is who they claim, or that testnet storage
+            lasts forever. Those limits are listed below in full.
+          </p>
+        </div>
+      </div>
+
       <div className="docs-layout">
         <nav className="docs-nav" aria-label="Documentation sections">
+          <span className="micro docs-nav-label">On this page</span>
           {NAV.map((entry) => (
             <a key={entry.href} href={entry.href}>
               {entry.label}
@@ -99,7 +124,7 @@ export default function DocsPage() {
           ))}
         </nav>
 
-        <div>
+        <div className="docs-content">
           <section className="docs-section" id="architecture">
             <h2>Architecture</h2>
             <p>
@@ -144,7 +169,9 @@ export default function DocsPage() {
                   <td>Blob storage</td>
                   <td>
                     The evidence preimage, byte for byte, at a content-addressed blob ID, registered
-                    for 53 epochs.
+                    for up to 53 Walrus epochs. Each receipt reads the Walrus system object and
+                    shows the current epoch against the blob's end epoch, so the remaining runway
+                    is explicit rather than implied.
                   </td>
                 </tr>
                 <tr>
@@ -252,11 +279,14 @@ export default function DocsPage() {
                 </tr>
               </tbody>
             </table>
-            <p>
-              The browser check makes <strong>zero</strong> same-origin requests to this application.
-              It talks to the Arc RPC and the Walrus aggregator directly, so a compromised or
-              unavailable backend cannot change the verdict.
-            </p>
+            <div className="docs-callout">
+              <span className="micro">Zero same-origin requests</span>
+              <p>
+                The browser check makes <strong>zero</strong> same-origin requests to this
+                application. It talks to the Arc RPC and the Walrus aggregator directly, so a
+                compromised or unavailable backend cannot change the verdict.
+              </p>
+            </div>
           </section>
 
           <section className="docs-section" id="trust">

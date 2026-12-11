@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 const VAULT_ADDRESS = process.env.NEXT_PUBLIC_ARC_VAULT_ADDRESS ?? "0xb3C39e0507c1F73dFC96fc3711724a246d82403B";
 
@@ -24,6 +25,9 @@ export function Masthead() {
         if (!cancelled && data?.authenticated) {
           setAddress(data.address as string);
           setKind((data.kind as string) ?? null);
+        } else if (!cancelled) {
+          setAddress(null);
+          setKind(null);
         }
       })
       .catch(() => undefined);
@@ -32,27 +36,22 @@ export function Masthead() {
     };
   }, [pathname]);
 
+  const onVault = pathname === "/" || pathname.startsWith("/receipts");
+
   return (
     <header className="masthead">
       <div className="masthead-inner">
-        <Link className="brand" href="/">
-          Evidence Vault <span>· Arc</span>
+        <Link className="brand" href="/" aria-label="Evidence Vault home">
+          <BrandMark className="brand-mark" />
+          <span className="brand-name">Evidence Vault</span>
         </Link>
-        <nav className="masthead-meta">
-          <span className="micro">Arc Testnet · 5042002</span>
-          <Link
-            className="masthead-link"
-            href="/publish"
-            aria-current={pathname === "/publish" ? "page" : undefined}
-          >
-            Publish
-          </Link>
-          <Link
-            className="masthead-link"
-            href="/"
-            aria-current={pathname === "/" ? "page" : undefined}
-          >
+
+        <nav className="masthead-nav" aria-label="Primary">
+          <Link className="masthead-link" href="/" aria-current={onVault ? "page" : undefined}>
             Vault
+          </Link>
+          <Link className="masthead-link" href="/#how-it-works">
+            How it works
           </Link>
           <Link
             className="masthead-link"
@@ -62,20 +61,31 @@ export function Masthead() {
             Docs
           </Link>
           <a
-            className="masthead-link"
+            className="masthead-link masthead-contract"
             href={`https://explorer.testnet.arc.io/address/${VAULT_ADDRESS}`}
             target="_blank"
             rel="noreferrer noopener"
+            title={VAULT_ADDRESS}
           >
-            Vault {shortAddress(VAULT_ADDRESS)}
+            Contract {shortAddress(VAULT_ADDRESS)}
           </a>
+        </nav>
+
+        <div className="masthead-actions">
+          <span className="network-pill">
+            <span className="network-dot" aria-hidden="true" />
+            Arc Testnet · 5042002
+          </span>
           {address ? (
-            <span className="masthead-link" title={address}>
-              {kind === "publisher" ? "Publisher " : kind === "demo-buyer" ? "Demo " : ""}
+            <span className="session-chip" title={address}>
+              {kind === "publisher" ? "Publisher" : kind === "demo-buyer" ? "Demo" : "Wallet"}{" "}
               {shortAddress(address)}
             </span>
           ) : null}
-        </nav>
+          <Link className="btn btn-primary btn-sm masthead-cta" href="/publish">
+            Publish
+          </Link>
+        </div>
       </div>
     </header>
   );

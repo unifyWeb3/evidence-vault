@@ -238,7 +238,13 @@ export function LiveVerifierPanel({
           </p>
         </div>
         <span className={`live-badge live-badge-${(verdict ?? "running").toLowerCase()}`}>
-          {running ? "RUNNING" : verdict ?? "IDLE"}
+          {running
+            ? "Running"
+            : verdict === "MATCH"
+              ? "Match"
+              : verdict
+                ? verdict.replace(/_/g, " ").toLowerCase()
+                : "Idle"}
         </span>
       </header>
 

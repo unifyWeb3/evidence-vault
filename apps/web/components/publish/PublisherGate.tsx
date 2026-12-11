@@ -32,6 +32,9 @@ export function PublisherGate({ onAuthorized }: { onAuthorized: (address: string
 
   return (
     <form className="access-card" onSubmit={submit}>
+      <div className="access-card-top">
+        <span className="access-index">03</span>
+      </div>
       <h2>Publisher access</h2>
       <p>
         The studio signs Arc transactions with the server-held publisher key. Authorize with the

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { buildFeed, type CreatorTrack } from "@/lib/feed";
 import { StatusMark } from "@/components/ui/StatusMark";
+import { HashSeal } from "@/components/ui/HashSeal";
 
 export const dynamic = "force-dynamic";
 
@@ -33,24 +34,36 @@ function creatorTrack(
   return creators.get(address.toLowerCase()) ?? null;
 }
 
-const PIPELINE = [
+const PROOF_PATH = [
   {
     index: "01",
-    name: "Capture Live Evidence",
-    copy: "Point the collector at an Arc transaction, an Arc address, or an HTTPS source. The server reads it live and records the receipt, the block, and the exact capture timestamp.",
-    tech: "Arc RPC · HTTPS fetch",
+    name: "Capture",
+    copy: "Read an Arc transaction, an Arc address, or an HTTPS source at a recorded moment.",
+    tech: "Arc RPC · HTTPS",
   },
   {
     index: "02",
-    name: "Pin Immutable Preimage via Morse/Walrus",
-    copy: "The evidence packet is serialized once into canonical bytes, uploaded through Morse to Walrus, and read back. Nothing reaches the chain unless the fetched bytes are identical.",
-    tech: "canon-json-1 · Morse · Walrus",
+    name: "Canonicalize",
+    copy: "Serialize the evidence packet once into deterministic UTF-8 bytes. That is the preimage.",
+    tech: "canon-json-1",
   },
   {
     index: "03",
-    name: "Commit Hash & Unlock with USDC on Arc",
-    copy: "keccak256 of those bytes is committed on Arc with the item ID, title, and unlock price. Buyers pay USDC on Arc and the thesis hash is verified before release.",
-    tech: "keccak256 · EvidenceVault · USDC",
+    name: "Pin",
+    copy: "Upload through Morse to Walrus, then fetch the blob back and compare it byte for byte.",
+    tech: "Morse → Walrus",
+  },
+  {
+    index: "04",
+    name: "Commit",
+    copy: "Write keccak256 of those exact bytes to the immutable vault contract on Arc.",
+    tech: "keccak256 · Arc",
+  },
+  {
+    index: "05",
+    name: "Verify",
+    copy: "Anyone recomputes the hash from the Walrus bytes, in a browser or from the CLI.",
+    tech: "Browser · CLI",
   },
 ];
 
@@ -94,74 +107,139 @@ const COMPARISON: Array<{
 
 export default async function VaultPage() {
   const feed = await buildFeed();
-  const listings = feed.items.slice(0, 4);
+  const listings = feed.items.slice(0, 5);
+  const latest = feed.items[0] ?? null;
   const stats = feed.stats;
+  const blockLabel = feed.asOfBlock ? feed.asOfBlock.toLocaleString("en-US") : "n/a";
 
   return (
     <>
       <section className="hero">
-        <div className="hero-eyebrow">
-          <span className="micro">Arc Testnet · 5042002 · Walrus testnet</span>
-        </div>
-        <h1 className="hero-title">
-          Pay for alpha only when the evidence is <em className="nowrap">proven on-chain.</em>
-        </h1>
-        <p className="hero-sub">
-          Evidence Vault pins the exact evidence bytes on Walrus through Morse, commits their{" "}
-          <span className="mono">keccak256</span> hash on Arc, and lets any reader recompute the
-          commitment in their own browser — no account, no API key, no trust in this application.
-        </p>
-        <div className="hero-actions">
-          <a className="btn btn-primary" href="#vault">
-            Explore Vaults
-          </a>
-          <Link className="btn" href="/publish">
-            Publish Research
-          </Link>
+        <div className="hero-copy">
+          <div className="hero-eyebrow">
+            <span className="live-dot" aria-hidden="true" />
+            <span className="micro">Proof-carried research · live on Arc</span>
+          </div>
+
+          <h1 className="hero-title">
+            Research with a <em>receipt</em>
+          </h1>
+
+          <p className="hero-sub">
+            Evidence Vault captures the source, pins the exact bytes on Walrus through Morse, and
+            commits their <span className="mono">keccak256</span> on Arc. Buyers unlock the thesis
+            only after the evidence can be checked, in their own browser, without trusting this
+            application.
+          </p>
+
+          <div className="hero-actions">
+            <a className="btn btn-primary btn-lg" href="#vault">
+              Explore the vault
+            </a>
+            <Link className="btn btn-lg" href="/publish">
+              Publish research
+            </Link>
+          </div>
+
+          <p className="hero-trust">
+            <span>No account</span>
+            <span>No API key</span>
+            <span>No trust in this app</span>
+          </p>
         </div>
 
-        <div className="hero-stats">
-          <div className="hero-stat">
-            <span className="hero-stat-value">{stats.verifiedVaults.toLocaleString("en-US")}</span>
-            <span className="hero-stat-label">Verified Vaults</span>
-            <span className="hero-stat-note">
-              {stats.vaultItems > 0 ? `${stats.vaultItems} on-chain items · ` : ""}
-              preimage still matches the Arc commitment
-            </span>
+        <aside className="specimen" aria-label="Latest commitment">
+          <div className="specimen-head">
+            <span className="micro">Latest commitment</span>
+            {latest ? <StatusMark state={latest.verdict} label={latest.verdict === "MATCH" ? "Verified" : undefined} /> : null}
           </div>
-          <div className="hero-stat">
-            <span className="hero-stat-value">{stats.bytesPinned.toLocaleString("en-US")}</span>
-            <span className="hero-stat-label">Bytes Pinned on Walrus</span>
-            <span className="hero-stat-note">
-              fetched from the aggregator and hashed locally
-            </span>
-          </div>
-          <div className="hero-stat">
-            <span className="hero-stat-value">{formatUsdc(stats.usdcUnlocked6)}</span>
-            <span className="hero-stat-label">USDC Unlocked on Arc</span>
-            <span className="hero-stat-note">
-              {stats.unlocks} unlock{stats.unlocks === 1 ? "" : "s"} recorded by the vault contract
-            </span>
-          </div>
+
+          {latest ? (
+            <>
+              <div className="specimen-body">
+                <HashSeal hash={latest.evidenceHash} invert className="specimen-seal" />
+                <div className="specimen-copy">
+                  <span className="specimen-id">
+                    Item #{latest.itemId} · {latest.category}
+                  </span>
+                  <h2>{latest.title}</h2>
+                  <p>{relativeTime(latest.publishedAt)} · {latest.sourceCount} source{latest.sourceCount === 1 ? "" : "s"} captured</p>
+                </div>
+              </div>
+
+              <dl className="specimen-facts">
+                <div>
+                  <dt>Arc block</dt>
+                  <dd>{blockLabel}</dd>
+                </div>
+                <div>
+                  <dt>Walrus bytes</dt>
+                  <dd>{latest.bytes !== null ? latest.bytes.toLocaleString("en-US") : "n/a"}</dd>
+                </div>
+                <div>
+                  <dt>Commitment</dt>
+                  <dd className="mono">{latest.evidenceHash.slice(0, 10)}…{latest.evidenceHash.slice(-6)}</dd>
+                </div>
+                <div>
+                  <dt>Unlock</dt>
+                  <dd>{formatUsdc(latest.unlockPrice6)} USDC</dd>
+                </div>
+              </dl>
+
+              <Link className="specimen-link" href={`/receipts/${latest.itemId}`}>
+                Open the receipt <span aria-hidden="true">→</span>
+              </Link>
+            </>
+          ) : (
+            <div className="specimen-empty">
+              <HashSeal invert className="specimen-seal" />
+              <h2>Nothing committed yet</h2>
+              <p>The first receipt appears after the evidence is on Walrus and the hash is on Arc.</p>
+              <Link className="btn btn-invert" href="/publish">
+                Publish the first item
+              </Link>
+            </div>
+          )}
+        </aside>
+      </section>
+
+      <section className="stats-band" aria-label="Live vault totals">
+        <div className="stat">
+          <span className="stat-value">{stats.verifiedVaults.toLocaleString("en-US")}</span>
+          <span className="stat-label">Verified vaults</span>
+          <span className="stat-note">{stats.vaultItems} on-chain items, rehashed now</span>
+        </div>
+        <div className="stat">
+          <span className="stat-value">{stats.bytesPinned.toLocaleString("en-US")}</span>
+          <span className="stat-label">Bytes pinned on Walrus</span>
+          <span className="stat-note">fetched from the aggregator, never cached</span>
+        </div>
+        <div className="stat">
+          <span className="stat-value">{formatUsdc(stats.usdcUnlocked6)}</span>
+          <span className="stat-label">USDC unlocked on Arc</span>
+          <span className="stat-note">
+            {stats.unlocks} unlock{stats.unlocks === 1 ? "" : "s"} recorded by contract
+          </span>
+        </div>
+        <div className="stat">
+          <span className="stat-value">{blockLabel}</span>
+          <span className="stat-label">Arc block observed</span>
+          <span className="stat-note">{feed.arcReachable ? "Arc RPC reachable" : "Arc RPC unavailable"}</span>
         </div>
       </section>
 
       <section className="section-block" id="vault">
         <div className="section-head-row">
           <div>
-            <p className="section-kicker">Live intelligence vault</p>
-            <h2 className="section-title">Published research, each one verifiable</h2>
+            <p className="section-kicker">The live vault</p>
+            <h2 className="section-title">Every item carries its evidence</h2>
             <p className="section-lede">
-              Every listing below is an item committed on Arc. The proof badge is not a server
-              opinion: it is the result of recomputing <span className="mono">keccak256</span> over the
-              bytes Walrus serves right now.
+              Each row below is an on-chain commitment. The proof badge is not a server opinion: it is
+              the result of fetching the Walrus bytes and recomputing{" "}
+              <span className="mono">keccak256</span> against Arc.
             </p>
           </div>
-          <span className="asof">
-            {feed.asOfBlock
-              ? `as of block ${feed.asOfBlock.toLocaleString("en-US")}`
-              : "block unavailable"}
-          </span>
+          <span className="asof">{feed.asOfBlock ? `as of block ${blockLabel}` : "block unavailable"}</span>
         </div>
 
         {listings.length === 0 ? (
@@ -176,107 +254,156 @@ export default async function VaultPage() {
             </Link>
           </div>
         ) : (
-          <table className="vault-table">
-            <thead>
-              <tr>
-                <th>Desk</th>
-                <th>Title</th>
-                <th>Evidence</th>
-                <th>Creator</th>
-                <th>Price</th>
-                <th>Proof</th>
-              </tr>
-            </thead>
-            <tbody>
-              {listings.map((item) => {
-                const track = creatorTrack(feed.creators, item.creator);
-                return (
-                  <tr key={item.itemId}>
-                    <td data-label="Desk">
-                      <span className="category-badge">{item.category}</span>
-                    </td>
-                    <td data-label="Title">
-                      <Link className="vault-title" href={`/receipts/${item.itemId}`}>
-                        {item.title}
-                      </Link>
-                      <span className="vault-meta">
-                        item #{item.itemId} · {relativeTime(item.publishedAt)}
-                      </span>
-                    </td>
-                    <td data-label="Evidence">
-                      <span className="num" style={{ fontSize: 13 }}>
-                        {item.sourceCount} source{item.sourceCount === 1 ? "" : "s"}
-                      </span>
-                      <span className="vault-meta">
-                        {item.bytes !== null
-                          ? `${item.bytes.toLocaleString("en-US")} bytes on Walrus`
-                          : "size unavailable"}
-                      </span>
-                    </td>
-                    <td data-label="Creator">
-                      <div className="score-cell">
-                        <span className="score-value">
-                          {shortAddress(item.creator)}
-                        </span>
-                        <span className="score-note">
+          <div className="table-wrap">
+            <table className="vault-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Research</th>
+                  <th>Desk</th>
+                  <th>Evidence</th>
+                  <th>Unlock</th>
+                  <th>Proof</th>
+                  <th aria-label="Open" />
+                </tr>
+              </thead>
+              <tbody>
+                {listings.map((item) => {
+                  const track = creatorTrack(feed.creators, item.creator);
+                  return (
+                    <tr key={item.itemId}>
+                      <td data-label="Item">
+                        <div className="vault-id">
+                          <HashSeal hash={item.evidenceHash} cells={5} className="vault-seal" />
+                          <span className="vault-id-text">#{item.itemId}</span>
+                          <span className="vault-meta">{relativeTime(item.publishedAt)}</span>
+                        </div>
+                      </td>
+                      <td data-label="Research">
+                        <Link className="vault-title" href={`/receipts/${item.itemId}`}>
+                          {item.title}
+                        </Link>
+                        <span className="vault-meta">
+                          {shortAddress(item.creator)} ·{" "}
                           {track && track.score !== null
-                            ? `verified score ${track.score}%`
+                            ? `${track.score}% verified`
                             : "no verified score"}
                         </span>
-                        <span className="score-note">
-                          {track ? `${track.published} published · ${track.unlocks} unlocks` : ""}
+                      </td>
+                      <td data-label="Desk">
+                        <span className="category-badge">{item.category}</span>
+                      </td>
+                      <td data-label="Evidence">
+                        <span className="vault-evidence">
+                          {item.sourceCount} source{item.sourceCount === 1 ? "" : "s"}
                         </span>
-                      </div>
-                    </td>
-                    <td data-label="Price">
-                      <span className="vault-price">{formatUsdc(item.unlockPrice6)}</span>
-                      <span className="vault-meta">USDC</span>
-                    </td>
-                    <td data-label="Proof">
-                      <StatusMark
-                        state={item.verdict}
-                        label={item.verdict === "MATCH" ? "VERIFIED MATCH" : undefined}
-                      />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                        <span className="vault-meta">
+                          {item.bytes !== null
+                            ? `${item.bytes.toLocaleString("en-US")} bytes`
+                            : "size unavailable"}
+                        </span>
+                      </td>
+                      <td data-label="Unlock">
+                        <span className="vault-price">{formatUsdc(item.unlockPrice6)}</span>
+                        <span className="vault-meta">USDC</span>
+                      </td>
+                      <td data-label="Proof">
+                        <StatusMark
+                          state={item.verdict}
+                          label={item.verdict === "MATCH" ? "Verified match" : undefined}
+                        />
+                      </td>
+                      <td className="cell-open">
+                        <Link
+                          className="row-arrow"
+                          href={`/receipts/${item.itemId}`}
+                          aria-label={`Open item ${item.itemId}`}
+                        >
+                          →
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 
       <section className="section-block" id="how-it-works">
         <div className="section-head-row">
           <div>
-            <p className="section-kicker">How it works</p>
-            <h2 className="section-title">Three steps between a claim and a receipt</h2>
+            <p className="section-kicker">The proof path</p>
+            <h2 className="section-title">From source to receipt, in five moves</h2>
             <p className="section-lede">
-              The publisher does the work once. The reader does the verification forever.
+              The publisher does the work once. The reader can verify it forever.
             </p>
           </div>
         </div>
 
-        <div className="pipeline-grid">
-          {PIPELINE.map((step) => (
-            <article className="pipeline-card" key={step.index}>
-              <span className="pipeline-index">{step.index}</span>
-              <h3 className="pipeline-name">{step.name}</h3>
-              <p className="pipeline-copy">{step.copy}</p>
-              <span className="pipeline-tech">{step.tech}</span>
-            </article>
+        <ol className="proof-rail">
+          {PROOF_PATH.map((step) => (
+            <li className="proof-node" key={step.index}>
+              <span className="proof-node-index">{step.index}</span>
+              <h3>{step.name}</h3>
+              <p>{step.copy}</p>
+              <span className="proof-node-tech">{step.tech}</span>
+            </li>
           ))}
+        </ol>
+
+        <div className="verify-strip">
+          <div className="verify-copy">
+            <p className="section-kicker">Independent by construction</p>
+            <h3>Verify the page without us.</h3>
+            <p>
+              The browser check talks directly to the Arc RPC and the Walrus aggregator. The CLI does
+              the same with no API keys, no account, and no Evidence Vault server in the loop.
+            </p>
+            <Link className="text-link" href="/docs#verify-path">
+              Read the verification path <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="terminal">
+            <div className="terminal-head">
+              <span className="terminal-dots" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span>scripts/verify-item.mjs</span>
+            </div>
+            <pre className="terminal-body">
+              <span className="t-prompt">$</span> node scripts/verify-item.mjs {latest?.itemId ?? "…"}
+              {"\n"}
+              <span className="t-muted">chain</span>      Arc Testnet · 5042002
+              {"\n"}
+              <span className="t-muted">item</span>       #{latest?.itemId ?? "n/a"} · {latest ? shortAddress(latest.creator) : "n/a"}
+              {"\n"}
+              <span className="t-muted">blob</span>       {latest ? `${latest.walrusBlobId.slice(0, 14)}…${latest.walrusBlobId.slice(-6)}` : "n/a"}
+              {"\n"}
+              <span className="t-muted">preimage</span>   {latest?.bytes !== null && latest?.bytes !== undefined ? `${latest.bytes.toLocaleString("en-US")} bytes` : "n/a"}
+              {"\n"}
+              <span className="t-muted">keccak</span>     {latest ? `${latest.evidenceHash.slice(0, 18)}…${latest.evidenceHash.slice(-4)}` : "n/a"}
+              {"\n"}
+              <span className="t-muted">arc</span>        {latest ? `${latest.evidenceHash.slice(0, 18)}…${latest.evidenceHash.slice(-4)}` : "n/a"}
+              {"\n"}
+              <span className="t-ok">verdict</span>    {latest?.verdict === "MATCH" ? "MATCH" : latest?.verdict ?? "n/a"}
+            </pre>
+          </div>
         </div>
       </section>
 
       <section className="section-block" id="comparison">
         <div className="section-head-row">
           <div>
-            <p className="section-kicker">Comparison</p>
+            <p className="section-kicker">The difference</p>
             <h2 className="section-title">What a screenshot cannot do</h2>
             <p className="section-lede">
-              The difference is not a better UI. It is whether a reader can check the claim without
-              asking anyone.
+              The difference is not a better interface. It is whether a reader can check the claim
+              without asking anyone.
             </p>
           </div>
         </div>
@@ -286,8 +413,8 @@ export default async function VaultPage() {
             <thead>
               <tr>
                 <th />
-                <th>Social Screenshots</th>
-                <th>On-Chain Hash Only</th>
+                <th>Social screenshot</th>
+                <th>Hash-only commit</th>
                 <th className="is-winner">Evidence Vault</th>
               </tr>
             </thead>
@@ -295,23 +422,51 @@ export default async function VaultPage() {
               {COMPARISON.map((row) => (
                 <tr key={row.label}>
                   <th scope="row">{row.label}</th>
-                  <td>
-                    <span className="compare-mark">— </span>
-                    {row.social}
-                  </td>
-                  <td>
-                    <span className="compare-mark">— </span>
-                    {row.hashOnly}
-                  </td>
-                  <td className="is-winner">
-                    <span className="compare-mark">✓ </span>
-                    {row.vault}
-                  </td>
+                  <td>{row.social}</td>
+                  <td>{row.hashOnly}</td>
+                  <td className="is-winner">{row.vault}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="trust-band">
+        <div className="trust-band-copy">
+          <p className="micro">The trust boundary</p>
+          <h2>The application can disappear. The proof cannot</h2>
+          <p>
+            Evidence Vault is a reader and a publisher, not an authority. The commitment lives on
+            Arc, the bytes live on Walrus, and the check runs wherever you are.
+          </p>
+          <Link className="btn btn-invert" href="/docs">
+            Read the architecture
+          </Link>
+        </div>
+        <ol className="trust-facts">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>Public preimage</h3>
+              <p>The evidence packet is readable by anyone. Only the thesis is gated.</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>Immutable commitment</h3>
+              <p>No admin call can change a stored evidence hash or Walrus blob ID.</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>Two verifiers</h3>
+              <p>The browser and the CLI implement the same check independently.</p>
+            </div>
+          </li>
+        </ol>
       </section>
     </>
   );

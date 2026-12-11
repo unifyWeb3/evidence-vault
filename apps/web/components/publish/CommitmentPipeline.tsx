@@ -11,7 +11,7 @@ function StepState({ state }: { state: PipelineStep["state"] }) {
 }
 
 function short(value: unknown, head = 10, tail = 6): string {
-  if (typeof value !== "string" || value.length === 0) return "—";
+  if (typeof value !== "string" || value.length === 0) return "n/a";
   if (value.length <= head + tail + 1) return value;
   return `${value.slice(0, head)}…${value.slice(-tail)}`;
 }
@@ -36,7 +36,7 @@ export function CommitmentPipeline({ snapshot }: { snapshot: PipelineSnapshot | 
           <li>
             <span>bytes</span>
             <span className="val">
-              {typeof serialize?.bytes === "number" ? serialize.bytes.toLocaleString("en-US") : "—"}
+              {typeof serialize?.bytes === "number" ? serialize.bytes.toLocaleString("en-US") : "n/a"}
             </span>
           </li>
           <li>
@@ -54,7 +54,7 @@ export function CommitmentPipeline({ snapshot }: { snapshot: PipelineSnapshot | 
         <ul className="pipeline-sub">
           <li>
             <span>upload</span>
-            <span className="val">{morse?.blobId ? `entry ${morse.entryId}` : "—"}</span>
+            <span className="val">{morse?.blobId ? `entry ${morse.entryId}` : "n/a"}</span>
           </li>
           <li>
             <span>blob</span>
@@ -67,12 +67,12 @@ export function CommitmentPipeline({ snapshot }: { snapshot: PipelineSnapshot | 
           <li>
             <span>readback</span>
             <span className="val">
-              {readback?.httpStatus ? `HTTP ${readback.httpStatus}` : "—"}
+              {readback?.httpStatus ? `HTTP ${readback.httpStatus}` : "n/a"}
             </span>
           </li>
           <li>
             <span>bytes match</span>
-            <span className="val">{readback?.matches === true ? "yes" : readback?.matches === false ? "no" : "—"}</span>
+            <span className="val">{readback?.matches === true ? "yes" : readback?.matches === false ? "no" : "n/a"}</span>
           </li>
         </ul>
       </div>
@@ -85,18 +85,18 @@ export function CommitmentPipeline({ snapshot }: { snapshot: PipelineSnapshot | 
         <ul className="pipeline-sub">
           <li>
             <span>broadcast</span>
-            <span className="val">{arc?.txHash ? short(arc.txHash, 10, 6) : "—"}</span>
+            <span className="val">{arc?.txHash ? short(arc.txHash, 10, 6) : "n/a"}</span>
           </li>
           <li>
             <span>item</span>
             <span className="val">
-              {typeof arc?.itemId === "number" ? `#${arc.itemId}` : "—"}
+              {typeof arc?.itemId === "number" ? `#${arc.itemId}` : "n/a"}
             </span>
           </li>
           <li>
             <span>block</span>
             <span className="val">
-              {typeof arc?.blockNumber === "number" ? arc.blockNumber.toLocaleString("en-US") : "—"}
+              {typeof arc?.blockNumber === "number" ? arc.blockNumber.toLocaleString("en-US") : "n/a"}
             </span>
           </li>
         </ul>

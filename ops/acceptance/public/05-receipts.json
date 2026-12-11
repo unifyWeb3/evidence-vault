@@ -1,6 +1,6 @@
 {
   "check": "5 - live GET /api/receipts/[id] returns MATCH",
-  "at": "2026-12-10T06:59:08.313Z",
+  "at": "2026-12-10T18:44:16.555Z",
   "base": "https://evidence-vault-one.vercel.app",
   "items": [
     {
@@ -10,34 +10,34 @@
       "evidenceHash": "0x2e82d27f466b4d9d0fb438e45390aa96211cc5345c5590efea604a101f400cb1",
       "sourceCards": 3,
       "trackRecord": {
-        "published": 6,
+        "published": 10,
         "unlocks": 3,
         "earned6": "750000",
         "latest": [
           {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
+          },
+          {
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
+          },
+          {
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
+          },
+          {
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
+          },
+          {
             "itemId": 6,
             "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
             "publishedAt": 1796866675
-          },
-          {
-            "itemId": 5,
-            "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
-            "publishedAt": 1796865774
-          },
-          {
-            "itemId": 4,
-            "title": "Arc emits two USDC transfer logs for one payment",
-            "publishedAt": 1796852855
-          },
-          {
-            "itemId": 3,
-            "title": "Walrus blob IDs encode a little-endian object ID",
-            "publishedAt": 1796850900
-          },
-          {
-            "itemId": 2,
-            "title": "TAMPER TEST — wrong evidenceHash for a real blob",
-            "publishedAt": 1796850570
           }
         ],
         "error": null
@@ -50,34 +50,34 @@
       "evidenceHash": "0x7a4e43c50e62594b737caf02d3513909e2f77be9cdb9d6882c714e13ed848c9c",
       "sourceCards": 1,
       "trackRecord": {
-        "published": 6,
+        "published": 10,
         "unlocks": 3,
         "earned6": "750000",
         "latest": [
           {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
+          },
+          {
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
+          },
+          {
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
+          },
+          {
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
+          },
+          {
             "itemId": 6,
             "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
             "publishedAt": 1796866675
-          },
-          {
-            "itemId": 5,
-            "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
-            "publishedAt": 1796865774
-          },
-          {
-            "itemId": 4,
-            "title": "Arc emits two USDC transfer logs for one payment",
-            "publishedAt": 1796852855
-          },
-          {
-            "itemId": 3,
-            "title": "Walrus blob IDs encode a little-endian object ID",
-            "publishedAt": 1796850900
-          },
-          {
-            "itemId": 2,
-            "title": "TAMPER TEST — wrong evidenceHash for a real blob",
-            "publishedAt": 1796850570
           }
         ],
         "error": null
@@ -90,34 +90,34 @@
       "evidenceHash": "0x88cba1dec09cf71ebd0cb440efa1504945b5190a68c5766b92568aa9f11934e1",
       "sourceCards": 3,
       "trackRecord": {
-        "published": 6,
+        "published": 10,
         "unlocks": 3,
         "earned6": "750000",
         "latest": [
           {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
+          },
+          {
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
+          },
+          {
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
+          },
+          {
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
+          },
+          {
             "itemId": 6,
             "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
             "publishedAt": 1796866675
-          },
-          {
-            "itemId": 5,
-            "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
-            "publishedAt": 1796865774
-          },
-          {
-            "itemId": 4,
-            "title": "Arc emits two USDC transfer logs for one payment",
-            "publishedAt": 1796852855
-          },
-          {
-            "itemId": 3,
-            "title": "Walrus blob IDs encode a little-endian object ID",
-            "publishedAt": 1796850900
-          },
-          {
-            "itemId": 2,
-            "title": "TAMPER TEST — wrong evidenceHash for a real blob",
-            "publishedAt": 1796850570
           }
         ],
         "error": null
@@ -130,34 +130,34 @@
       "evidenceHash": "0x9096f764cf846fc142f8c71ad5eadaa038522fd2b779c28aebeef2ef02d59cee",
       "sourceCards": 2,
       "trackRecord": {
-        "published": 6,
+        "published": 10,
         "unlocks": 3,
         "earned6": "750000",
         "latest": [
           {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
+          },
+          {
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
+          },
+          {
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
+          },
+          {
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
+          },
+          {
             "itemId": 6,
             "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
             "publishedAt": 1796866675
-          },
-          {
-            "itemId": 5,
-            "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
-            "publishedAt": 1796865774
-          },
-          {
-            "itemId": 4,
-            "title": "Arc emits two USDC transfer logs for one payment",
-            "publishedAt": 1796852855
-          },
-          {
-            "itemId": 3,
-            "title": "Walrus blob IDs encode a little-endian object ID",
-            "publishedAt": 1796850900
-          },
-          {
-            "itemId": 2,
-            "title": "TAMPER TEST — wrong evidenceHash for a real blob",
-            "publishedAt": 1796850570
           }
         ],
         "error": null
@@ -170,34 +170,194 @@
       "evidenceHash": "0x5673c43603c44028518fbc62a6aec548cc06f9fd7e48705ad5162369c7cc810b",
       "sourceCards": 2,
       "trackRecord": {
-        "published": 6,
+        "published": 10,
         "unlocks": 3,
         "earned6": "750000",
         "latest": [
           {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
+          },
+          {
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
+          },
+          {
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
+          },
+          {
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
+          },
+          {
             "itemId": 6,
             "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
             "publishedAt": 1796866675
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "itemId": 7,
+      "httpStatus": 200,
+      "verdict": "MATCH",
+      "evidenceHash": "0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e",
+      "sourceCards": 3,
+      "trackRecord": {
+        "published": 10,
+        "unlocks": 3,
+        "earned6": "750000",
+        "latest": [
+          {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
           },
           {
-            "itemId": 5,
-            "title": "Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei",
-            "publishedAt": 1796865774
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
           },
           {
-            "itemId": 4,
-            "title": "Arc emits two USDC transfer logs for one payment",
-            "publishedAt": 1796852855
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
           },
           {
-            "itemId": 3,
-            "title": "Walrus blob IDs encode a little-endian object ID",
-            "publishedAt": 1796850900
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
           },
           {
-            "itemId": 2,
-            "title": "TAMPER TEST — wrong evidenceHash for a real blob",
-            "publishedAt": 1796850570
+            "itemId": 6,
+            "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+            "publishedAt": 1796866675
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "itemId": 8,
+      "httpStatus": 200,
+      "verdict": "MATCH",
+      "evidenceHash": "0x7a9be35431bdf9abdf7a6615723b67e5b9f9d52308d4210c7081debf6a88a18a",
+      "sourceCards": 1,
+      "trackRecord": {
+        "published": 10,
+        "unlocks": 3,
+        "earned6": "750000",
+        "latest": [
+          {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
+          },
+          {
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
+          },
+          {
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
+          },
+          {
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
+          },
+          {
+            "itemId": 6,
+            "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+            "publishedAt": 1796866675
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "itemId": 9,
+      "httpStatus": 200,
+      "verdict": "MATCH",
+      "evidenceHash": "0xca849fb9303f6fbf66266e745d6b005615e2fdac50c3a3c7dcc876629b8c5085",
+      "sourceCards": 3,
+      "trackRecord": {
+        "published": 10,
+        "unlocks": 3,
+        "earned6": "750000",
+        "latest": [
+          {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
+          },
+          {
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
+          },
+          {
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
+          },
+          {
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
+          },
+          {
+            "itemId": 6,
+            "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+            "publishedAt": 1796866675
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "itemId": 10,
+      "httpStatus": 200,
+      "verdict": "MATCH",
+      "evidenceHash": "0x6abd805de2ff42c785dd39c937572347503493a1528b1af15aec225d6586c769",
+      "sourceCards": 3,
+      "trackRecord": {
+        "published": 10,
+        "unlocks": 3,
+        "earned6": "750000",
+        "latest": [
+          {
+            "itemId": 10,
+            "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",
+            "publishedAt": 1796927299
+          },
+          {
+            "itemId": 9,
+            "title": "Arc USDC Dual-Emitter Accounting Anomaly",
+            "publishedAt": 1796927257
+          },
+          {
+            "itemId": 8,
+            "title": "Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5%",
+            "publishedAt": 1796927221
+          },
+          {
+            "itemId": 7,
+            "title": "Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract",
+            "publishedAt": 1796927168
+          },
+          {
+            "itemId": 6,
+            "title": "Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment",
+            "publishedAt": 1796866675
           }
         ],
         "error": null

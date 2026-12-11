@@ -67,7 +67,7 @@ function observedValues(item: EvidenceItem): Array<{ label: string; value: strin
 export function EvidenceSources({ packet }: { packet: EvidencePacket | null }) {
   if (!packet) {
     return (
-      <section className="evidence-sources">
+      <section className="evidence-sources" id="sources">
         <h2>Evidence sources</h2>
         <p className="hint">
           The Walrus preimage could not be parsed as an evidence packet, so the source cards are
@@ -78,7 +78,7 @@ export function EvidenceSources({ packet }: { packet: EvidencePacket | null }) {
   }
 
   return (
-    <section className="evidence-sources">
+    <section className="evidence-sources" id="sources">
       <div className="section-head">
         <h2>Evidence sources</h2>
         <span className="micro">{packet.schema}</span>

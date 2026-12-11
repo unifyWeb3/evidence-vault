@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { ensureArcChain } from "@/lib/arc-client";
 
 type WalletProvider = {
   request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
@@ -16,8 +17,6 @@ type SessionInfo = {
 
 type UnlockState = "IDLE" | "AWAITING_SIGNATURE" | "CONFIRMING" | "UNLOCKED" | "FAILED";
 
-const ARC_CHAIN_ID = "0x4cef52";
-const ARC_RPC_URL = "https://rpc.testnet.arc.io";
 const USDC_ADDRESS = "0x3600000000000000000000000000000000000000";
 const VAULT_ADDRESS = process.env.NEXT_PUBLIC_ARC_VAULT_ADDRESS ?? "0xb3C39e0507c1F73dFC96fc3711724a246d82403B";
 const ARC_GAS_PRICE_HEX = "0x4a817c800"; // 20 Gwei, the Arc Testnet mempool floor
@@ -26,32 +25,6 @@ function getProvider(): WalletProvider | null {
   if (typeof window === "undefined") return null;
   const eth = (window as unknown as { ethereum?: WalletProvider }).ethereum;
   return eth ?? null;
-}
-
-async function ensureArcChain(provider: WalletProvider): Promise<void> {
-  const chainId = (await provider.request({ method: "eth_chainId" })) as string;
-  if (chainId === ARC_CHAIN_ID) return;
-  try {
-    await provider.request({
-      method: "wallet_switchEthereumChain",
-      params: [{ chainId: ARC_CHAIN_ID }],
-    });
-  } catch (error) {
-    const code = (error as { code?: number }).code;
-    if (code !== 4902) throw error;
-    await provider.request({
-      method: "wallet_addEthereumChain",
-      params: [
-        {
-          chainId: ARC_CHAIN_ID,
-          chainName: "Arc Testnet",
-          nativeCurrency: { name: "USD Coin", symbol: "USDC", decimals: 18 },
-          rpcUrls: [ARC_RPC_URL],
-          blockExplorerUrls: ["https://explorer.testnet.arc.io"],
-        },
-      ],
-    });
-  }
 }
 
 function formatUsdc(price6: string): string {
@@ -125,10 +98,7 @@ export function UnlockPanel({ itemId, price6 }: { itemId: string; price6: string
       const address = accounts[0];
       if (!address) throw new Error("No account selected");
 
-      const chainId = (await provider.request({ method: "eth_chainId" })) as string;
-      if (chainId !== ARC_CHAIN_ID) {
-        await ensureArcChain(provider);
-      }
+      await ensureArcChain(provider);
 
       const nonceResponse = await fetch("/api/auth/nonce", {
         method: "POST",
@@ -167,6 +137,7 @@ export function UnlockPanel({ itemId, price6 }: { itemId: string; price6: string
       if (!provider) throw new Error("No browser wallet detected");
       const accounts = (await provider.request({ method: "eth_requestAccounts" })) as string[];
       const from = accounts[0];
+      await ensureArcChain(provider);
       const amount = BigInt(price6);
       const toHex = (value: bigint) => `0x${value.toString(16).padStart(64, "0")}`;
 
@@ -261,7 +232,7 @@ export function UnlockPanel({ itemId, price6 }: { itemId: string; price6: string
   const isDemoBuyer = session?.kind === "demo-buyer";
 
   return (
-    <section className="unlock-panel" aria-label="Unlock thesis">
+    <section className="unlock-panel" id="unlock" aria-label="Unlock thesis">
       <div className="unlock-head">
         <h2>Unlock thesis</h2>
         <span className="price">{formatUsdc(price6)} USDC</span>

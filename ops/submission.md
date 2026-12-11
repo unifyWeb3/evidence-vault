@@ -1,6 +1,6 @@
 # Submission — Evidence Vault
 
-Generated 2026-12-10T07:17:12.403Z from the public acceptance evidence in `ops/acceptance/public/`. Every identifier, hash, count, and duration below is copied from `ops/claims.json`.
+Generated 2026-12-10T18:45:26.064Z from the public acceptance evidence in `ops/acceptance/public/`. Every identifier, hash, count, and duration below is copied from `ops/claims.json`.
 
 ## Fields
 
@@ -16,7 +16,7 @@ Generated 2026-12-10T07:17:12.403Z from the public acceptance evidence in `ops/a
 | Contract verified | yes (Blockscout) |
 | Repository URL | https://github.com/unifyWeb3/evidence-vault |
 | Live app URL | https://evidence-vault-one.vercel.app |
-| Live-ingested item | item 6 — Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment (Arc tx `0x8820eca4d23d5139fb49644c3900b5b25b132e207e51fac71dc41da3721be400`, Morse entry 7) |
+| Live-ingested item | item 10 — Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice (Arc tx `0xce410584f0dffe1285e804156461061c5435deaa8b3c217c1dc50b1d12c5dfcc`, Morse entry 11) |
 | Demo video | `ops/demo/evidence-vault-demo.mp4` — 99.6 s, 1280×720, H.264, 2,880,022 bytes |
 | Demo video SHA-256 | `07daf854750b6062e2decc9b4f12808776d6f676824077e4a52ef3d7a409f1d7` |
 | Acceptance report | `ops/acceptance/results.md` — 10 / 10 PASS |
@@ -31,6 +31,10 @@ Generated 2026-12-10T07:17:12.403Z from the public acceptance evidence in `ops/a
 | 4 | Arc emits two USDC transfer logs for one payment | 2,858 | 0.2 USDC | `0x4528cd349138db30a03e0054cfc18f73b97c2dceceb715c90746b1273863f7a5` | 3 |
 | 5 | Arc's 20 Gwei floor holds on a live block, at exactly 20 Gwei | 5,228 | 0.15 USDC | `0x3d4f5bbefb940f67f9a77b39b43a25c4566a4dfb1e345ab4cd04795f9e149dd4` | 2 |
 | 6 | Walrus still serves item 5's preimage byte-for-byte, and it hashes to the Arc commitment | 10,942 | 0.15 USDC | `0x8820eca4d23d5139fb49644c3900b5b25b132e207e51fac71dc41da3721be400` | 2 |
+| 7 | Whale Liquidity Shift Brief: Arc's Largest Native USDC Balance Is the Token Contract | 4,053 | 0.15 USDC | `0xceb93fd42457de87dd0201f97959065607ae3d0c260eb4697ed8237c852ed790` | 3 |
+| 8 | Pre-Resolution Market Flow Dossier: January 2027 Fed Hold at 27.5% | 12,550 | 0.2 USDC | `0x1a3e499dfcb2d41fa6df4307bfb797a1d12649e48cb35f4fe60711451fc5129b` | 1 |
+| 9 | Arc USDC Dual-Emitter Accounting Anomaly | 6,617 | 0.25 USDC | `0x6702f870e2901c04123f1c41d8e99b4f23c8cf55e2945d3396d785e4b513abe7` | 3 |
+| 10 | Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice | 7,119 | 0.1 USDC | `0xce410584f0dffe1285e804156461061c5435deaa8b3c217c1dc50b1d12c5dfcc` | 3 |
 
 Item 2 is a tamper fixture with a deliberately wrong `evidenceHash`; the verifier returns `HASH_MISMATCH`. It is excluded from the application feed.
 
@@ -42,13 +46,13 @@ A real unlock is on chain for item 4: buyer `0x246C408BAe6103151981d1a329D4Aa39d
 2. A receipt with the four-row cryptographic ledger, structured source cards (claim, URL, timestamp, raw JSON toggle), and the creator track record.
 3. **Re-verify Live** running in the browser: `eth_chainId`, `getItem`, the Walrus blob, a local `keccak256` recompute, and a `MATCH` verdict with no backend call.
 4. The **Collect Live Evidence** tab: an Arc tx hash, an Arc address, or an HTTPS source become a structured evidence packet with exact capture timestamps.
-5. The item published through that collector (item 6), its receipt, and its two captured sources.
+5. The item published through that collector (item 10), its receipt, and its two captured sources.
 6. The tamper fixture returning `HASH_MISMATCH`.
 7. The independent CLI verifier output for a matching item and for the tampered item.
 
 ## Zero-trust verification
 
-Browser: item 5 MATCH in 6 steps, item 6 MATCH in 6 steps, item 2 HASH_MISMATCH in 5 steps. Same-origin `/api/` calls during verification: 0, 0, 0.
+Browser: item 5 MATCH in 6 steps, item 6 MATCH in 6 steps, item 7 MATCH in 6 steps, item 8 MATCH in 6 steps, item 9 MATCH in 6 steps, item 10 MATCH in 6 steps, item 2 HASH_MISMATCH in 5 steps. Same-origin `/api/` calls during verification: 0, 0, 0, 0, 0, 0, 0.
 
 | CLI run | Verdict | Exit code |
 | --- | --- | --- |
@@ -56,6 +60,10 @@ Browser: item 5 MATCH in 6 steps, item 6 MATCH in 6 steps, item 2 HASH_MISMATCH 
 | `node scripts/verify-item.mjs 4` | MATCH | 0 |
 | `node scripts/verify-item.mjs 5` | MATCH | 0 |
 | `node scripts/verify-item.mjs 6` | MATCH | 0 |
+| `node scripts/verify-item.mjs 7` | MATCH | 0 |
+| `node scripts/verify-item.mjs 8` | MATCH | 0 |
+| `node scripts/verify-item.mjs 9` | MATCH | 0 |
+| `node scripts/verify-item.mjs 10` | MATCH | 0 |
 | `node scripts/verify-item.mjs 2` | HASH_MISMATCH | 1 |
 | `node scripts/verify-item.mjs 999999` | ITEM_NOT_FOUND | 1 |
 
@@ -86,7 +94,7 @@ node scripts/build-report.mjs        # regenerates ops/claims.json, this file, a
 ## Scope and limitations
 
 - Testnet only: Arc Testnet and Walrus Testnet. Nothing here is audited, and the tokens are worthless.
-- Walrus testnet blobs are registered for 53 epochs (the maximum). They are not permanent.
+- Walrus testnet blobs are registered for up to 53 epochs (the maximum). Each receipt reads the current Walrus epoch and shows the remaining runway. Renewal is manual, and the blobs are not permanent.
 - A `MATCH` proves the bytes match the commitment. It does not prove the evidence is true.
 - The gated thesis is encrypted at rest and released only after an on-chain unlock is confirmed for that wallet.
 

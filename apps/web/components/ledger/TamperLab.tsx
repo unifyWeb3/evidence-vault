@@ -123,7 +123,7 @@ export function TamperLab({
   if (!blobId) return null;
 
   return (
-    <section className="tamper-lab" aria-label="Tamper lab">
+    <section className="tamper-lab" id="tamper" aria-label="Tamper lab">
       <header className="tamper-head">
         <div>
           <h2>Tamper lab</h2>
@@ -139,11 +139,11 @@ export function TamperLab({
           }`}
         >
           {state === "loading"
-            ? "LOADING"
+            ? "Loading"
             : state === "error"
-              ? "UNAVAILABLE"
+              ? "Unavailable"
               : matches
-                ? "VERIFIED MATCH"
+                ? "Verified match"
                 : "HASH_MISMATCH"}
         </span>
       </header>
@@ -185,7 +185,7 @@ export function TamperLab({
                 }}
                 disabled={tampered}
               >
-                Simulate 1-Byte Tamper
+                Simulate one-byte tamper
               </button>
               <button
                 type="button"
@@ -196,7 +196,7 @@ export function TamperLab({
                 }}
                 disabled={!edited}
               >
-                Reset to Original Blob
+                Reset to original
               </button>
               <span className="hint" style={{ margin: 0, alignSelf: "center" }}>
                 {edited
@@ -221,7 +221,7 @@ export function TamperLab({
               <div>
                 <dt>Blob</dt>
                 <dd>
-                  {blobId} · {originalBytes?.length.toLocaleString("en-US") ?? "—"} bytes
+                  {blobId} · {originalBytes?.length.toLocaleString("en-US") ?? "n/a"} bytes
                 </dd>
               </div>
             </dl>
