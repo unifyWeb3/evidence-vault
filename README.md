@@ -11,7 +11,7 @@ Built for the Canteen Arc + Walrus Challenge.
 | What | Where |
 | --- | --- |
 | Live app | **https://evidence-vault-one.vercel.app** |
-| Demo video (under 2 minutes, narrated) | [`ops/demo/evidence-vault-demo.mp4`](ops/demo/evidence-vault-demo.mp4) |
+| Demo video (99 seconds, narrated) | **https://youtu.be/SK9m3b3LHY0** |
 | Proof sheet, no wallet or account | **https://evidence-vault-one.vercel.app/verify/9** |
 | Acceptance report | [`ops/acceptance/results.md`](ops/acceptance/results.md) |
 | Submission sheet | [`ops/submission.md`](ops/submission.md) |
@@ -308,7 +308,9 @@ Every check passes against the public deployment. The generated report maps each
 
 ## Demo
 
-The narrated walkthrough is at [`ops/demo/evidence-vault-demo.mp4`](ops/demo/evidence-vault-demo.mp4). It is under two minutes, 1280x720 H.264 with an AAC narration track, and it covers:
+The narrated walkthrough is on YouTube: **https://youtu.be/SK9m3b3LHY0**
+
+The source file is also in the repository at [`ops/demo/evidence-vault-demo.mp4`](ops/demo/evidence-vault-demo.mp4). It runs 99 seconds, 1280x720 H.264 with an AAC narration track, and it covers:
 
 1. The live vault with contract-backed counters and verification badges.
 2. A receipt with source cards, the four-row ledger, and browser re-verification.
