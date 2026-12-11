@@ -1,36 +1,73 @@
+<div align="center">
+
+<img src="docs/media/home.png" alt="Evidence Vault landing page: contract-backed counters, a live commitment card, and the verified vault table" width="100%" />
+
 # Evidence Vault
 
-**Research and market calls with a public preimage.**
+[![Live app](https://img.shields.io/badge/live-evidence--vault--one.vercel.app-111111?style=flat-square)](https://evidence-vault-one.vercel.app)
+[![Arc Testnet](https://img.shields.io/badge/Arc-Testnet%205042002-2f6f4e?style=flat-square)](https://explorer.testnet.arc.io/address/0xb3C39e0507c1F73dFC96fc3711724a246d82403B)
+[![Walrus Testnet](https://img.shields.io/badge/storage-Walrus%20Testnet-4da2ff?style=flat-square)](https://walrus.xyz)
+[![Acceptance](https://img.shields.io/badge/acceptance-11%2F11%20PASS-2f6f4e?style=flat-square)](ops/acceptance/results.md)
+[![Demo](https://img.shields.io/badge/demo-99s%20narrated-b3261e?style=flat-square)](https://youtu.be/SK9m3b3LHY0)
 
-Evidence Vault makes the evidence behind a claim the artifact. The exact bytes are stored on Walrus through Morse, `keccak256(bytes)` is committed on Arc, and anyone can re-verify the commitment without trusting the application. A gated thesis unlocks with USDC on Arc, and the receipt verifies both the evidence and the thesis commitment.
+### The evidence is the artifact.
+
+A market call is only as good as the evidence behind it. Evidence Vault stores the exact bytes on Walrus through Morse, commits `keccak256(bytes)` on Arc, and lets anyone re-verify the commitment without trusting the application. A gated thesis unlocks with USDC on Arc.
+
+**[Watch the demo](https://youtu.be/SK9m3b3LHY0)** · **[Live app](https://evidence-vault-one.vercel.app)** · **[Proof sheet, no wallet](https://evidence-vault-one.vercel.app/verify/9)** · **[For judges](#for-judges)** · **[Verify it yourself](#verify-it-yourself)**
 
 Built for the Canteen Arc + Walrus Challenge.
 
-## Start here
+</div>
 
-| What | Where |
+---
+
+## Contents
+
+- [For judges](#for-judges)
+- [Judge path (about four minutes)](#judge-path-about-four-minutes)
+- [The problem](#the-problem)
+- [The invariant](#the-invariant)
+- [What is live](#what-is-live)
+- [How it works](#how-it-works)
+- [Acceptance evidence](#acceptance-evidence)
+- [What is real vs simplified](#what-is-real-vs-simplified)
+- [Verify it yourself](#verify-it-yourself)
+- [Repository layout](#repository-layout)
+- [Run locally](#run-locally)
+- [Deploy](#deploy)
+- [Contract](#contract)
+- [Demo](#demo)
+- [Limits](#limits)
+- [Clean-room statement](#clean-room-statement)
+
+---
+
+## For judges
+
+| Question | Answer |
 | --- | --- |
-| Live app | **https://evidence-vault-one.vercel.app** |
-| Demo video (99 seconds, narrated) | **https://youtu.be/SK9m3b3LHY0** |
-| Proof sheet, no wallet or account | **https://evidence-vault-one.vercel.app/verify/9** |
-| Acceptance report | [`ops/acceptance/results.md`](ops/acceptance/results.md) |
-| Submission sheet | [`ops/submission.md`](ops/submission.md) |
-| Repository | **https://github.com/unifyWeb3/evidence-vault** |
+| Category | Verifiable research and market calls, with USDC-gated access on Arc. |
+| Who uses it, and for what | A researcher or analyst publishing a thesis wants the evidence to survive scrutiny. A reader wants to check the claim without trusting the publisher, the server, or the application. |
+| What works end to end | Publish structured evidence through raw JSON, an EVM wallet, or the Live Collector. The exact bytes are pinned to Walrus through Morse, fetched back, and only then committed on Arc. Anyone can re-verify from the browser or the CLI without a wallet, an account, or the app server. A real USDC unlock releases the gated thesis. |
+| Why Arc + Walrus | Arc gives the commitment and the USDC unlock a deterministic, low-cost home. Walrus gives the evidence a content-addressed public preimage. Morse is the publishing path that ties the two together. |
+| Evidence | 9 verified vaults, 4 of them published through the Live Collector. 11 of 11 acceptance checks pass against the public deployment. Item 4 has a confirmed 0.2 USDC unlock on Arc. The browser verifier passes 6 of 6 steps with 0 same-origin API calls, the walletless proof sheet passes 4 of 4, and the attack matrix passes 5 of 5 probes with all four attacks refused. |
+| What is new | Built during the challenge. Clean-room implementation: no competitor code, interface, or presentation was copied. |
 
-The deployment runs on Arc Testnet (`5042002`) and Walrus Testnet. The full acceptance suite passes against the public deployment. Exact addresses, hashes, counts, and durations live in the generated [claims registry](ops/claims.json), not in this prose.
+## Judge path (about four minutes)
 
-| Field | Value |
-| --- | --- |
-| EvidenceVault contract | [`0xb3C39e0507c1F73dFC96fc3711724a246d82403B`](https://explorer.testnet.arc.io/address/0xb3C39e0507c1F73dFC96fc3711724a246d82403B) |
-| Deployment tx | [`0xecf5cd9e…754b03b4`](https://explorer.testnet.arc.io/tx/0xecf5cd9efd63b17e23df91534a08c03c875130d473c3444f0a4ec760754b03b4) |
-| ERC-20 USDC | `0x3600000000000000000000000000000000000000` (6 decimals) |
-| Contract source | Verified on Arc Blockscout |
+1. **Open the live app.** https://evidence-vault-one.vercel.app. The counters and the vault rows come from Arc contract state. The badge on each row says `VERIFIED MATCH` only after the browser fetched the Walrus bytes and recomputed the hash.
+2. **Open item 9** at https://evidence-vault-one.vercel.app/receipts/9. Read the source cards, then the four-row ledger: Arc commitment, Morse entry, Walrus blob, and a live `keccak256` check. Press **Re-verify Live**. The browser calls Arc RPC and the Walrus aggregator directly, with no same-origin `/api/` request.
+3. **Open the proof sheet** at https://evidence-vault-one.vercel.app/verify/9 in a private window. There is no wallet and no account. Four named checks run, and all four pass.
+4. **Open the deliberate mismatch** at https://evidence-vault-one.vercel.app/verify/2. The same four checks run, three pass, and the verdict is `HASH_MISMATCH`. This item is a fixture and is excluded from the app feed.
+5. **Open the Tamper Lab** on item 9. Five probes run locally: a control that must match and four one-byte attacks that must not. The summary reads `4 / 4 attacks refused`. Edit one byte of the fetched payload and the verdict flips to `HASH_MISMATCH`; reset restores `VERIFIED MATCH`.
+6. **Optional:** open item 4 to see the confirmed USDC unlock, or use **Judge Demo Mode** on `/publish` to run the full collector, Morse, Walrus, and Arc pipeline without a wallet or testnet USDC.
 
 ## The problem
 
 A market call is only as good as the evidence behind it, yet the evidence usually lives in a screenshot, a deleted post, or a spreadsheet the author can still edit. A reader cannot tell whether the thesis was written before the outcome, whether the sources were real, or whether the file changed after publication.
 
-Evidence Vault makes the evidence itself the artifact: exact bytes, public before the thesis is sold, committed on chain, and re-verifiable by anyone without the application.
+Platforms ask for trust where they could offer proof. Evidence Vault makes the evidence itself the artifact: exact bytes, public before the thesis is sold, committed on chain, and re-verifiable by anyone without the application.
 
 ## The invariant
 
@@ -42,18 +79,41 @@ There is no path where a Morse upload failure, a missing blob, a readback failur
 
 ## What is live
 
-The vault contains research items published through the API, the Publish Studio, and the Live Collector. Representative examples:
+The vault has 9 verified items, 10 on-chain items including the fixture, and 53,661 bytes pinned on Walrus. Representative examples:
 
 | Item | What it demonstrates |
 | --- | --- |
 | [10](https://evidence-vault-one.vercel.app/receipts/10) | Published through the Live Collector from an Arc transaction and two live sources |
 | [9](https://evidence-vault-one.vercel.app/receipts/9) | Returns `MATCH` on the walletless proof sheet with no same-origin API calls |
-| [4](https://evidence-vault-one.vercel.app/receipts/4) | A real USDC unlock on Arc, confirmed on chain |
+| [4](https://evidence-vault-one.vercel.app/receipts/4) | A real 0.2 USDC unlock on Arc, confirmed on chain |
 | [2](https://evidence-vault-one.vercel.app/verify/2) | Deliberate mismatch fixture, excluded from the feed, returns `HASH_MISMATCH` |
 
-The complete inventory, evidence hashes, Morse entry IDs, Walrus blob IDs, publish transactions, and unlock records are in [`ops/acceptance/results.md`](ops/acceptance/results.md).
+| Deployment field | Value |
+| --- | --- |
+| Network | Arc Testnet, chain `5042002`, plus Walrus Testnet |
+| EvidenceVault | [`0xb3C39e0507c1F73dFC96fc3711724a246d82403B`](https://explorer.testnet.arc.io/address/0xb3C39e0507c1F73dFC96fc3711724a246d82403B) |
+| Deployment tx | [`0xecf5cd9e…754b03b4`](https://explorer.testnet.arc.io/tx/0xecf5cd9efd63b17e23df91534a08c03c875130d473c3444f0a4ec760754b03b4) |
+| ERC-20 USDC | `0x3600000000000000000000000000000000000000` (6 decimals) |
+| Contract source | Verified on Arc Blockscout |
+| Acceptance report | [`ops/acceptance/results.md`](ops/acceptance/results.md), 11 / 11 PASS |
+| Claims registry | [`ops/claims.json`](ops/claims.json), every number generated from the captured evidence |
+
+The complete inventory of evidence hashes, Morse entry IDs, Walrus blob IDs, publish transactions, and unlock records is in the acceptance report.
 
 ## How it works
+
+```mermaid
+flowchart TD
+    A["Draft<br/>evidence, methodology,<br/>limitations, thesis, price"] --> B["Serialize once<br/>canonical UTF-8 bytes<br/>canon-json-1"]
+    B --> C["Persist bytes + keccak256<br/>before any network call"]
+    C --> D["Morse entry add<br/>Walrus Testnet, 53 epochs"]
+    D --> E["Read back from aggregator<br/>compare bytes and hash"]
+    E --> F{"Byte-identical<br/>and same hash?"}
+    F -->|no| G["Stop<br/>no Arc transaction"]
+    F -->|yes| H["publishItem on Arc<br/>evidenceHash, thesisHash,<br/>morseEntryId, walrusBlobId, price6"]
+    H --> I["ItemPublished<br/>itemId linked"]
+    I --> J["Receipt, feed, proof sheet<br/>browser and CLI verification"]
+```
 
 ### Publish pipeline
 
@@ -76,7 +136,7 @@ The publish job is asynchronous by default: `POST /api/publish` returns `202` wi
 | Arc address or contract | Balance, code size, and `eth_getCode` / `eth_getBalance` output |
 | HTTPS URL | Status, headers, content type, content length, body excerpt, and a SHA-256 of the fetched bytes |
 
-The observations become a canonical evidence packet with exact `capturedAt` timestamps and source URLs, then pass through the unchanged serialize, Morse, Walrus readback, and Arc commit pipeline.
+The observations become a canonical evidence packet with exact `capturedAt` timestamps and source URLs, then pass through the unchanged serialize, Morse, Walrus readback, and Arc commit pipeline. Items 7 through 10 were published this way.
 
 ### Three publish paths
 
@@ -94,54 +154,122 @@ All three end at the same canonical preimage and Arc commitment:
 2. `unlockedBy(itemId, wallet)` reads `true` on Arc, and
 3. for browser-wallet unlocks, the submitted receipt contains a matching `ThesisUnlocked` event.
 
-The thesis is encrypted at rest with AES-256-GCM, and the contract commits `thesisHash`, so a buyer can recompute `keccak256(utf8(thesis))` and detect a substituted text. The limitation is disclosed in the UI.
-
-### Verification
-
-- **Receipt Re-verify Live.** The browser calls the Arc RPC and the Walrus aggregator directly, recomputes `keccak256` locally, and issues zero same-origin `/api/` requests.
-- **Proof sheet.** `/verify/<id>` runs four named checks with no wallet, no account, and no application API: read the commitment, fetch the preimage, recompute the hash, compare.
-- **Tamper Lab.** Five probes run locally: a control that must match and four one-byte attacks that must not. The reader can then edit the fetched payload in place and watch the verdict flip to `HASH_MISMATCH`.
-- **Independent CLI.** `node scripts/verify-item.mjs <itemId>` reads Arc and Walrus with no keys and no app server, recomputes the hash, and exits non-zero on any mismatch.
+The thesis is encrypted at rest with AES-256-GCM, and the contract commits `thesisHash`, so a buyer can recompute `keccak256(utf8(thesis))` and detect a substituted text. The limitation is disclosed in the UI and in the table below.
 
 ### Persistent state
 
 The serverless filesystem is ephemeral. SQLite and retained preimages are snapshotted to a private Vercel Blob after every mutation; each cold start hydrates the newest snapshot, and warm instances re-check its timestamp before serving reads. The blob token is never exposed to the browser. This keeps the single-writer model but survives restarts, cold starts, and redeploys.
 
-## Interface
+## Acceptance evidence
 
-The interface is a light editorial grid: warm paper surfaces, hairline rules, display type for headings, and tabular mono for hashes and byte counts. Receipt pages put evidence sources above the four-row cryptographic ledger and include a storage runway that reads the Walrus system object. The landing page reads counters and rows from Arc contract state. `/docs` states the architecture and the trust boundaries. `/llms.txt` gives agents a readable map of the public surfaces.
+The full suite was captured against the public deployment on 2026-12-11. Every check passes, and the generated report maps each one to its evidence file and exact values: [`ops/acceptance/results.md`](ops/acceptance/results.md).
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | Contract deployed and verified on Arc Testnet | PASS |
+| 2 | Four research items published through the deployed Live Collector | PASS |
+| 3 | Exact original preimage persisted and recoverable from Walrus | PASS |
+| 4 | Morse entry, Walrus blob, and Sui digest linked to the Arc item | PASS |
+| 5 | Live `GET /api/receipts/[id]` returns `MATCH` for every app item | PASS |
+| 6 | Real Arc USDC unlock confirmed on chain | PASS |
+| 7 | Unauthorized wallet blocked from the gated thesis | PASS |
+| 8 | Tampered commitment produces `HASH_MISMATCH` | PASS |
+| 9 | Simulated Morse failure does not publish or mark verified | PASS |
+| 10 | Receipt verification re-run against the public deployment after restart | PASS |
+| 11 | Walletless proof sheet re-verifies without an account | PASS |
+
+### The real unlock
+
+| Field | Value |
+| --- | --- |
+| Item | [4](https://evidence-vault-one.vercel.app/receipts/4) |
+| Buyer | `0x246C408BAe6103151981d1a329D4Aa39dE7CDb6e` |
+| Amount | 0.2 USDC (200000 in 6-decimal units) |
+| Transaction | [`0xfa2db386…23ce56`](https://explorer.testnet.arc.io/tx/0xfa2db3861b268933ae3ba26219f39aede10abd44ebd1ace4e8a3b1855c23ce56) |
+| Block | 76491815 |
+| Contract state | `isUnlocked` true, `unlockCount` 1 |
+
+### Browser and CLI
+
+- **Receipt verifier:** 6 of 6 steps, `MATCH` for items 5 through 10, 0 same-origin API calls.
+- **Proof sheet:** 4 of 4 checks for item 9; 3 of 4 and `HASH_MISMATCH` for item 2.
+- **Attack matrix:** 5 of 5 probes, with 4 of 4 attacks refused.
+- **Keyless CLI:** `MATCH` for items 1, 4, 5, 6, 7, 8, 9, and 10; `HASH_MISMATCH` for item 2; `ITEM_NOT_FOUND` for 999999.
+- **Tests:** 19 Foundry tests, including fuzz, fee-on-transfer, and reentrancy cases.
+
+## What is real vs simplified
+
+| Part | Real | Simplified or limited, and why |
+| --- | --- | --- |
+| Evidence storage | Real Walrus Testnet blobs uploaded through Morse; the bytes are fetched back and hashed before the Arc commit | Testnet storage, 53 epochs, not permanent; renewal is manual |
+| Arc commitment | Deployed immutable contract on Arc Testnet; real `publishItem` and `unlockThesis` transactions | Testnet USDC; unaudited code |
+| USDC unlock | Real 6-decimal ERC-20 transfer; item 4 has a confirmed 0.2 USDC unlock | One unlock per buyer; testnet funds only |
+| Live Collector | Real Arc receipts, balances, code, and HTTPS responses captured with timestamps and hashes | It records what an endpoint returned; it is not a truth oracle |
+| Gated thesis | Encrypted at rest; release requires a valid session and an on-chain unlock check | The server releases the text; the contract cannot enforce delivery. `thesisHash` detects substitution after release |
+| Publish runtime | Byte-exact state machine with persisted steps and errors; survives restarts through private Blob snapshots | Single writer, in-process job, no external queue or horizontal scaling |
+| Verification | Browser and CLI read Arc and Walrus directly and recompute `keccak256` locally | Single configured RPC and aggregator; endpoint availability and censorship are not solved |
+| Judge Demo Mode | Creates real public items through the full pipeline | Custodial publisher key; a testnet affordance, not production auth |
+| Item 2 | A real Arc item with a deliberately wrong `evidenceHash` | A fixture, excluded from the feed; it must return `HASH_MISMATCH` |
+
+A `MATCH` proves the bytes served by Walrus hash to the Arc commitment. It does not prove the evidence is accurate, complete, or from the identity it claims.
+
+## Verify it yourself
+
+### No clone, no wallet
+
+- **Proof sheet:** https://evidence-vault-one.vercel.app/verify/9 runs four named checks with no wallet, no account, and no same-origin API call.
+- **Receipt:** https://evidence-vault-one.vercel.app/receipts/9. Press **Re-verify Live**; the browser calls Arc RPC and the Walrus aggregator directly.
+- **Mismatch:** https://evidence-vault-one.vercel.app/verify/2 returns `HASH_MISMATCH` by design.
+- **Tamper Lab:** on item 9, run the five probes, then edit a byte of the fetched payload and watch the verdict flip.
+
+### With a clone
+
+```sh
+# Keyless independent verifier: Arc and Walrus, hash recomputed locally
+node scripts/verify-item.mjs 1
+node scripts/verify-item.mjs 4
+node scripts/verify-item.mjs 9
+node scripts/verify-item.mjs 10
+node scripts/verify-item.mjs 2       # exits 1 with HASH_MISMATCH by design
+node scripts/verify-item.mjs 999999  # exits 1 with ITEM_NOT_FOUND
+
+# Receipt verification against Arc, Walrus, and the retained preimage
+node apps/web/scripts/verify-receipt.mjs 1
+node apps/web/scripts/verify-receipt.mjs 3
+node apps/web/scripts/verify-receipt.mjs 2   # exits 1 with HASH_MISMATCH by design
+
+# Contract tests and TypeScript
+pnpm test:contracts
+pnpm typecheck
+```
 
 ## Repository layout
 
-```
-contracts/
-  src/EvidenceVault.sol          immutable registry and USDC unlock
-  test/EvidenceVault.t.sol       19 Foundry tests
-  script/Deploy.s.sol            fresh deployment script
-  deployments/5042002.json       address, tx, block, compiler
-apps/web/
-  app/                           pages and API routes, including /verify/[id] and /llms.txt
-  components/                    ledger, proof sheet, publish studio, unlock panel
-  lib/jobs/publish.ts            byte-exact publish state machine
-  lib/persistence.ts             private Blob snapshot and cold-start hydration
-  lib/receipts.ts                live receipt verifier
-  lib/walrus.ts                  IPv4-pinned aggregator reads with retries
-  lib/morse.ts                   pinned Morse CLI subprocess
-  lib/arc.ts                     viem clients, publish, unlock, receipt parsing
-  lib/thesis.ts                  on-chain unlock gate and thesis decryption
-  scripts/                       independent verifiers and acceptance harnesses
-  data/                          SQLite database and preimages (git-ignored)
-scripts/
-  verify-item.mjs                keyless independent verifier
-  capture-public-acceptance.mjs  re-capture the public acceptance evidence
-  build-report.mjs               regenerate claims.json, results.md, submission.md
-  build-demo-meta.mjs            record demo duration, codecs, hash
-  build-submission-archive.mjs   clean archive without secrets or build output
-ops/
-  acceptance/public/             evidence captured from the public deployment
-  claims.json                    generated factual registry
-  demo/                          narrated demo and generated metadata
-```
+| Path | What is in it |
+| --- | --- |
+| `contracts/src/EvidenceVault.sol` | Immutable registry, commitments, and the USDC unlock |
+| `contracts/test/EvidenceVault.t.sol` | 19 Foundry tests, including fuzz, fee-on-transfer, and reentrancy cases |
+| `contracts/script/Deploy.s.sol` | Fresh deployment script |
+| `contracts/deployments/5042002.json` | Arc deployment address, transaction, block, and compiler |
+| `apps/web/app/` | Pages and API routes, including `/verify/[id]` and `/llms.txt` |
+| `apps/web/components/` | Ledger, proof sheet, Tamper Lab, publish studio, and unlock panel |
+| `apps/web/lib/jobs/publish.ts` | Byte-exact publish state machine |
+| `apps/web/lib/persistence.ts` | Private Blob snapshot and cold-start hydration |
+| `apps/web/lib/receipts.ts` | Live receipt verifier |
+| `apps/web/lib/walrus.ts` | IPv4-pinned aggregator reads with retries |
+| `apps/web/lib/morse.ts` | Pinned Morse CLI subprocess |
+| `apps/web/lib/arc.ts` | viem clients, publish, unlock, and receipt parsing |
+| `apps/web/lib/thesis.ts` | On-chain unlock gate and thesis decryption |
+| `apps/web/scripts/` | Independent verifiers and acceptance harnesses |
+| `scripts/verify-item.mjs` | Keyless independent verifier |
+| `scripts/capture-public-acceptance.mjs` | Re-capture the public acceptance evidence |
+| `scripts/build-report.mjs` | Regenerate `claims.json`, `results.md`, and `submission.md` |
+| `scripts/build-demo-meta.mjs` | Record demo duration, codecs, size, and hash |
+| `scripts/build-submission-archive.mjs` | Clean archive without secrets or build output |
+| `ops/acceptance/public/` | Evidence captured from the public deployment |
+| `ops/claims.json` | Generated factual registry |
+| `ops/demo/` | Narrated demo and generated metadata |
+| `docs/media/home.png` | README hero image, cropped from the live landing page |
 
 ## Run locally
 
@@ -195,44 +323,6 @@ pnpm start
 
 The production server must stay alive while a publish job is running. This is a single-instance deployment; there is no external queue.
 
-## Test and verify
-
-```sh
-# 19 contract tests, including fuzz, fee-on-transfer, and reentrancy cases
-pnpm test:contracts
-
-# TypeScript
-pnpm typecheck
-
-# Keyless independent verifier: Arc and Walrus, hash recomputed locally
-node scripts/verify-item.mjs 1
-node scripts/verify-item.mjs 4
-node scripts/verify-item.mjs 9
-node scripts/verify-item.mjs 10
-node scripts/verify-item.mjs 2       # exits 1 with HASH_MISMATCH by design
-node scripts/verify-item.mjs 999999  # exits 1 with ITEM_NOT_FOUND
-
-# Receipt verification against Arc, Walrus, and the retained preimage
-node apps/web/scripts/verify-receipt.mjs 1
-node apps/web/scripts/verify-receipt.mjs 3
-node apps/web/scripts/verify-receipt.mjs 2   # exits 1 with HASH_MISMATCH by design
-
-# Acceptance harnesses against the public deployment
-export EV_BASE_URL=https://evidence-vault-one.vercel.app
-node apps/web/scripts/acceptance-stranger.mjs 1
-node apps/web/scripts/acceptance-morse-failure.mjs
-node apps/web/scripts/acceptance-restart.mjs
-node apps/web/scripts/capture-public-acceptance.mjs
-
-# Regenerate ops/claims.json, ops/acceptance/results.md, and ops/submission.md
-node scripts/build-report.mjs
-
-# Record the demo file's exact duration, codecs, byte size, and SHA-256
-node scripts/build-demo-meta.mjs
-```
-
-`node scripts/build-submission-archive.mjs` writes a clean archive outside the repository. It excludes `.env` files, local data, build output, dependencies, and Vercel metadata, and it fails if a suspicious entry is found.
-
 ## Deploy
 
 ### Contract
@@ -284,49 +374,25 @@ Key functions:
 
 USDC is handled only through the 6-decimal ERC-20 interface. Arc also emits an 18-decimal system-emitter log for USDC transfers; the application deliberately ignores it so one payment cannot be counted twice.
 
-## Acceptance status
-
-Every check passes against the public deployment. The generated report maps each check to its evidence file and exact values:
-
-- [`ops/acceptance/results.md`](ops/acceptance/results.md)
-- [`ops/claims.json`](ops/claims.json)
-- [`ops/acceptance/public/`](ops/acceptance/public/), the captured evidence and UI screenshots
-
-| # | Check | Result |
-| --- | --- | --- |
-| 1 | Contract deployed and verified on Arc Testnet | PASS |
-| 2 | Four research items published through the deployed Live Collector | PASS |
-| 3 | Exact original preimage persisted and recoverable from Walrus | PASS |
-| 4 | Morse entry, Walrus blob, and Sui digest linked to the Arc item | PASS |
-| 5 | Live `GET /api/receipts/[id]` returns `MATCH` for every app item | PASS |
-| 6 | Real Arc USDC unlock confirmed on chain | PASS |
-| 7 | Unauthorized wallet blocked from the gated thesis | PASS |
-| 8 | Tampered commitment produces `HASH_MISMATCH` | PASS |
-| 9 | Simulated Morse failure does not publish or mark verified | PASS |
-| 10 | Receipt verification re-run against the public deployment after restart | PASS |
-| 11 | Walletless proof sheet re-verifies without an account | PASS |
-
 ## Demo
 
 The narrated walkthrough is on YouTube: **https://youtu.be/SK9m3b3LHY0**
 
-The source file is also in the repository at [`ops/demo/evidence-vault-demo.mp4`](ops/demo/evidence-vault-demo.mp4). It runs 99 seconds, 1280x720 H.264 with an AAC narration track, and it covers:
+The source file is also in the repository at [`ops/demo/evidence-vault-demo.mp4`](ops/demo/evidence-vault-demo.mp4). It runs 99.4 seconds, 1280x720 H.264 with an AAC narration track:
 
 1. The live vault with contract-backed counters and verification badges.
 2. A receipt with source cards, the four-row ledger, and browser re-verification.
 3. The walletless proof sheet at `/verify/9`.
 4. The Tamper Lab and its five-probe attack matrix.
 5. The three publish paths, Judge Demo Mode, and the Live Collector.
-6. The trust boundaries in `/docs`.
-7. The keyless CLI verifier.
-8. The closing card with the live URL and acceptance status.
+6. The trust boundaries in `/docs`, the keyless CLI verifier, and the closing card.
 
 Exact duration, dimensions, codecs, byte size, and SHA-256 are in [`ops/demo/demo.json`](ops/demo/demo.json).
 
-## Limits and deliberate non-goals
+## Limits
 
 - **Walrus Testnet is not permanent.** Blobs are registered for up to 53 epochs. Each receipt reads the current Walrus epoch and shows the remaining runway against the blob's end epoch. Renewal is manual.
-- **The gated thesis is server-released.** It is encrypted at rest and released only after the on-chain unlock check, but the contract cannot enforce that a server returns the promised text. `thesisHash` lets a buyer detect substitution after release; it does not guarantee availability.
+- **The gated thesis is server-released.** The contract enforces the unlock, but it cannot enforce that a server returns the promised text. `thesisHash` lets a buyer detect substitution after release; it does not guarantee availability.
 - **The commitment proves integrity, not truth.** A `MATCH` means the bytes served by Walrus hash to the Arc commitment. It does not mean the evidence is accurate or complete.
 - **Single-writer runtime.** SQLite, local preimages, and an in-process publish job target a testnet demonstration. There is no external queue or horizontal scaling. A lost Morse response is reconciled by entry name before any Arc call; an ambiguous Arc broadcast is surfaced as `arc_unknown` for manual reconciliation.
 - **Judge Demo Mode spends the publisher key.** Anyone who can reach `/publish` while `JUDGE_DEMO_MODE=1` can create a real item with the server-held key. It is a testnet affordance, not a production authorization model.
