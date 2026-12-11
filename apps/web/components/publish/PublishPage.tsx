@@ -103,6 +103,7 @@ export function PublishPage() {
               />
             ) : null}
             <PublisherGate
+              index={judgeAvailable ? "03" : "02"}
               onAuthorized={(address) => setSession({ kind: "publisher", address })}
             />
           </div>

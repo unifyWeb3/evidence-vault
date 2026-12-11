@@ -1,6 +1,6 @@
 # Submission — Evidence Vault
 
-Generated 2026-12-10T18:45:26.064Z from the public acceptance evidence in `ops/acceptance/public/`. Every identifier, hash, count, and duration below is copied from `ops/claims.json`.
+Generated 2026-12-11T10:16:21.853Z from the public acceptance evidence in `ops/acceptance/public/`. Every identifier, hash, count, and duration below is copied from `ops/claims.json`.
 
 ## Fields
 
@@ -16,10 +16,11 @@ Generated 2026-12-10T18:45:26.064Z from the public acceptance evidence in `ops/a
 | Contract verified | yes (Blockscout) |
 | Repository URL | https://github.com/unifyWeb3/evidence-vault |
 | Live app URL | https://evidence-vault-one.vercel.app |
-| Live-ingested item | item 10 — Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice (Arc tx `0xce410584f0dffe1285e804156461061c5435deaa8b3c217c1dc50b1d12c5dfcc`, Morse entry 11) |
-| Demo video | `ops/demo/evidence-vault-demo.mp4` — 99.6 s, 1280×720, H.264, 2,880,022 bytes |
-| Demo video SHA-256 | `07daf854750b6062e2decc9b4f12808776d6f676824077e4a52ef3d7a409f1d7` |
-| Acceptance report | `ops/acceptance/results.md` — 10 / 10 PASS |
+| Proof sheet | https://evidence-vault-one.vercel.app/verify/9 (no wallet, no account, no same-origin API call) |
+| Live-ingested items | items 7, 8, 9, 10 via the Live Collector; representative item 10 — Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice (Arc tx `0xce410584f0dffe1285e804156461061c5435deaa8b3c217c1dc50b1d12c5dfcc`, Morse entry 11) |
+| Demo video | `ops/demo/evidence-vault-demo.mp4` — 99.4 s, 1280×720, H.264, AAC narration (2 ch, 48 kHz), 6,047,250 bytes |
+| Demo video SHA-256 | `25505340c0260cf1ad5042e4ac48abf30eae4ad118a33479c19412a304d16c3e` |
+| Acceptance report | `ops/acceptance/results.md` — 11 / 11 PASS |
 | Claims registry | `ops/claims.json` |
 
 ## Published items
@@ -42,17 +43,18 @@ A real unlock is on chain for item 4: buyer `0x246C408BAe6103151981d1a329D4Aa39d
 
 ## What the demo shows
 
-1. The live vault at the public URL: every item stores its evidence bytes on Walrus and commits `keccak256` on Arc.
-2. A receipt with the four-row cryptographic ledger, structured source cards (claim, URL, timestamp, raw JSON toggle), and the creator track record.
-3. **Re-verify Live** running in the browser: `eth_chainId`, `getItem`, the Walrus blob, a local `keccak256` recompute, and a `MATCH` verdict with no backend call.
-4. The **Collect Live Evidence** tab: an Arc tx hash, an Arc address, or an HTTPS source become a structured evidence packet with exact capture timestamps.
-5. The item published through that collector (item 10), its receipt, and its two captured sources.
-6. The tamper fixture returning `HASH_MISMATCH`.
-7. The independent CLI verifier output for a matching item and for the tampered item.
+1. The Phase 3 landing page: contract-backed counters, the live vault table with category, source count, byte size, creator score, and a live `VERIFIED MATCH` badge.
+2. A receipt with the evidence source cards above the four-row cryptographic ledger, structured capture values, and the creator track record read from Arc state.
+3. **Re-verify Live** on a receipt and the standalone **proof sheet** at `/verify/9`: `eth_chainId`, `getItem`, the Walrus blob, a local `keccak256` recompute, and a `MATCH` verdict with no wallet, account, or backend call.
+4. The **Tamper Lab**: five named probes run locally. The control must match, four attacks must not, and the summary reads `4 / 4 attacks refused`. Then one byte of the fetched blob is edited in place, the browser recomputes `keccak256`, and the verdict flips to `HASH_MISMATCH`; reset restores `VERIFIED MATCH`.
+5. **Judge Demo Mode** on `/publish`: one click starts a custodial session, and the Live Collector turns an Arc transaction, an Arc address, or an HTTPS source into a structured packet. The demo shows items 7–10 already published through this path.
+6. Item 10, its 3 captured sources, and the tamper fixture returning `HASH_MISMATCH`.
+7. The independent CLI verifier output for matching items and for the tampered item.
 
 ## Zero-trust verification
 
-Browser: item 5 MATCH in 6 steps, item 6 MATCH in 6 steps, item 7 MATCH in 6 steps, item 8 MATCH in 6 steps, item 9 MATCH in 6 steps, item 10 MATCH in 6 steps, item 2 HASH_MISMATCH in 5 steps. Same-origin `/api/` calls during verification: 0, 0, 0, 0, 0, 0, 0.
+Browser: item 5 MATCH in 6 steps, item 6 MATCH in 6 steps, item 7 MATCH in 6 steps, item 8 MATCH in 6 steps, item 9 MATCH in 6 steps, item 10 MATCH in 6 steps. Same-origin `/api/` calls during verification: 0, 0, 0, 0, 0, 0.
+Proof sheet: item 9 returned MATCH across 4 checks with 0 same-origin `/api/` calls; the mismatch fixture item 2 returned HASH_MISMATCH.
 
 | CLI run | Verdict | Exit code |
 | --- | --- | --- |
@@ -67,11 +69,13 @@ Browser: item 5 MATCH in 6 steps, item 6 MATCH in 6 steps, item 7 MATCH in 6 ste
 | `node scripts/verify-item.mjs 2` | HASH_MISMATCH | 1 |
 | `node scripts/verify-item.mjs 999999` | ITEM_NOT_FOUND | 1 |
 
-## Phase 2.1 architecture
+## Phase 3 architecture
 
 - **Persistent state.** SQLite lives on the function's local disk and is snapshotted to a private Vercel Blob after every mutation; each cold start hydrates the newest snapshot. This survives restarts and redeploys; it is still single-writer.
 - **Live collector.** `/publish` keeps the raw JSON mode and adds a *Collect Live Evidence* tab. The server fetches the target (Arc receipt, logs, balance, block number, or URL content), formats a canonical evidence packet with `capturedAt` timestamps and source URLs, and feeds the existing `serializeEvidence()` → Morse (`--epochs 53`) → Walrus readback → Arc `publishItem` pipeline.
-- **Browser verifier.** The receipt page's *Re-verify Live* button calls `https://rpc.testnet.arc.io` and `https://aggregator.walrus-testnet.walrus.space/v1/blobs/<blobId>` directly from the browser and recomputes `keccak256` locally.
+- **Wallet publish.** The server prepares and pins the evidence, returns the exact `publishItem` arguments, and the publisher's EVM wallet signs the transaction on Arc 5042002. `POST /api/publish { draftId, txHash }` confirms the receipt, checks the signer and hashes, and links the item.
+- **Judge Demo Mode.** `POST /api/auth/judge` is gated on `JUDGE_DEMO_MODE=1` and creates a custodial session on the publisher key, so a reviewer can run the full collector → Morse/Walrus → Arc pipeline without a wallet or testnet USDC.
+- **Browser verifier and Tamper Lab.** The receipt page's *Re-verify Live* button calls `https://rpc.testnet.arc.io` and `https://aggregator.walrus-testnet.walrus.space/v1/blobs/<blobId>` directly from the browser and recomputes `keccak256` locally. The Tamper Lab edits the fetched blob in place and recomputes again, with no backend call.
 - **CLI verifier.** `scripts/verify-item.mjs <itemId>` does the same reads with no API keys and no app server, printing `MATCH`, `HASH_MISMATCH`, or `ITEM_NOT_FOUND` and exiting non-zero on any failure.
 
 ## Verification commands
@@ -82,6 +86,10 @@ node scripts/verify-item.mjs 1
 node scripts/verify-item.mjs 4
 node scripts/verify-item.mjs 5
 node scripts/verify-item.mjs 6
+node scripts/verify-item.mjs 7
+node scripts/verify-item.mjs 8
+node scripts/verify-item.mjs 9
+node scripts/verify-item.mjs 10
 node scripts/verify-item.mjs 2       # exits 1 with HASH_MISMATCH by design
 node scripts/verify-item.mjs 999999  # exits 1 with ITEM_NOT_FOUND
 node apps/web/scripts/acceptance-stranger.mjs 1
@@ -94,13 +102,6 @@ node scripts/build-report.mjs        # regenerates ops/claims.json, this file, a
 ## Scope and limitations
 
 - Testnet only: Arc Testnet and Walrus Testnet. Nothing here is audited, and the tokens are worthless.
-- Walrus testnet blobs are registered for up to 53 epochs (the maximum). Each receipt reads the current Walrus epoch and shows the remaining runway. Renewal is manual, and the blobs are not permanent.
+- Walrus testnet blobs are registered for 53 epochs (the maximum). They are not permanent.
 - A `MATCH` proves the bytes match the commitment. It does not prove the evidence is true.
 - The gated thesis is encrypted at rest and released only after an on-chain unlock is confirmed for that wallet.
-
-## Before submitting
-
-- [x] Source published to a public repository.
-- [x] Public app URL serving the same build as the tested artifact.
-- [ ] Upload the demo video to the event's video field (the file is in this repository).
-- [x] No `.env.local`, key material, `apps/web/data/`, `.vercel`, or `node_modules` in the repository or the archive.

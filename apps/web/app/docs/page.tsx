@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ARC_CHAIN_ID, ARC_VAULT_ADDRESS, MORSE_PUBLICATION_ID } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
@@ -242,6 +243,19 @@ export default function DocsPage() {
               <tbody>
                 <tr>
                   <td>
+                    <Link className="mono" href="/verify/10">
+                      /verify/&lt;id&gt;
+                    </Link>{" "}
+                    proof sheet
+                  </td>
+                  <td>
+                    The same Arc RPC and Walrus aggregator, with no wallet, no account, and no
+                    application shell
+                  </td>
+                  <td>Four named checks and a readable verdict</td>
+                </tr>
+                <tr>
+                  <td>
                     <span className="mono">Re-verify Live</span> on a receipt
                   </td>
                   <td>
@@ -270,7 +284,8 @@ export default function DocsPage() {
                   <td>
                     <span className="mono">Tamper lab</span> on a receipt
                   </td>
-                  <td>The blob in the browser, edited in place, hashed locally
+                  <td>The blob in the browser, run through five named probes, then edited in place
+                    and hashed locally
                   </td>
                   <td>
                     <span className="mono">VERIFIED MATCH</span> or{" "}
@@ -284,7 +299,9 @@ export default function DocsPage() {
               <p>
                 The browser check makes <strong>zero</strong> same-origin requests to this
                 application. It talks to the Arc RPC and the Walrus aggregator directly, so a
-                compromised or unavailable backend cannot change the verdict.
+                compromised or unavailable backend cannot change the verdict. The tamper lab uses
+                the same rule: its first probe is a control that must match, and the remaining
+                probes must not.
               </p>
             </div>
           </section>

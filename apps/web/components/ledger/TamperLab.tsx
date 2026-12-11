@@ -114,6 +114,73 @@ export function TamperLab({
     arcEvidenceHash.length > 2 &&
     computedHash.toLowerCase() === arcEvidenceHash.toLowerCase();
 
+  const probes = useMemo(() => {
+    if (state !== "ready" || !originalBytes) return [];
+    const encoder = new TextEncoder();
+    const extension = new Uint8Array(originalBytes.length + 1);
+    extension.set(originalBytes);
+    extension[extension.length - 1] = 0x20;
+    const brace = originalText.indexOf("{");
+    const reformatted = encoder.encode(
+      brace >= 0
+        ? `${originalText.slice(0, brace + 1)} ${originalText.slice(brace + 1)}`
+        : `${originalText} `,
+    );
+
+    const candidates = [
+      {
+        id: "control",
+        name: "Control: pristine preimage",
+        attack: "No change. This row must match, or the harness cannot be trusted.",
+        expected: true,
+        bytes: originalBytes,
+      },
+      {
+        id: "substitution",
+        name: "Single-byte substitution",
+        attack: "One character changed inside a JSON string, same length.",
+        expected: false,
+        bytes: encoder.encode(tamperOneByte(originalText)),
+      },
+      {
+        id: "truncation",
+        name: "One-byte truncation",
+        attack: "The final byte is removed.",
+        expected: false,
+        bytes: originalBytes.slice(0, -1),
+      },
+      {
+        id: "extension",
+        name: "One-byte extension",
+        attack: "A single trailing space is appended.",
+        expected: false,
+        bytes: extension,
+      },
+      {
+        id: "reformat",
+        name: "Whitespace injection",
+        attack: "One space after the opening brace. Same JSON value, different bytes.",
+        expected: false,
+        bytes: reformatted,
+      },
+    ];
+
+    return candidates.map((probe) => {
+      const hash = toHex(keccak_256(probe.bytes));
+      const rowMatches =
+        arcEvidenceHash.length > 2 && hash.toLowerCase() === arcEvidenceHash.toLowerCase();
+      return {
+        ...probe,
+        matches: rowMatches,
+        asExpected: probe.expected ? rowMatches : !rowMatches,
+      };
+    });
+  }, [state, originalBytes, originalText, arcEvidenceHash]);
+
+  const control = probes[0] ?? null;
+  const attacks = probes.slice(1);
+  const attacksRefused = attacks.filter((probe) => probe.asExpected).length;
+
   const edited = text !== originalText;
   const byteDelta = useMemo(() => {
     if (!edited || !originalBytes) return 0;
@@ -128,9 +195,10 @@ export function TamperLab({
         <div>
           <h2>Tamper lab</h2>
           <p>
-            The payload below is fetched from the Walrus aggregator in this browser. Edit one
-            character and watch the locally computed <span className="mono">keccak256</span> stop
-            matching the immutable commitment on Arc.
+            Five probes run locally against the fetched blob. The first is a control that must
+            match; the rest change one thing and must not. Then edit the payload yourself and watch
+            the locally computed <span className="mono">keccak256</span> stop matching the immutable
+            commitment on Arc.
           </p>
         </div>
         <span
@@ -164,6 +232,45 @@ export function TamperLab({
 
         {state === "ready" ? (
           <>
+            <div className="tamper-matrix">
+              <div className="tamper-matrix-head">
+                <span className="tamper-matrix-title">Attack matrix</span>
+                <span className="tamper-score mono">
+                  {control
+                    ? control.matches
+                      ? `${attacksRefused} / ${attacks.length} attacks refused · control passed`
+                      : "Control failed · attacks not scored"
+                    : "Computing"}
+                </span>
+              </div>
+              <ol className="tamper-probes">
+                {probes.map((probe) => (
+                  <li
+                    key={probe.id}
+                    className={`tamper-probe${probe.asExpected ? " is-pass" : " is-fail"}`}
+                  >
+                    <span className="tamper-probe-mark" aria-hidden="true">
+                      {probe.asExpected ? "✓" : "×"}
+                    </span>
+                    <span className="tamper-probe-name">{probe.name}</span>
+                    <span className="tamper-probe-attack">{probe.attack}</span>
+                    <span className="tamper-probe-values mono">
+                      expected {probe.expected ? "Match" : "Mismatch"} · observed{" "}
+                      {probe.matches ? "Match" : "Mismatch"}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <p className="hint tamper-matrix-note">
+              {control && !control.matches
+                ? "The control row failed, so the attack rows are not scored. This item's commitment already disagrees with its preimage."
+                : "Every row is hashed in this browser from the bytes the aggregator serves. The control proves the harness can produce a match; the attack rows prove that changed bytes cannot."}
+            </p>
+
+            <h3 className="tamper-subhead">Edit the payload yourself</h3>
+
             <textarea
               className="tamper-textarea"
               aria-label="Walrus payload, editable"

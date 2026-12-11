@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export function JudgeGate({ onAuthorized }: { onAuthorized: (address: string) => void }) {
+export function JudgeGate({
+  onAuthorized,
+  index = "02",
+}: {
+  onAuthorized: (address: string) => void;
+  index?: string;
+}) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -26,7 +32,7 @@ export function JudgeGate({ onAuthorized }: { onAuthorized: (address: string) =>
   return (
     <div className="access-card access-card-featured">
       <div className="access-card-top">
-        <span className="access-index">02</span>
+        <span className="access-index">{index}</span>
       </div>
       <h2>Judge Demo Mode</h2>
       <p>

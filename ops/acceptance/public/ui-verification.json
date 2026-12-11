@@ -1,11 +1,12 @@
 {
   "check": "browser-direct verification against the public Phase 3 deployment",
-  "at": "2026-12-10T18:41:37.730Z",
+  "at": "2026-12-11T09:50:51.396Z",
   "base": "https://evidence-vault-one.vercel.app",
   "results": [
     {
       "itemId": 5,
       "badge": "MATCH",
+      "badgeLabel": "Match",
       "steps": 6,
       "ledgerRows": 4,
       "sourceCards": 2,
@@ -18,6 +19,7 @@
     {
       "itemId": 6,
       "badge": "MATCH",
+      "badgeLabel": "Match",
       "steps": 6,
       "ledgerRows": 4,
       "sourceCards": 2,
@@ -30,6 +32,7 @@
     {
       "itemId": 7,
       "badge": "MATCH",
+      "badgeLabel": "Match",
       "steps": 6,
       "ledgerRows": 4,
       "sourceCards": 3,
@@ -42,6 +45,7 @@
     {
       "itemId": 8,
       "badge": "MATCH",
+      "badgeLabel": "Match",
       "steps": 6,
       "ledgerRows": 4,
       "sourceCards": 1,
@@ -54,6 +58,7 @@
     {
       "itemId": 9,
       "badge": "MATCH",
+      "badgeLabel": "Match",
       "steps": 6,
       "ledgerRows": 4,
       "sourceCards": 3,
@@ -66,19 +71,8 @@
     {
       "itemId": 10,
       "badge": "MATCH",
+      "badgeLabel": "Match",
       "steps": 6,
-      "ledgerRows": 4,
-      "sourceCards": 3,
-      "rawToggle": 3,
-      "trackHeading": 1,
-      "sameOriginApiRequestsDuringVerification": 0,
-      "arcRpcRequests": 2,
-      "walrusRequests": 1
-    },
-    {
-      "itemId": 2,
-      "badge": "HASH_MISMATCH",
-      "steps": 5,
       "ledgerRows": 4,
       "sourceCards": 3,
       "rawToggle": 3,
@@ -90,12 +84,29 @@
   ],
   "tamperLab": {
     "itemId": 9,
-    "beforeVerdict": "VERIFIED MATCH",
+    "beforeVerdict": "Verified match",
     "tamperedVerdict": "HASH_MISMATCH",
-    "resetVerdict": "VERIFIED MATCH",
+    "resetVerdict": "Verified match",
+    "matrixProbes": 5,
+    "matrixPassed": 5,
+    "matrixScore": "4 / 4 attacks refused · control passed",
     "sameOriginApiRequestsDuringTamper": 0,
     "arcRpcRequests": 0,
     "walrusRequests": 0,
+    "passed": true
+  },
+  "proofPage": {
+    "itemId": 9,
+    "verdict": "MATCH",
+    "checks": 4,
+    "checksPassed": 4,
+    "sameOriginApiRequests": 0,
+    "arcRpcRequests": 2,
+    "walrusRequests": 1,
+    "bodyWidth": 0,
+    "tamperItemId": 2,
+    "tamperVerdict": "HASH_MISMATCH",
+    "tamperChecksPassed": 3,
     "passed": true
   },
   "collector": {
@@ -108,13 +119,10 @@
       9,
       8,
       7,
-      6,
-      5,
-      4,
-      3,
-      1
+      6
     ],
-    "asOfBlock": 76640644
+    "asOfBlock": 76749643
   },
+  "homeTitle": "Research with a receipt",
   "passed": true
 }

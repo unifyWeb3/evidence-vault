@@ -51,6 +51,9 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
           <div className="receipt-head-meta">
             <span className="micro">Arc Testnet</span>
             <span className="receipt-chain">5042002</span>
+            <Link className="text-link" href={`/verify/${itemId}`}>
+              Open proof sheet
+            </Link>
             <a
               className="text-link"
               href={`https://explorer.testnet.arc.io/address/${item.creator}`}

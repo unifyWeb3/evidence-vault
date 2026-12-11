@@ -1,6 +1,6 @@
 # Acceptance results — Evidence Vault
 
-Generated 2026-12-10T18:45:26.064Z from public evidence captured against the deployed app, Arc RPC, the Walrus aggregator, and the Arc explorer. 10/10 checks pass.
+Generated 2026-12-11T10:16:21.853Z from public evidence captured against the deployed app, Arc RPC, the Walrus aggregator, and the Arc explorer. 11/11 checks pass.
 
 ## Public identifiers
 
@@ -50,6 +50,7 @@ Creator track record read from vault state: 10 published, 3 unlocks, 750000 earn
 | 8 | Tampered commitment produces HASH_MISMATCH | PASS | `ops/acceptance/public/08-tamper.json`<br>`ops/acceptance/public/08-tamper-receipt.json` |
 | 9 | Simulated Morse failure does not publish or mark verified | PASS | `ops/acceptance/public/09-morse-failure.json` |
 | 10 | Receipt verification re-run against the public deployment after restart | PASS | `ops/acceptance/public/10-restart.json` |
+| 11 | Walletless proof sheet re-verifies without an account | PASS | `ops/acceptance/public/ui-verification.json`<br>`ops/acceptance/public/ui/verify-9.png`<br>`ops/acceptance/public/ui/verify-2-mismatch.png` |
 
 ## Check details
 
@@ -93,6 +94,10 @@ itemCount 10 → 10; status upload_failed; arc step idle; no Arc tx, no item id,
 
 after restart: items 1, 3, 4, 7, 8, 9, 10 MATCH/MATCH/MATCH/MATCH/MATCH/MATCH/MATCH, tamper item 2 HASH_MISMATCH
 
+### 11. Walletless proof sheet re-verifies without an account — PASS
+
+item 9: MATCH with 4/4 checks, 0 same-origin API calls, 2 Arc RPC calls, 1 Walrus fetch; mismatch fixture item 2 returned HASH_MISMATCH
+
 ## Independent CLI verification
 
 `scripts/verify-item.mjs <itemId>` reads Arc and Walrus directly, recomputes `keccak256`, and requires no API keys or app server. Exit code is 0 only on `MATCH`.
@@ -122,9 +127,22 @@ after restart: items 1, 3, 4, 7, 8, 9, 10 MATCH/MATCH/MATCH/MATCH/MATCH/MATCH/MA
 | 8 | MATCH | 6 | 0 | 2 | 1 | 4 | 1 |
 | 9 | MATCH | 6 | 0 | 2 | 1 | 4 | 3 |
 | 10 | MATCH | 6 | 0 | 2 | 1 | 4 | 3 |
-| 2 | HASH_MISMATCH | 5 | 0 | 2 | 1 | 4 | 3 |
 
-Evidence: `ops/acceptance/public/ui-verification.json`, `ops/acceptance/public/ui/receipt9-verified.png`, `ops/acceptance/public/ui/receipt9-tamper-mismatch.png`, `ops/acceptance/public/ui/home-phase3.png`.
+Evidence: `ops/acceptance/public/ui-verification.json`, `ops/acceptance/public/ui/receipt9-verified.png`, `ops/acceptance/public/ui/receipt9-tamper-mismatch.png`, `ops/acceptance/public/ui/verify-9.png`, `ops/acceptance/public/ui/home-phase3.png`.
+
+## Walletless proof sheet
+
+`/verify/<id>` renders outside the app shell: no wallet, no account, and no same-origin API call. It runs four named checks against Arc and Walrus and recomputes the hash in the browser.
+
+| Field | Value |
+| --- | --- |
+| Item | 9 |
+| Verdict | MATCH |
+| Checks passed | 4 / 4 |
+| Same-origin API calls | 0 |
+| Arc RPC calls | 2 |
+| Walrus fetches | 1 |
+| Mismatch fixture (item 2) | HASH_MISMATCH, 3 / 4 checks |
 
 ## Reproduce the verification
 

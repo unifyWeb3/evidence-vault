@@ -28,9 +28,10 @@
     "url": "https://aggregator.walrus-testnet.walrus.space/v1/blobs/yPghqj3U6bvcXvoj4eV4Lq4CnmHnzNCAFJMxps0xUn4",
     "httpStatus": 200,
     "bytes": 4053,
-    "fetchedAt": "2026-12-10T18:44:13.405Z",
+    "fetchedAt": "2026-12-11T08:18:47.431Z",
     "registeredEpoch": 607,
     "endEpoch": 660,
+    "currentEpoch": 608,
     "error": null
   },
   "localPreimage": {
@@ -43,7 +44,7 @@
     "algorithm": "keccak256",
     "hash": "0xfced28e1466174962871a58482978d32d84a905ecae59827fb7d0a55d5a0d55e",
     "matchesArc": true,
-    "checkedAt": "2026-12-10T18:44:13.405Z"
+    "checkedAt": "2026-12-11T08:18:47.431Z"
   },
   "packet": {
     "author": {

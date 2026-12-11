@@ -38,6 +38,7 @@ const morseFailure = readJson("09-morse-failure.json");
 const restart = readJson("10-restart.json");
 const cliCheck = readJson("cli-verification.json");
 const uiVerification = readJson("ui-verification.json");
+const proofPage = uiVerification.proofPage ?? null;
 
 const receipts = new Map(
   PUBLIC_ITEMS.map((id) => [id, readJson(`receipt-${id}.json`)]),
@@ -204,6 +205,22 @@ const checks = [
     evidence: ["10-restart.json"],
     detail: `after restart: items 1, 3, 4, 7, 8, 9, 10 ${[restart.item1, restart.item3, restart.item4, restart.item7, restart.item8, restart.item9, restart.item10].map((entry) => entry?.verdict).join("/")}, tamper item 2 ${restart.tamper?.verdict}`,
   },
+  {
+    id: 11,
+    name: "Walletless proof sheet re-verifies without an account",
+    passed:
+      proofPage?.passed === true &&
+      proofPage.itemId === 9 &&
+      proofPage.verdict === "MATCH" &&
+      proofPage.checks === 4 &&
+      proofPage.checksPassed === 4 &&
+      proofPage.sameOriginApiRequests === 0 &&
+      proofPage.tamperVerdict === "HASH_MISMATCH",
+    evidence: ["ui-verification.json", "ui/verify-9.png", "ui/verify-2-mismatch.png"],
+    detail: proofPage
+      ? `item ${proofPage.itemId}: ${proofPage.verdict} with ${proofPage.checksPassed}/${proofPage.checks} checks, ${proofPage.sameOriginApiRequests} same-origin API calls, ${proofPage.arcRpcRequests} Arc RPC calls, ${proofPage.walrusRequests} Walrus fetch; mismatch fixture item ${proofPage.tamperItemId} returned ${proofPage.tamperVerdict}`
+      : "proof page evidence missing",
+  },
 ];
 
 const allPassed = checks.every((check) => check.passed);
@@ -234,7 +251,8 @@ const uiOk =
   }) &&
   uiVerification.collector?.collectorVisible === true &&
   uiVerification.collector?.rawTabVisible === true &&
-  uiVerification.tamperLab?.passed === true;
+  uiVerification.tamperLab?.passed === true &&
+  proofPage?.passed === true;
 const uiItem = (id) => uiResults.find((entry) => entry.itemId === id) ?? null;
 
 const demoFile = path.join(root, "ops", "demo", "demo.json");
@@ -307,9 +325,11 @@ const claims = {
     screenshots: [
       "ui/receipt9-verified.png",
       "ui/receipt9-tamper-mismatch.png",
+      "ui/verify-9.png",
       "ui/home-phase3.png",
     ],
   },
+  proofPage,
   cliVerification: {
     passed: cliOk,
     script: "scripts/verify-item.mjs",
@@ -422,6 +442,28 @@ lines.push(
   `Evidence: \`ops/acceptance/public/ui-verification.json\`, ${claims.browserVerification.screenshots.map((file) => `\`ops/acceptance/public/${file}\``).join(", ")}.`,
 );
 lines.push("");
+lines.push("## Walletless proof sheet");
+lines.push("");
+lines.push(
+  "`/verify/<id>` renders outside the app shell: no wallet, no account, and no same-origin API call. It runs four named checks against Arc and Walrus and recomputes the hash in the browser.",
+);
+lines.push("");
+if (proofPage) {
+  lines.push("| Field | Value |");
+  lines.push("| --- | --- |");
+  lines.push(`| Item | ${proofPage.itemId} |`);
+  lines.push(`| Verdict | ${proofPage.verdict} |`);
+  lines.push(`| Checks passed | ${proofPage.checksPassed} / ${proofPage.checks} |`);
+  lines.push(`| Same-origin API calls | ${proofPage.sameOriginApiRequests} |`);
+  lines.push(`| Arc RPC calls | ${proofPage.arcRpcRequests} |`);
+  lines.push(`| Walrus fetches | ${proofPage.walrusRequests} |`);
+  lines.push(
+    `| Mismatch fixture (item ${proofPage.tamperItemId}) | ${proofPage.tamperVerdict}, ${proofPage.tamperChecksPassed} / ${proofPage.checks} checks |`,
+  );
+} else {
+  lines.push("Proof sheet evidence is missing from `ui-verification.json`.");
+}
+lines.push("");
 lines.push("## Reproduce the verification");
 lines.push("");
 lines.push("```sh");
@@ -499,12 +541,18 @@ submission.push(`| Contract verified | ${claims.contract.isVerified ? "yes" : "n
 submission.push(`| Repository URL | ${REPOSITORY_URL} |`);
 submission.push(`| Live app URL | ${LIVE_URL} |`);
 submission.push(
+  `| Proof sheet | ${LIVE_URL}/verify/9 (no wallet, no account, no same-origin API call) |`,
+);
+submission.push(
   `| Live-ingested items | items ${itemPublish.publishedItems?.map((item) => item.itemId).join(", ")} via the Live Collector; representative item ${itemPublish.itemId} — ${itemPublish.title} (Arc tx \`${itemPublish.arcTxHash}\`, Morse entry ${itemPublish.morseEntryId}) |`,
 );
 if (demo) {
   const codec = String(demo.codec ?? "").toUpperCase() === "H264" ? "H.264" : String(demo.codec ?? "").toUpperCase();
+  const narration = demo.audio
+    ? `, ${String(demo.audio.codec ?? "").toUpperCase()} narration (${demo.audio.channels} ch, ${Number(demo.audio.sampleRate) / 1000} kHz)`
+    : "";
   submission.push(
-    `| Demo video | \`${demo.file}\` — ${demo.durationSeconds} s, ${demo.width}×${demo.height}, ${codec}, ${demo.bytes.toLocaleString("en-US")} bytes |`,
+    `| Demo video | \`${demo.file}\` — ${demo.durationSeconds} s, ${demo.width}×${demo.height}, ${codec}${narration}, ${demo.bytes.toLocaleString("en-US")} bytes |`,
   );
   submission.push(`| Demo video SHA-256 | \`${demo.sha256}\` |`);
 } else {
@@ -540,10 +588,10 @@ submission.push(
   "2. A receipt with the evidence source cards above the four-row cryptographic ledger, structured capture values, and the creator track record read from Arc state.",
 );
 submission.push(
-  "3. **Re-verify Live** running in the browser: `eth_chainId`, `getItem`, the Walrus blob, a local `keccak256` recompute, and a `MATCH` verdict with no backend call.",
+  "3. **Re-verify Live** on a receipt and the standalone **proof sheet** at `/verify/9`: `eth_chainId`, `getItem`, the Walrus blob, a local `keccak256` recompute, and a `MATCH` verdict with no wallet, account, or backend call.",
 );
 submission.push(
-  "4. The **Tamper Lab**: one byte of the fetched blob is edited in place, the browser recomputes `keccak256`, and the verdict flips to `HASH_MISMATCH`; reset restores `VERIFIED MATCH`.",
+  "4. The **Tamper Lab**: five named probes run locally. The control must match, four attacks must not, and the summary reads `4 / 4 attacks refused`. Then one byte of the fetched blob is edited in place, the browser recomputes `keccak256`, and the verdict flips to `HASH_MISMATCH`; reset restores `VERIFIED MATCH`.",
 );
 submission.push(
   "5. **Judge Demo Mode** on `/publish`: one click starts a custodial session, and the Live Collector turns an Arc transaction, an Arc address, or an HTTPS source into a structured packet. The demo shows items 7–10 already published through this path.",
@@ -558,6 +606,11 @@ submission.push("");
 submission.push(
   `Browser: ${claims.browserVerification.results.map((entry) => `item ${entry.itemId} ${entry.verdict} in ${entry.steps} steps`).join(", ")}. Same-origin \`/api/\` calls during verification: ${claims.browserVerification.results.map((entry) => entry.sameOriginApiRequests).join(", ")}.`,
 );
+if (proofPage) {
+  submission.push(
+    `Proof sheet: item ${proofPage.itemId} returned ${proofPage.verdict} across ${proofPage.checks} checks with ${proofPage.sameOriginApiRequests} same-origin \`/api/\` calls; the mismatch fixture item ${proofPage.tamperItemId} returned ${proofPage.tamperVerdict}.`,
+  );
+}
 submission.push("");
 submission.push("| CLI run | Verdict | Exit code |");
 submission.push("| --- | --- | --- |");
@@ -621,13 +674,6 @@ submission.push(
 submission.push(
   "- The gated thesis is encrypted at rest and released only after an on-chain unlock is confirmed for that wallet.",
 );
-submission.push("");
-submission.push("## Before submitting");
-submission.push("");
-submission.push("- [x] Source published to a public repository.");
-submission.push("- [x] Public app URL serving the same build as the tested artifact.");
-submission.push("- [ ] Upload the demo video to the event's video field (the file is in this repository).");
-submission.push("- [x] No `.env.local`, key material, `apps/web/data/`, `.vercel`, or `node_modules` in the repository or the archive.");
 submission.push("");
 
 writeFileSync(path.join(root, "ops", "submission.md"), submission.join("\n"));

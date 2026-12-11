@@ -16,8 +16,12 @@ export function Masthead() {
   const pathname = usePathname();
   const [address, setAddress] = useState<string | null>(null);
   const [kind, setKind] = useState<string | null>(null);
+  // The proof sheet is deliberately walletless: it renders its own bare header
+  // and must not call the session endpoint from the browser.
+  const bare = pathname.startsWith("/verify/");
 
   useEffect(() => {
+    if (bare) return;
     let cancelled = false;
     fetch("/api/auth/me", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
@@ -34,7 +38,9 @@ export function Masthead() {
     return () => {
       cancelled = true;
     };
-  }, [pathname]);
+  }, [pathname, bare]);
+
+  if (bare) return null;
 
   const onVault = pathname === "/" || pathname.startsWith("/receipts");
 

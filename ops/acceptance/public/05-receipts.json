@@ -1,6 +1,6 @@
 {
   "check": "5 - live GET /api/receipts/[id] returns MATCH",
-  "at": "2026-12-10T18:44:16.555Z",
+  "at": "2026-12-11T08:18:48.545Z",
   "base": "https://evidence-vault-one.vercel.app",
   "items": [
     {

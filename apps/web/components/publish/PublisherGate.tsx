@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export function PublisherGate({ onAuthorized }: { onAuthorized: (address: string) => void }) {
+export function PublisherGate({
+  onAuthorized,
+  index = "03",
+}: {
+  onAuthorized: (address: string) => void;
+  index?: string;
+}) {
   const [passphrase, setPassphrase] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -33,7 +39,7 @@ export function PublisherGate({ onAuthorized }: { onAuthorized: (address: string
   return (
     <form className="access-card" onSubmit={submit}>
       <div className="access-card-top">
-        <span className="access-index">03</span>
+        <span className="access-index">{index}</span>
       </div>
       <h2>Publisher access</h2>
       <p>

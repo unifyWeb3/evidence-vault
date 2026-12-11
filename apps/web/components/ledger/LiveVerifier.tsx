@@ -55,7 +55,18 @@ export function useLiveVerification(itemId: string) {
     computedHash: string | null;
     blobId: string | null;
     bytes: number | null;
-  }>({ evidenceHash: null, computedHash: null, blobId: null, bytes: null });
+    creator: string | null;
+    publishedAt: number | null;
+    title: string | null;
+  }>({
+    evidenceHash: null,
+    computedHash: null,
+    blobId: null,
+    bytes: null,
+    creator: null,
+    publishedAt: null,
+    title: null,
+  });
 
   const update = useCallback((id: string, patch: Partial<LiveStep>) => {
     setSteps((current) => current.map((step) => (step.id === id ? { ...step, ...patch } : step)));
@@ -66,7 +77,15 @@ export function useLiveVerification(itemId: string) {
     setVerdict(null);
     setError(null);
     setCheckedAt(null);
-    setDetail({ evidenceHash: null, computedHash: null, blobId: null, bytes: null });
+    setDetail({
+      evidenceHash: null,
+      computedHash: null,
+      blobId: null,
+      bytes: null,
+      creator: null,
+      publishedAt: null,
+      title: null,
+    });
     setSteps(INITIAL_STEPS.map((step) => ({ ...step, state: "idle", detail: step.detail, ms: null })));
 
     let chainId: number | null = null;
@@ -157,7 +176,14 @@ export function useLiveVerification(itemId: string) {
         return;
       }
       item = decoded;
-      setDetail((current) => ({ ...current, evidenceHash: decoded.evidenceHash, blobId: decoded.walrusBlobId }));
+      setDetail((current) => ({
+        ...current,
+        evidenceHash: decoded.evidenceHash,
+        blobId: decoded.walrusBlobId,
+        creator: decoded.creator,
+        publishedAt: Number(decoded.publishedAt),
+        title: decoded.title,
+      }));
       update("decode", {
         state: "done",
         detail: `${decoded.creator} · ${decoded.title}`,

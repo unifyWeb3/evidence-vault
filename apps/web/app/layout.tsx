@@ -64,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <div className="footer-col">
                 <span className="micro">Verify</span>
+                <Link href="/verify/10">Proof sheet</Link>
                 <Link href="/receipts/10">Latest receipt</Link>
                 <Link href="/receipts/10#tamper">Tamper lab</Link>
                 <a

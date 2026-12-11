@@ -1,6 +1,6 @@
 {
   "check": "2 - four research items published through the deployed Live Collector",
-  "at": "2026-12-10T18:44:16.558Z",
+  "at": "2026-12-11T08:18:48.547Z",
   "base": "https://evidence-vault-one.vercel.app",
   "itemId": 10,
   "title": "Smart Contract Fee-Floor Audit: Arc's 20 Gwei Minimum in Practice",

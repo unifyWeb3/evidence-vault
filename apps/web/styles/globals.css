@@ -2713,6 +2713,282 @@ pre,
 }
 
 /* ==========================================================================
+   Proof sheet: bare walletless verification
+   ========================================================================== */
+
+body:has(.proof-page) .masthead,
+body:has(.proof-page) .footer {
+  display: none;
+}
+
+body:has(.proof-page) .main {
+  max-width: none;
+  padding: 0;
+}
+
+.proof-page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 26px 40px 96px;
+}
+
+.proof-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--step-4);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.proof-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.proof-top-meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.proof-kicker {
+  margin: 64px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.proof-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  max-width: 20ch;
+}
+
+.proof-lede {
+  margin: 0 0 40px;
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.proof-verdict {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--step-5);
+  padding: 22px 24px;
+  border: 1px solid var(--line-strong);
+  border-left-width: 3px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.proof-verdict.is-match {
+  border-left-color: var(--verified);
+  background: var(--verified-soft);
+}
+
+.proof-verdict.is-mismatch {
+  border-left-color: var(--failed);
+  background: var(--failed-soft);
+}
+
+.proof-verdict.is-running {
+  border-left-color: var(--pending);
+  background: var(--pending-soft);
+}
+
+.proof-verdict-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.proof-verdict-copy p {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.proof-verdict-raw {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.proof-checks {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.proof-check {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 76px;
+  gap: 16px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.proof-check-index {
+  padding-top: 3px;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.proof-check-body h2 {
+  margin: 0 0 5px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.proof-check-formula {
+  margin: 0 0 4px;
+  color: var(--faint);
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+
+.proof-check-observed {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.proof-check-state {
+  justify-self: end;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.proof-check.is-done .proof-check-state {
+  color: var(--verified);
+  border-color: var(--verified-line);
+  background: var(--verified-soft);
+}
+
+.proof-check.is-failed .proof-check-state {
+  color: var(--failed);
+  border-color: var(--failed-line);
+  background: var(--failed-soft);
+}
+
+.proof-check.is-active .proof-check-state {
+  color: var(--pending);
+  border-color: var(--pending-line);
+  background: var(--pending-soft);
+}
+
+.proof-error {
+  margin: 16px 0 0;
+  color: var(--failed);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.proof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.proof-checked {
+  color: var(--faint);
+  font-size: 10.5px;
+}
+
+.proof-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 36px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.proof-meta dt {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.proof-meta dd {
+  margin: 0;
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.proof-scope {
+  max-width: 68ch;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.proof-scope h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.proof-scope h2 + p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* ==========================================================================
    Tamper lab: dark console
    ========================================================================== */
 
@@ -2780,6 +3056,107 @@ pre,
 
 .tamper-body {
   padding: 24px;
+}
+
+.tamper-matrix {
+  border: 1px solid #2c2c28;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.tamper-matrix-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #2c2c28;
+  background: #161615;
+}
+
+.tamper-matrix-title {
+  color: #d7d7cf;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tamper-score {
+  color: #a3a39a;
+  font-size: 10px;
+  text-align: right;
+}
+
+.tamper-probes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tamper-probe {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 3px 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #232320;
+}
+
+.tamper-probe:last-child {
+  border-bottom: 0;
+}
+
+.tamper-probe-mark {
+  grid-row: 1 / span 2;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.tamper-probe-name {
+  grid-column: 2;
+  color: #e8e8e0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.tamper-probe-attack {
+  grid-column: 2;
+  color: #8f8f86;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.tamper-probe-values {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: #a3a39a;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.tamper-probe.is-pass .tamper-probe-mark {
+  color: var(--verified-bright);
+}
+
+.tamper-probe.is-fail .tamper-probe-mark,
+.tamper-probe.is-fail .tamper-probe-values {
+  color: var(--failed-bright);
+}
+
+.tamper-matrix-note {
+  margin: 0 0 20px;
+}
+
+.tamper-subhead {
+  margin: 0 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid #2c2c28;
+  color: #d7d7cf;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .tamper-textarea {
@@ -3855,6 +4232,51 @@ pre,
 
   .tamper-body {
     padding: 18px;
+  }
+
+  .tamper-probe {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .tamper-probe-values {
+    grid-column: 2;
+    grid-row: 3;
+    white-space: normal;
+  }
+
+  .proof-page {
+    padding: 20px 20px 72px;
+  }
+
+  .proof-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .proof-kicker {
+    margin-top: 40px;
+  }
+
+  .proof-title {
+    font-size: 32px;
+  }
+
+  .proof-verdict {
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .proof-check {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+
+  .proof-check-state {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 6px;
   }
 
   .unlock-panel {

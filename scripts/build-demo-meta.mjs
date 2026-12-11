@@ -23,7 +23,7 @@ const probe = JSON.parse(
       "-v",
       "error",
       "-show_entries",
-      "format=duration,size:stream=codec_name,width,height,r_frame_rate",
+      "format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,channels,sample_rate",
       "-of",
       "json",
       target,
@@ -32,7 +32,9 @@ const probe = JSON.parse(
   ),
 );
 
-const stream = probe.streams?.[0] ?? {};
+const streams = probe.streams ?? [];
+const stream = streams.find((s) => s.codec_type === "video") ?? streams[0] ?? {};
+const audio = streams.find((s) => s.codec_type === "audio") ?? null;
 const bytes = statSync(target).size;
 const sha256 = createHash("sha256").update(readFileSync(target)).digest("hex");
 const durationSeconds = Number(Number(probe.format?.duration ?? 0).toFixed(1));
@@ -46,8 +48,20 @@ const meta = {
   height: stream.height ?? null,
   codec: stream.codec_name ?? null,
   frameRate: stream.r_frame_rate ?? null,
+  audio: audio
+    ? {
+        codec: audio.codec_name ?? null,
+        channels: audio.channels ?? null,
+        sampleRate: audio.sample_rate ?? null,
+      }
+    : null,
   recordedAt: new Date().toISOString(),
 };
+
+if (!audio) {
+  console.error("demo has no audio track; the submission requires narration");
+  process.exit(1);
+}
 
 if (durationSeconds >= 120) {
   console.error(`demo is ${durationSeconds}s, which is not under the 2:00 limit`);
